@@ -129,6 +129,9 @@ Jede Rückmeldung hilft, auch „funktioniert“. Bitte füll auf GitHub das **[
 
 1. **Die Leuchte:** Marke, Modell (z. B. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) und, falls bekannt, die Firmware.
 2. **Die Version von AmbiBack PC** (*Hilfe › Über AmbiBack PC*).
+
+   ![Der Info-Dialog mit der Version](../images/about_de.png)
+
 3. **Was geklappt hat:** von selbst gefunden? Von Hand hinzugefügt? Welcher Modus? Erscheinen die Farben an der richtigen Stelle? Flüssig oder ruckelig? Nach dem Stoppen wieder normal?
 4. **Was nicht geklappt hat**, und was du stattdessen gesehen hast. Ein Foto oder kurzes Video hilft sehr.
 5. **Die Ausgabe des Kommandozeilentests**, wenn du ihn ausführen kannst (er läuft ohne Monitor und auch bei geöffnetem AmbiBack PC):

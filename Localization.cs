@@ -332,7 +332,7 @@ namespace AmbiBack
             // About
             { "about_title", "About AmbiBack PC" },
             { "about_version", "Version {0}" },
-            { "about_desc", "Ambient light for your monitor with AmbiBack controllers, DreamScreen and Philips Hue.\r\n\r\nOpen source, see LICENSE and THIRD_PARTY_NOTICES.md in the program folder." },
+            { "about_desc", "Ambient light for your monitor with AmbiBack controllers, DreamScreen, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf and LIFX.\r\n\r\nOpen source, see LICENSE and THIRD_PARTY_NOTICES.md in the program folder." },
         };
 
         private static readonly Dictionary<string, string> De = new Dictionary<string, string>
@@ -616,7 +616,7 @@ namespace AmbiBack
 
             { "about_title", "Über AmbiBack PC" },
             { "about_version", "Version {0}" },
-            { "about_desc", "Umgebungslicht für deinen Monitor mit AmbiBack-Controllern, DreamScreen und Philips Hue.\r\n\r\nOpen Source, siehe LICENSE und THIRD_PARTY_NOTICES.md im Programmordner." },
+            { "about_desc", "Umgebungslicht für deinen Monitor mit AmbiBack-Controllern, DreamScreen, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf und LIFX.\r\n\r\nOpen Source, siehe LICENSE und THIRD_PARTY_NOTICES.md im Programmordner." },
         };
     }
 }
