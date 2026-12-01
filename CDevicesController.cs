@@ -417,6 +417,7 @@ namespace AmbiBack
             SerialPort serialPort = new SerialPort();
             serialPort.ReadTimeout = CGlobals.SerialReadTimeout;
             serialPort.WriteTimeout = CGlobals.SerialWriteTimeout;
+            serialPort.Encoding = Encoding.UTF8;    // the default is ASCII, which breaks umlauts in the device name
 
             // Every COM port is asked; most are no AmbiBack controller (mainboard port, Bluetooth links, other
             // devices) and fail to open or do not answer. That is expected, so it is debug info, not an error
@@ -835,8 +836,7 @@ namespace AmbiBack
                 try
                 {
 
-                    // string message = Encoding.ASCII.GetString(bytes);
-                    string szResponse = Encoding.ASCII.GetString(bytes, 0, bytes.Length).Trim(new char[] { (char)0 });
+                    string szResponse = DecodeDeviceInfo(bytes);
                     CGlobals.DebugOutput("UdpReceiverAmbiBack: Received message from " + ip.Address.ToString() + " Data: " + szResponse);
 
                     // Process json
@@ -856,6 +856,12 @@ namespace AmbiBack
 
             // Start listening for next Packet
             StartUdpListeningAmbiBack();
+        }
+
+        /// <summary>Text of a device info packet. The firmware sends UTF-8.</summary>
+        internal static string DecodeDeviceInfo(byte[] bytes)
+        {
+            return Encoding.UTF8.GetString(bytes).Trim(new char[] { (char)0 });
         }
 
         private void CheckAndAddDevice(JSONNode jsonResults, bool bSerial, string szComPort, IPAddress ipSource = null)

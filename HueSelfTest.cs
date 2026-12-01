@@ -61,6 +61,7 @@ namespace AmbiBack.PhilipsHue
                 Test("WLED: device XML round trip", TestWledXml),
                 Test("WLED: layout for the reported LED count", TestWledLayout),
                 Test("Strip regions: AmbiBack controller and WLED match", TestStripRectangles),
+                Test("AmbiBack: device name with umlauts", TestAmbiBackName),
                 Test("Govee: razer on/off packets", TestGoveeRazerEnable),
                 Test("Govee: razer segment colors", TestGoveeRazerColors),
                 Test("Govee: LAN commands as JSON", TestGoveeCommands),
@@ -1001,6 +1002,24 @@ namespace AmbiBack.PhilipsHue
             d.CalcStripRectangles(d.FlexSetupPort1, d.PixelVert, d.PixelHori, rects.Length, 0, 0, 1920, 1080, 0, rects);
             Equal(0, rects[0].Left);
             Equal(8 * 120, rects[0].Top);
+        }
+
+        private static void TestAmbiBackName()
+        {
+            const string name = "B\u00fcro";
+            string text = CDevicesController.DecodeDeviceInfo(Encoding.UTF8.GetBytes("{\"DeviceName\": \"" + name + "\"}\0"));
+            Equal(name, JSON.Parse(text)["DeviceName"].Value);
+
+            // A name stored by an older version is repaired, a name set by the user is kept
+            var found = new CDeviceAmbiBack();
+            found.SetDeviceName(name);
+            foreach (string stored in new[] { "B??ro", "My light", "B?ro", "??", name })
+            {
+                var known = new CDeviceAmbiBack();
+                known.SetDeviceName(stored);
+                known.UpdateFrom(found);
+                Equal(stored == "B??ro" ? name : stored, known.GetDeviceName());
+            }
         }
 
         private static byte[] Slice(byte[] a, int offset, int length)

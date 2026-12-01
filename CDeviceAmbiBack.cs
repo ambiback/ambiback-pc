@@ -315,7 +315,22 @@ namespace AmbiBack
 
             this.InternalDeviceID = myDevCopyFrom.InternalDeviceID;
             this.InternalNetworkMAC = myDevCopyFrom.InternalNetworkMAC;
+
+            // The name is kept (the user may have changed it), except when it was broken by an older version
+            if (IsNameBrokenByAscii(this.GetDeviceName(), myDevCopyFrom.GetDeviceName()))
+                this.SetDeviceName(myDevCopyFrom.GetDeviceName());
         }
+
+        /// <summary>
+        /// Up to 1.1.2 the name a device reports was decoded as ASCII, so "Büro" was stored as "B??ro".
+        /// True when szStored is exactly that broken form of szReported.
+        /// </summary>
+        internal static bool IsNameBrokenByAscii(string szStored, string szReported)
+        {
+            return szStored != null && szReported != null && szStored != szReported &&
+                szStored == Encoding.ASCII.GetString(Encoding.UTF8.GetBytes(szReported));
+        }
+
         public override void CopyFrom(CDevice devCopyFrom)
         {
             CDeviceAmbiBack myDevCopyFrom = (CDeviceAmbiBack)devCopyFrom;
@@ -1320,7 +1335,7 @@ namespace AmbiBack
         public void SendDeviceName()
         {
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdevicename?value=" + this.GetDeviceName());
+            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdevicename?value=" + Uri.EscapeDataString(this.GetDeviceName() ?? ""));
         }
         public void SendLedVertical()
         {
