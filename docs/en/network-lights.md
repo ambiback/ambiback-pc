@@ -129,6 +129,9 @@ Every report helps, also "works fine". Please fill in the **[device test form](h
 
 1. **The light:** brand, model (e.g. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) and, if you know it, the firmware.
 2. **The AmbiBack PC version** (*Help › About AmbiBack PC*).
+
+   ![The About dialog with the version](../images/about_en.png)
+
 3. **What worked:** found on its own? Added by hand? Which mode? Do the colors appear in the right place? Smooth or jerky? Back to normal after stopping?
 4. **What did not work**, and what you saw instead. A photo or short video helps a lot.
 5. **The output of the command-line test**, if you can run it (it works without a monitor and while AmbiBack PC is open):

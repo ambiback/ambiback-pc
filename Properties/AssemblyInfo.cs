@@ -11,7 +11,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andre Lorbach")]
 [assembly: AssemblyProduct("AmbiBack PC")]
-[assembly: AssemblyCopyright("Copyright Andre Lorbach©  2019-2021")]
+[assembly: AssemblyCopyright("Copyright © 2019-2026 Andre Lorbach")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

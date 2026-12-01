@@ -481,6 +481,7 @@ namespace AmbiBack
             labelVersion.ForeColor = Theme.SecondaryText;
             labelCopyright.ForeColor = Theme.SecondaryText;
             labelCompanyName.Visible = false;   // repeats the name in the copyright line
+            tableLayoutPanel.RowStyles[3].Height = 0;   // no empty line in its place
             textBoxDescription.Text = L.T("about_desc");
             textBoxDescription.BorderStyle = BorderStyle.None;
             textBoxDescription.BackColor = Theme.Surface;
