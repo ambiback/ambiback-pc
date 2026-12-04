@@ -435,9 +435,7 @@ namespace AmbiBack
                     serialPort.Open();
 
                     // Get Info from data!
-                    serialPort.Write("%INFO:");
-                    // Read until end of JSON String
-                    szJson = serialPort.ReadTo("}\n") + "}\n";
+                    szJson = AskSerialInfo(serialPort, 2);
 
                     // Close Serial Port
                     serialPort.Close();
@@ -516,6 +514,30 @@ namespace AmbiBack
 
             CGlobals.LogEvent("Serial ports checked: " + string.Join(", ", serialPorts) + "; AmbiBack controllers on: " +
                 (aFoundPorts.Count > 0 ? string.Join(", ", aFoundPorts) : "none"));
+        }
+
+        /// <summary>
+        /// Sends "%INFO:" and reads the answer up to the end of the JSON. A controller drops the command when
+        /// other bytes arrived just before it (e.g. right after the port was opened), so the request is sent
+        /// again on a timeout. Throws TimeoutException when the last try gets no answer either.
+        /// </summary>
+        private static string AskSerialInfo(SerialPort serialPort, int iTries)
+        {
+            for (int i = 1; ; i++)
+            {
+                try
+                {
+                    serialPort.Write("%INFO:");
+                    // Read until end of JSON String
+                    return serialPort.ReadTo("}\n") + "}\n";
+                }
+                catch (TimeoutException)
+                {
+                    if (i >= iTries)
+                        throw;
+                    serialPort.DiscardInBuffer();
+                }
+            }
         }
 
         /// <summary>Debug output for a COM port that is not (or not reachable as) an AmbiBack controller.</summary>
