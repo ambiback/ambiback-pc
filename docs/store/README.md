@@ -43,7 +43,7 @@ Das Kit läuft nur als Administrator:
 elease\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
 ```
 
-Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.Start` (öffnet Links und die Windows-Einstellungen) und die Zeichenfolge „cmd“ (ein JSON-Feld der Govee-LAN-Befehle, kein Programmaufruf); das ist ein Hinweis, kein Ausschlussgrund. Das Paket ist x64 und enthält nur den x64-WebView2-Loader, sonst schlägt *Platform appropriate files* fehl.
+Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.Start` (öffnet Links und die Windows-Einstellungen) sowie die Zeichenfolgen „cmd“ (ein JSON-Feld der Govee-LAN-Befehle) und „dNX“ (Zufallstreffer in den Binärdaten), keines davon ist ein Programmaufruf; das ist ein Hinweis, kein Ausschlussgrund. Das Paket ist x64 und enthält nur den x64-WebView2-Loader, sonst schlägt *Platform appropriate files* fehl.
 
 ## Einreichung in Partner Center
 
