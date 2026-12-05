@@ -1,0 +1,28 @@
+frmDeviceAmbiBack.cs
+  s_039231c72aaed2::t_c4bbb1e76b3ba9 382
+AGENTS.md
+  s_039231c72aaed2::t_5735a0528aa538 30
+CGlobals.cs
+  s_039231c72aaed2::t_c4bbb1e76b3ba9 285-286,426,456,865
+CDevicesController.cs
+  s_039231c72aaed2::t_c4bbb1e76b3ba9 902-903,921
+CDeviceAmbiBack.cs
+  s_039231c72aaed2::t_1f89f3f4651fa1 98-101,106
+  s_039231c72aaed2::t_c4bbb1e76b3ba9 75-97,102-105,107-110,272-273,318-320,341,427,1151,1230,1232,1234,1240,1247,1254,1261,1268,1275,1285,1292,1300,1330,1337,1344,1351,1358,1365,1372,1379,1386,1391,1396,1401,1409,1415-1417,1422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d4bac7ffaa5ad351418a26442cb3f4b868a5e64",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
