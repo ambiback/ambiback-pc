@@ -330,6 +330,26 @@ namespace AmbiBack
             new ToolTip().SetToolTip(lblAutostart, lblAutostart.Text);
             general.Controls.Add(lblAutostart);
             y = lblAutostart.Bottom + DialogStyle.Px(this, 4);
+            if (AppPaths.IsPackaged)
+            {
+                // Store package: the startup task is switched on and off in the Windows settings
+                chkLoadWindowsStartup.Visible = false;
+                lblAutostart.Visible = false;
+                var lnkAutostart = new LinkLabel
+                {
+                    AutoSize = true,
+                    Text = L.T("opt_autostart_store"),
+                    Location = chkLoadWindowsStartup.Location,
+                    LinkColor = Theme.Accent,
+                };
+                lnkAutostart.LinkClicked += (s, e) =>
+                {
+                    try { System.Diagnostics.Process.Start("ms-settings:startupapps"); }
+                    catch (Exception ex) { CGlobals.DebugOutput(ex); }
+                };
+                general.Controls.Add(lnkAutostart);
+                y = lnkAutostart.Bottom + DialogStyle.Px(this, 8);
+            }
 
             var lblLang = new Label { Text = L.T("opt_language"), AutoSize = true, Location = new Point(inner, y + DialogStyle.Px(this, 10)) };
             cbLanguage = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Location = new Point(DialogStyle.Px(this, 140), y + DialogStyle.Px(this, 6)), Width = DialogStyle.Px(this, 200) };
@@ -513,21 +533,6 @@ namespace AmbiBack
             Theme.StylePrimary(cmdOk);
             cmdOk.Size = new Size(DialogStyle.Px(this, 96), DialogStyle.Px(this, 30));
             cmdOk.Location = new Point(ClientSize.Width - cmdOk.Width - DialogStyle.Px(this, 16), ClientSize.Height - DialogStyle.Px(this, 46));
-        }
-    }
-
-    public partial class frmDeviceAmbiBack
-    {
-        private void ApplyStyle()
-        {
-            Theme.ApplyForm(this);
-            Theme.StyleStrip(TSTop);
-            Text = L.T("dev_title");
-            lblDeviceName.Text = L.T("dev_name");
-            lblIPAddress.Text = L.T("dev_ip");
-            cmdReload.Text = L.T("dev_reload");
-            cmdClose.Text = L.T("close");
-            cmdClose.Alignment = ToolStripItemAlignment.Right;
         }
     }
 

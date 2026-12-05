@@ -18,7 +18,7 @@ namespace AmbiBack
             {
                 if (_dataRoot == null)
                 {
-                    _dataRoot = IsWritable(Application.StartupPath)
+                    _dataRoot = !IsPackaged && IsWritable(Application.StartupPath)
                         ? Application.StartupPath
                         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmbiBack", "PC");
                     try { Directory.CreateDirectory(_dataRoot); } catch (Exception ex) { CGlobals.DebugOutput(ex); }
@@ -64,6 +64,36 @@ namespace AmbiBack
             }
             return target;
         }
+
+        private static bool? packaged;
+
+        /// <summary>
+        /// True when AmbiBack runs from an MSIX package (Microsoft Store). The program folder is then
+        /// read-only, Windows owns updates and the autostart is the package's startup task.
+        /// </summary>
+        public static bool IsPackaged
+        {
+            get
+            {
+                if (packaged == null)
+                {
+                    try
+                    {
+                        int length = 0;
+                        // ERROR_INSUFFICIENT_BUFFER (122): there is a package; APPMODEL_ERROR_NO_PACKAGE (15700): none
+                        packaged = GetCurrentPackageFullName(ref length, null) == 122;
+                    }
+                    catch (EntryPointNotFoundException)
+                    {
+                        packaged = false;   // Windows 7/8
+                    }
+                }
+                return packaged.Value;
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int GetCurrentPackageFullName(ref int packageFullNameLength, System.Text.StringBuilder packageFullName);
 
         public static bool IsWritable(string dir)
         {

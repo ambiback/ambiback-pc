@@ -62,6 +62,8 @@ namespace AmbiBack.PhilipsHue
                 Test("WLED: layout for the reported LED count", TestWledLayout),
                 Test("Strip regions: AmbiBack controller and WLED match", TestStripRectangles),
                 Test("AmbiBack: device name with umlauts", TestAmbiBackName),
+                Test("AmbiBack: firmware version (XML, update from discovery)", TestAmbiBackFirmwareVersion),
+                Test("AmbiBack: device API answers", TestAmbiBackApiJson),
                 Test("Govee: razer on/off packets", TestGoveeRazerEnable),
                 Test("Govee: razer segment colors", TestGoveeRazerColors),
                 Test("Govee: LAN commands as JSON", TestGoveeCommands),
@@ -1020,6 +1022,61 @@ namespace AmbiBack.PhilipsHue
                 known.UpdateFrom(found);
                 Equal(stored == "B??ro" ? name : stored, known.GetDeviceName());
             }
+        }
+
+        private static void TestAmbiBackFirmwareVersion()
+        {
+            var serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDeviceAmbiBack));
+            Func<CDeviceAmbiBack, CDeviceAmbiBack> roundTrip = d =>
+            {
+                var writer = new System.IO.StringWriter();
+                serializer.Serialize(writer, d);
+                return (CDeviceAmbiBack)serializer.Deserialize(new System.IO.StringReader(writer.ToString()));
+            };
+            var device = new CDeviceAmbiBack { FirmwareVersion = "0.5.241", InternalNetworkMAC = "AA:BB", ColorBluePercent = 70 };
+            device.SetIPAddress(IPAddress.Parse("10.0.0.7"));
+            var copy = roundTrip(device);
+            Equal("0.5.241", copy.FirmwareVersion);
+            Equal("AA:BB", copy.InternalNetworkMAC);
+            Equal((byte)70, copy.ColorBluePercent);
+
+            // Configurations of older versions have no FirmwareVersion element
+            device.FirmwareVersion = null;
+            copy = roundTrip(device);
+            Equal(null, copy.FirmwareVersion);
+            Equal("AA:BB", copy.InternalNetworkMAC);
+
+            // A discovery packet brings the version, one without it keeps the known version
+            var found = new CDeviceAmbiBack { FirmwareVersion = "0.5.242" };
+            copy.UpdateFrom(found);
+            Equal("0.5.242", copy.FirmwareVersion);
+            copy.UpdateFrom(new CDeviceAmbiBack());
+            Equal("0.5.242", copy.FirmwareVersion);
+        }
+
+        private static void TestAmbiBackApiJson()
+        {
+            // As the firmware writes it: numbers as strings, camera points as array, spaces in keys
+            var p = AmbiBackApi.ParseFlat("{ \"deviceversion\": \"0.5.241\", \"brightness\": \"128\",\r\n\t \"cammode\": \"2\",\r\n" +
+                "\"camerapoint\": [ { \"x\": \"1\", \"y\": \"2\" } ], \"ambientpreset\": \"13\" }");
+            Equal("0.5.241", AmbiBackApi.GetString(p, "deviceversion"));
+            Equal(128, AmbiBackApi.GetInt(p, "brightness", 0));
+            Equal(13, AmbiBackApi.GetInt(p, "ambientpreset", 0));
+            True(p.ContainsKey("cammode"), "cammode missing");
+            True(!p.ContainsKey("camerapoint"), "array taken as value");
+            Equal(7, AmbiBackApi.GetInt(p, "missing", 7));
+            Equal(5, AmbiBackApi.GetInt(AmbiBackApi.ParseFlat("{\"ambientspeed\": \"x\"}"), "ambientspeed", 5));
+            Equal(AmbiBackApi.ModeAmbient, AmbiBackApi.ModeFromName("Ambient"));
+            Equal(AmbiBackApi.ModeOff, AmbiBackApi.ModeFromName(" off "));
+            Equal(AmbiBackApi.ModeCam, AmbiBackApi.ModeFromName("Cam"));
+            Equal(-1, AmbiBackApi.ModeFromName("Relay"));
+            var s = AmbiBackApi.ParseFlat("{\"uptime\": \"5000000000\", \"wifirssi\": \"-61\"}");
+            Equal(5000000000L, AmbiBackApi.GetLong(s, "uptime", 0));
+            Equal(-61, AmbiBackApi.GetInt(s, "wifirssi", 0));
+            bool thrown = false;
+            try { AmbiBackApi.ParseFlat("ERROR, invalid value"); }
+            catch (AmbiBackApiException) { thrown = true; }
+            True(thrown, "no error for a text answer");
         }
 
         private static byte[] Slice(byte[] a, int offset, int length)

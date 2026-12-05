@@ -85,6 +85,7 @@ namespace AmbiBack
             LVDevices.DrawColumnHeader += (s, e) => e.DrawDefault = true;
             LVDevices.DrawItem += (s, e) => { if (LVDevices.View != View.Details) e.DrawDefault = true; };
             LVDevices.DrawSubItem += LVDevices_DrawSubItem;
+            chDeviceVersion.DisplayIndex = 2;   // Type, Name, Firmware, Address, Status
             // Empty state: a label inside the list, below the column headers
             lblDevicesEmpty = new Label
             {
@@ -185,6 +186,7 @@ namespace AmbiBack
             chDeviceName.Text = L.T("col_name");
             chDeviceIP.Text = L.T("col_ip");
             chDeviceStatus.Text = L.T("col_status");
+            chDeviceVersion.Text = L.T("col_version");
             toolStripMenuItemShowDetails.Text = L.T("ctx_details");
             connectWifiToolStripMenuItem.Text = L.T("ctx_wifi");
             deleteToolStripMenuItem1.Text = L.T("ctx_delete");

@@ -138,6 +138,8 @@ namespace AmbiBack
         /// </summary>
         private static void ApplySetupChoices()
         {
+            if (AppPaths.IsPackaged)
+                return;   // no setup in the Store package
             try
             {
                 using (RegistryKey key = Registry.CurrentUser.OpenSubKey(SetupKey, true))

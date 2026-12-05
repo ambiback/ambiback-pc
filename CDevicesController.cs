@@ -918,6 +918,7 @@ namespace AmbiBack
             newDevice.SetIPAddress(IPAddress.Parse(szDeviceIP));
             newDevice.InternalDeviceID = szDeviceID;
             newDevice.InternalNetworkMAC = szDeviceMAC;
+            ((CDeviceAmbiBack)newDevice).FirmwareVersion = string.IsNullOrEmpty(szDeviceVersion) ? null : szDeviceVersion;
             newDevice.SetDeviceName(szDeviceName);
             newDevice.SetIsOnline(true);
             newDevice.SetIsSerial(bSerial);
