@@ -916,6 +916,8 @@ namespace AmbiBack
             string szDeviceName = (jsonResults["DeviceName"] != null ? jsonResults["DeviceName"].Value.Trim(): null);
             string szDeviceIP = (jsonResults["DeviceIP"] != null ? jsonResults["DeviceIP"].Value.Trim(): null);
             int iDeviceType = CGlobals.FindDeviceId(szDeviceType);
+            // Only a phone running AmbiBack Cam sends it; the firmware's web server is always on port 80
+            int iHttpPort = CDeviceAmbiBack.ParseHttpPort(jsonResults["HttpPort"] != null ? jsonResults["HttpPort"].Value : null);
 
             // The UDP packet is not authenticated: trust the address it came from, not the one it claims,
             // otherwise anyone on the network could redirect a known device's stream to any address
@@ -933,6 +935,7 @@ namespace AmbiBack
             CDevice newDevice = null;
             newDevice = new CDeviceAmbiBack((DeviceType)iDeviceType, szDeviceIP);
             newDevice.SetIPAddress(IPAddress.Parse(szDeviceIP));
+            ((CDeviceAmbiBack)newDevice).HttpPort = iHttpPort;
             newDevice.InternalDeviceID = szDeviceID;
             newDevice.InternalNetworkMAC = szDeviceMAC;
             ((CDeviceAmbiBack)newDevice).FirmwareVersion = string.IsNullOrEmpty(szDeviceVersion) ? null : szDeviceVersion;

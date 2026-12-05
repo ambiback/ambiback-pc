@@ -379,7 +379,7 @@ namespace AmbiBack
                 ShowQuickState(L.T("q_no_address"), false);
                 return;
             }
-            host = abDevice.GetIPAddress().ToString();
+            host = abDevice.HttpHost;
             api = new AmbiBackApi(host);
             UpdateHeader();
             var ignored = LoadQuickControlAsync();

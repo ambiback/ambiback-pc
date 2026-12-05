@@ -27,6 +27,7 @@ AmbiBack PC is a C# .NET Framework WinForms app (`AmbiBack.PC.sln`). It captures
 
 - `frmDeviceAmbiBack` has the views of the AmbiBack Manager for Android: *Quick Control* (native, `AmbiBackApi` + `DeviceControls.cs`), *Full Control* (the AmbiBack web app) and *Web Interface* (the controller's own page).
 - The web app is the build of the `ambiback-ui` repository in `webui\` (index.html, icon.svg, assets\). It is served from that folder on the device's origin (`http://<device>/ambiback-pc-ui/`, WebView2 `WebResourceRequested`), so it needs no CORS and no internet. To update it: `npm run build` in ambiback-ui, then replace `webui\index.html`, `webui\icon.svg` and `webui\assets\*` with the files from `dist\`.
+- A phone running the app AmbiBack Cam answers the device search like a camera controller (device type `AmbiBack_Cam_Phone_Controller`), but its web server is not on port 80. Its discovery packet has the extra key `HttpPort`; `CDeviceAmbiBack.HttpPort` keeps it and `CDeviceAmbiBack.HttpHost` (`ip` or `ip:port`) is what every HTTP URL to a device is built from. Never build such a URL from `GetIPAddress()` alone.
 - Quick Control uses the same firmware calls as the Android app: `/getparamatersasjson`, `/getstatusasjson`, `/setcolormode`, `/setcolor`, `/setparam` (ranges: brightness 0-255, ambientpreset 0-15, speed 1-10, intensity and health depth 1-100).
 
 ## Microsoft Store (MSIX)
