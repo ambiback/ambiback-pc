@@ -87,6 +87,12 @@ $layout = Join-Path $work 'layout'
 if (Test-Path $work) { Remove-Item -Recurse -Force $work }
 New-Item -ItemType Directory -Force $layout | Out-Null
 Copy-Item (Join-Path $Staging '*') $layout -Recurse
+# The package is x64 (the Store checks that every native file matches the package architecture):
+# keep only the x64 WebView2 loader. On an ARM64 PC the program runs as ARM64 and the WebView2 views show their "not available" hint.
+foreach ($arch in @('win-x86', 'win-arm64')) {
+    $dir = Join-Path $layout "runtimes\$arch"
+    if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
+}
 
 # --- Images: the logo on a transparent canvas, with padding as the Windows tile templates do
 Add-Type -AssemblyName System.Drawing

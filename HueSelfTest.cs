@@ -1,4 +1,4 @@
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -1011,6 +1011,11 @@ namespace AmbiBack.PhilipsHue
             const string name = "B\u00fcro";
             string text = CDevicesController.DecodeDeviceInfo(Encoding.UTF8.GetBytes("{\"DeviceName\": \"" + name + "\"}\0"));
             Equal(name, JSON.Parse(text)["DeviceName"].Value);
+
+            // LED data on the same port is not a device info packet
+            True(CDevicesController.IsDeviceInfoPacket(Encoding.UTF8.GetBytes("{\"DeviceName\": \"x\"}\0")), "device info packet");
+            True(!CDevicesController.IsDeviceInfoPacket(new byte[] { 0x02, 0x01, 0x7D, 0xFF, 0x00, 0x7D }), "LED data packet");
+            True(!CDevicesController.IsDeviceInfoPacket(new byte[0]), "empty packet");
 
             // A name stored by an older version is repaired, a name set by the user is kept
             var found = new CDeviceAmbiBack();

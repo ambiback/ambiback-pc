@@ -6,7 +6,7 @@ AmbiBack PC wird für den Store als **MSIX-Paket** eingereicht (Desktop-App mit 
 
 AmbiBack PC erkennt, dass es aus einem Paket läuft (`AppPaths.IsPackaged`):
 
-- **Daten:** Einstellungen, Geräteliste und Logs liegen immer in `%LOCALAPPDATA%\AmbiBack\PC` (Windows leitet das in den Paketordner um; beim Deinstallieren wird es gelöscht). Der Programmordner ist schreibgeschützt.
+- **Daten:** Einstellungen, Geräteliste und Logs liegen immer in `%LOCALAPPDATA%\AmbiBack\PC` (Windows leitet das in den Paketordner um und löscht es beim Deinstallieren. Gibt es den Ordner schon von einer Setup- oder ZIP-Version, schreibt Windows dorthin: beide Versionen teilen sich dann Einstellungen und Geräteliste, und die Daten bleiben beim Deinstallieren erhalten). Der Programmordner ist schreibgeschützt.
 - **Autostart:** über die Startup-Task des Pakets (`AmbiBackStartup`, anfangs aus). In den Optionen steht statt des Hakens ein Link zu *Einstellungen › Apps › Autostart*; der Run-Schlüssel in der Registry wird nicht angefasst.
 - **Setup-Übernahme** (`SetupAutostart`) entfällt.
 - **Updates** kommen nur über den Store (das Programm hat keinen eigenen Updater).
@@ -35,6 +35,15 @@ Import-Certificate -FilePath D:\.build\ambiback-pc\release\dist\AmbiBack-PC-test
 ```
 
 Vorher die installierte AmbiBack-Version beenden (es läuft nur eine Instanz). Vor der Einreichung das Paket mit dem *Windows App Certification Kit* prüfen (`appcert.exe` aus dem Windows SDK).
+
+Das Kit läuft nur als Administrator:
+
+```powershell
+& "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath D:\.build\ambiback-pc\release\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
+elease\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
+```
+
+Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.Start` (öffnet Links und die Windows-Einstellungen) sowie die Zeichenfolgen „cmd“ (ein JSON-Feld der Govee-LAN-Befehle) und „dNX“ (Zufallstreffer in den Binärdaten), keines davon ist ein Programmaufruf; das ist ein Hinweis, kein Ausschlussgrund. Das Paket ist x64 und enthält nur den x64-WebView2-Loader, sonst schlägt *Platform appropriate files* fehl.
 
 ## Einreichung in Partner Center
 
