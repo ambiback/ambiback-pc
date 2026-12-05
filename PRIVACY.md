@@ -20,7 +20,7 @@ AmbiBack PC ist ein Windows-Programm für Ambilight. Es nimmt den Bildschirminha
 - *Kalibrier- und Demovideos:* Wenn du sie aufrufst, werden Videos von YouTube (Google) geladen. Es gelten die Datenschutzbestimmungen von Google.
 - *Firmware-Update in der Ansicht „Erweitert“:* Wenn du dort ein Update startest, lädt der Controller die Firmware von GitHub.
 
-**Gespeicherte Daten.** Einstellungen, die Geräteliste und der Schlüssel der Hue Bridge (mit Windows DPAPI verschlüsselt) werden nur lokal auf deinem PC gespeichert. Beim Deinstallieren der Store-App werden sie gelöscht.
+**Gespeicherte Daten.** Einstellungen, die Geräteliste und der Schlüssel der Hue Bridge (mit Windows DPAPI verschlüsselt) werden nur lokal auf deinem PC gespeichert. Beim Deinstallieren der Store-App werden sie gelöscht, außer eine frühere Desktop-Version von AmbiBack PC hat den Ordner `%LOCALAPPDATA%\AmbiBack\PC` schon angelegt; dann teilen sich beide Versionen die Daten und sie bleiben erhalten.
 
 **Kontakt:** https://github.com/ambiback/ambiback-pc/issues
 
@@ -42,6 +42,6 @@ AmbiBack PC is a Windows program for ambient lighting. It captures the screen, c
 - *Calibration and demo videos:* when you open them, the videos are loaded from YouTube (Google). Google's privacy policy applies.
 - *Firmware update in the Full Control view:* when you start an update there, the controller downloads the firmware from GitHub.
 
-**Stored data.** Settings, the device list and the Hue Bridge key (encrypted with Windows DPAPI) are only stored locally on your PC. Uninstalling the Store app deletes them.
+**Stored data.** Settings, the device list and the Hue Bridge key (encrypted with Windows DPAPI) are only stored locally on your PC. Uninstalling the Store app deletes them, unless an earlier desktop version of AmbiBack PC already created the folder `%LOCALAPPDATA%\AmbiBack\PC`; then both versions share the data and it is kept.
 
 **Contact:** https://github.com/ambiback/ambiback-pc/issues

@@ -6,7 +6,7 @@ AmbiBack PC wird für den Store als **MSIX-Paket** eingereicht (Desktop-App mit 
 
 AmbiBack PC erkennt, dass es aus einem Paket läuft (`AppPaths.IsPackaged`):
 
-- **Daten:** Einstellungen, Geräteliste und Logs liegen immer in `%LOCALAPPDATA%\AmbiBack\PC` (Windows leitet das in den Paketordner um; beim Deinstallieren wird es gelöscht). Der Programmordner ist schreibgeschützt.
+- **Daten:** Einstellungen, Geräteliste und Logs liegen immer in `%LOCALAPPDATA%\AmbiBack\PC` (Windows leitet das in den Paketordner um und löscht es beim Deinstallieren. Gibt es den Ordner schon von einer Setup- oder ZIP-Version, schreibt Windows dorthin: beide Versionen teilen sich dann Einstellungen und Geräteliste, und die Daten bleiben beim Deinstallieren erhalten). Der Programmordner ist schreibgeschützt.
 - **Autostart:** über die Startup-Task des Pakets (`AmbiBackStartup`, anfangs aus). In den Optionen steht statt des Hakens ein Link zu *Einstellungen › Apps › Autostart*; der Run-Schlüssel in der Registry wird nicht angefasst.
 - **Setup-Übernahme** (`SetupAutostart`) entfällt.
 - **Updates** kommen nur über den Store (das Programm hat keinen eigenen Updater).
