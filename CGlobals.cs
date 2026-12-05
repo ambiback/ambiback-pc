@@ -282,6 +282,8 @@ namespace AmbiBack
         OpenRgb = 23,
         Nanoleaf = 24,
         Lifx = 25,
+        /// <summary>A phone running the app AmbiBack Cam; its web server is not on port 80.</summary>
+        AmbiBack_Cam_Phone_Controller = 26,
     }
     public enum ConnectionTypes
     {
@@ -421,6 +423,7 @@ namespace AmbiBack
             "OpenRgb",
             "Nanoleaf",
             "Lifx",
+            "AmbiBack_Cam_Phone_Controller",
         };
         public static string[] DEVICETYPESDISPLAYNAME = new string[]
         {
@@ -450,6 +453,7 @@ namespace AmbiBack
             "OpenRGB",
             "Nanoleaf",
             "LIFX",
+            "AmbiBack Cam (Phone)",
         };
         public static string[] INSTALLATIONTYPES = new string[]
         {
@@ -858,6 +862,7 @@ namespace AmbiBack
                 case DeviceType.AmbiBack_Cam_mi_Controller:
                 case DeviceType.AmbiBack_Cam_pl_Controller:
                 case DeviceType.AmbiBack_Cam_tt_Controller:
+                case DeviceType.AmbiBack_Cam_Phone_Controller:
                     szReturn = "ambiback_cam";
                     break;
             }

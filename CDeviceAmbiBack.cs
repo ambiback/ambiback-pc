@@ -72,6 +72,42 @@ namespace AmbiBack
         /// <summary>Firmware version the controller reports in its discovery packet (e.g. "0.5.241"), null when unknown.</summary>
         public string FirmwareVersion { get; set; }
 
+        public const int DefaultHttpPort = 80;
+        private int m_iHttpPort = DefaultHttpPort;
+        /// <summary>
+        /// Port of the device's web server. Controllers always use 80; a phone running AmbiBack Cam
+        /// reports another one ("HttpPort" in its discovery packet).
+        /// </summary>
+        public int HttpPort
+        {
+            get { return m_iHttpPort; }
+            set { m_iHttpPort = value >= 1 && value <= 65535 ? value : DefaultHttpPort; }
+        }
+
+        /// <summary>Address of the web server for URLs: the IP, with ":port" unless it is port 80. Null without an address.</summary>
+        public string HttpHost
+        {
+            get
+            {
+                IPAddress ip = this.GetIPAddress();
+                if (ip == null) return null;
+                return m_iHttpPort == DefaultHttpPort ? ip.ToString() : ip.ToString() + ":" + m_iHttpPort.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+        }
+
+        /// <summary>
+        /// The "HttpPort" of a discovery packet; 80 when it is missing or not a port. The packet is not
+        /// authenticated, so only ports a phone app can open are taken (1024 and above).
+        /// </summary>
+        internal static int ParseHttpPort(string szValue)
+        {
+            int iPort;
+            if (szValue != null && int.TryParse(szValue.Trim(), System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture, out iPort) && iPort >= 1024 && iPort <= 65535)
+                return iPort;
+            return DefaultHttpPort;
+        }
+
         public byte HDMIInput { get; set; }
         public string HDMIInputName1 { get; set; }
         public string HDMIInputName2 { get; set; }
@@ -233,6 +269,8 @@ namespace AmbiBack
                 writer.WriteElementString("InternalNetworkMAC", this.InternalNetworkMAC);
                 if (!string.IsNullOrEmpty(this.FirmwareVersion))
                     writer.WriteElementString("FirmwareVersion", this.FirmwareVersion);
+                if (this.HttpPort != DefaultHttpPort)
+                    this.WriteXmlElement(writer, "HttpPort", this.HttpPort);
             }
             catch (Exception ex)
             {
@@ -277,6 +315,9 @@ namespace AmbiBack
                 // Optional, written since 1.1.4
                 if (reader.IsStartElement("FirmwareVersion"))
                     this.FirmwareVersion = reader.ReadElementContentAsString("FirmwareVersion", "");
+                // Optional, only written for devices whose web server is not on port 80
+                if (reader.IsStartElement("HttpPort"))
+                    this.HttpPort = reader.ReadElementContentAsInt("HttpPort", "");
             }
             catch (Exception ex)
             {
@@ -297,6 +338,7 @@ namespace AmbiBack
             IPAddress ipOld = this.GetIPAddress();
             IPAddress ipNew = myDevCopyFrom.GetIPAddress();
             this.SetIPAddress( ipNew );
+            this.HttpPort = myDevCopyFrom.HttpPort;
             if (ipOld != null && ipNew != null && !ipOld.Equals(ipNew))
             {
                 // The open UDP/TCP clients still point to the old address
@@ -382,6 +424,7 @@ namespace AmbiBack
             this.InternalDeviceID = myDevCopyFrom.InternalDeviceID;
             this.InternalNetworkMAC = myDevCopyFrom.InternalNetworkMAC;
             this.FirmwareVersion = myDevCopyFrom.FirmwareVersion;
+            this.HttpPort = myDevCopyFrom.HttpPort;
         }
         public override void SetDeviceID()
         {
@@ -1105,7 +1148,7 @@ namespace AmbiBack
             try
             {
                 // Send prepared URL to controller
-                WebRequest request = WebRequest.Create("http://" + this.GetIPAddress().ToString() + "/getparamatersasjson");
+                WebRequest request = WebRequest.Create("http://" + this.HttpHost + "/getparamatersasjson");
                 request.Timeout = 1000;
                 WebResponse response = request.GetResponse();
                 Stream dataStream = response.GetResponseStream();
@@ -1184,52 +1227,52 @@ namespace AmbiBack
         public void ReadLedSetup()
         {
             // Read LED Setup Values from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getvertical", (byte)(this.PixelVert));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getvertical", (byte)(this.PixelVert));
             this.SetPixelVert(bValue);
-            bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/gethorizontal", (byte)(this.PixelHori));
+            bValue = ReadOption("http://" + this.HttpHost + "/gethorizontal", (byte)(this.PixelHori));
             this.SetPixelHori(bValue);
-            bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getdirection", (byte)(this.FlexSetupPort1));
+            bValue = ReadOption("http://" + this.HttpHost + "/getdirection", (byte)(this.FlexSetupPort1));
             this.SetFlexPort1(bValue);
         }
         public void ReadColorRedPercent()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getcolorred", (byte)((this.ColorRedPercent * 256) / 100));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getcolorred", (byte)((this.ColorRedPercent * 256) / 100));
             // Convert to BYTE max 255
             this.ColorRedPercent = (byte)((bValue * 100) / 256);
         }
         public void ReadColorGreenPercent()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getcolorgreen", (byte)((this.ColorGreenPercent * 256) / 100));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getcolorgreen", (byte)((this.ColorGreenPercent * 256) / 100));
             // Convert to BYTE max 255
             this.ColorGreenPercent = (byte)((bValue * 100) / 256);
         }
         public void ReadColorBluePercent()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getcolorblue", (byte)((this.ColorBluePercent * 256) / 100));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getcolorblue", (byte)((this.ColorBluePercent * 256) / 100));
             // Convert to BYTE max 255
             this.ColorBluePercent = (byte)((bValue * 100) / 256);
         }
         public void ReadMaxBrightness()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getbrightness", (byte)((this.MaxBrightnessPercent * 256) / 100));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getbrightness", (byte)((this.MaxBrightnessPercent * 256) / 100));
             // Convert to BYTE max 255
             this.MaxBrightnessPercent = (byte)((bValue * 100) / 256);
         }
         public void ReadMinimumLuminosity()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getminimumluminosity", (byte)((this.MinimumLuminosityPercent * 256) / 100));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getminimumluminosity", (byte)((this.MinimumLuminosityPercent * 256) / 100));
             // Convert to BYTE max 255
             this.MinimumLuminosityPercent = (byte)((bValue * 100) / 256);
         }
         public void ReadValueGain()
         {
             // Read Value from device
-            int iValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getcolorvaluegain", (this.ValueGainPercent));
+            int iValue = ReadOption("http://" + this.HttpHost + "/getcolorvaluegain", (this.ValueGainPercent));
             if (iValue < 100)
                 iValue = 100;
             else if (iValue > 300)
@@ -1239,14 +1282,14 @@ namespace AmbiBack
         public void ReadColorBoost()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getcolorboost", (byte)(this.ColorBoostPercent));
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getcolorboost", (byte)(this.ColorBoostPercent));
             // Convert to BYTE max 255
             this.ColorBoostPercent = (byte)(bValue);
         }
         public void ReadFrameLength()
         {
             // Read Value from device
-            byte bValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getframelength", this.FrameLength);
+            byte bValue = ReadOption("http://" + this.HttpHost + "/getframelength", this.FrameLength);
             // Convert to BYTE max 255
             // Can  be between 10 and 100
             this.FrameLength = (byte)((bValue * 100) / 255);
@@ -1254,7 +1297,7 @@ namespace AmbiBack
         public void ReadFrameDelay()
         {
             // Read Value from device
-            int iValue = ReadOption("http://" + this.GetIPAddress().ToString() + "/getframedelay", this.FrameDelay);
+            int iValue = ReadOption("http://" + this.HttpHost + "/getframedelay", this.FrameDelay);
             // Can  be between 10 and 1000
             this.FrameDelay = iValue;
         }
@@ -1284,78 +1327,78 @@ namespace AmbiBack
             // Convert to BYTE max 255
             byte bValue = (byte)((this.ColorRedPercent * 255) / 100);
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setcolorred?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setcolorred?value=" + bValue.ToString());
         }
         public void SendColorGreenPercent()
         {
             // Convert to BYTE max 255
             byte bValue = (byte)((this.ColorGreenPercent * 255) / 100);
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setcolorgreen?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setcolorgreen?value=" + bValue.ToString());
         }
         public void SendColorBluePercent()
         {
             // Convert to BYTE max 255
             byte bValue = (byte)((this.ColorBluePercent * 255) / 100);
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setcolorblue?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setcolorblue?value=" + bValue.ToString());
         }
         public void SendMaxBrightness()
         {
             // Convert to BYTE max 255
             byte bValue = (byte)((this.MaxBrightnessPercent * 255) / 100);
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setbrightness?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setbrightness?value=" + bValue.ToString());
         }
         public void SendMinimumLuminosity()
         {
             // Convert to BYTE max 255
             byte bValue = (byte)((this.MinimumLuminosityPercent * 255) / 100);
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setminimumluminosity?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setminimumluminosity?value=" + bValue.ToString());
         }
         public void SendValueGain()
         {
             // Convert to BYTE max 255
             int iValue = this.ValueGainPercent;
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setcolorvaluegain?value=" + iValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setcolorvaluegain?value=" + iValue.ToString());
         }
         public void SendColorBoost()
         {
             // Convert to BYTE max 255
             byte bValue = this.ColorBoostPercent;
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setcolorboost?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setcolorboost?value=" + bValue.ToString());
         }
         public void SendFrameLength()
         {
             // max 255
             byte bValue = this.FrameLength;
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setframelength?value=" + bValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setframelength?value=" + bValue.ToString());
         }
         public void SendFrameDelay()
         {
             // max 1000
             int iValue = this.FrameDelay;
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setframedelay?value=" + iValue.ToString());
+            WriteOption("http://" + this.HttpHost + "/setframedelay?value=" + iValue.ToString());
         }
         public void SendDeviceName()
         {
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdevicename?value=" + Uri.EscapeDataString(this.GetDeviceName() ?? ""));
+            WriteOption("http://" + this.HttpHost + "/setdevicename?value=" + Uri.EscapeDataString(this.GetDeviceName() ?? ""));
         }
         public void SendLedVertical()
         {
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setvertical?value=" + this.PixelVert.ToString());
+            WriteOption("http://" + this.HttpHost + "/setvertical?value=" + this.PixelVert.ToString());
         }
         public void SendLedHorizontal()
         {
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/sethorizontal?value=" + this.PixelHori.ToString());
+            WriteOption("http://" + this.HttpHost + "/sethorizontal?value=" + this.PixelHori.ToString());
         }
         /// <summary>The controller always uses its strip layout.</summary>
         public bool UsesStripLayout { get { return true; } }
@@ -1363,20 +1406,20 @@ namespace AmbiBack
         public void SendLedDirection()
         {
             // Build URL and send to Controller
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdirection?value=" + this.FlexSetupPort1.ToString());
+            WriteOption("http://" + this.HttpHost + "/setdirection?value=" + this.FlexSetupPort1.ToString());
         }
 
         public void StartSyslogDebugging(string szServer, string szPort)
         {
             // Enable Syslog debugging on controller!
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdebugsyslogserver?value=" + szServer);
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdebugsyslogport?value=" + szPort);
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdebugsyslog?value=1");
+            WriteOption("http://" + this.HttpHost + "/setdebugsyslogserver?value=" + szServer);
+            WriteOption("http://" + this.HttpHost + "/setdebugsyslogport?value=" + szPort);
+            WriteOption("http://" + this.HttpHost + "/setdebugsyslog?value=1");
         }
         public void StopSyslogDebugging()
         {
             // Disable Syslog debugging on controller!
-            WriteOption("http://" + this.GetIPAddress().ToString() + "/setdebugsyslog?value=0");
+            WriteOption("http://" + this.HttpHost + "/setdebugsyslog?value=0");
         }
         #endregion
 
