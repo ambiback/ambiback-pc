@@ -1,0 +1,23 @@
+docs/store/README.md
+  s_aa049a65763d2d::t_1e67680953beef 39-47
+installer/build-msix.ps1
+  s_aa049a65763d2d::t_5ca3f5b5e4e809 90-95
+installer/msix/AppxManifest.xml
+  s_aa049a65763d2d::t_98952356f84c99 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "606371bacc6931601ae01d47a97690c8165cfb39",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
