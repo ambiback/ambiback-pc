@@ -853,11 +853,15 @@ namespace AmbiBack
                 bProcess = false;
             }
 
+            // Port 1337 also carries the LED data that other senders stream to controllers (binary);
+            // only a JSON object is a device info packet
+            if (bProcess && !IsDeviceInfoPacket(bytes))
+                bProcess = false;
+
             if (bProcess)
             {
                 try
                 {
-
                     string szResponse = DecodeDeviceInfo(bytes);
                     CGlobals.DebugOutput("UdpReceiverAmbiBack: Received message from " + ip.Address.ToString() + " Data: " + szResponse);
 
@@ -878,6 +882,19 @@ namespace AmbiBack
 
             // Start listening for next Packet
             StartUdpListeningAmbiBack();
+        }
+
+        /// <summary>True when the packet is a JSON object (device info), not LED data or other traffic.</summary>
+        internal static bool IsDeviceInfoPacket(byte[] bytes)
+        {
+            if (bytes == null)
+                return false;
+            int first = 0, last = bytes.Length - 1;
+            while (first <= last && (bytes[first] <= ' '))
+                first++;
+            while (last >= first && (bytes[last] <= ' '))
+                last--;
+            return last > first && bytes[first] == '{' && bytes[last] == '}';
         }
 
         /// <summary>Text of a device info packet. The firmware sends UTF-8.</summary>
