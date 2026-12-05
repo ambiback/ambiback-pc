@@ -1,0 +1,29 @@
+CDevicesController.cs
+  s_aa049a65763d2d::t_eb648db554bd29 856-860,887-899
+HueSelfTest.cs
+  s_d4a7ae683be789::t_e6c0d58cce265b 1,1015-1019
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ee36b02b121a7693741dcff6c171bd722b246cc4",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    },
+    "s_d4a7ae683be789": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49a3c54a-2fb2-46d9-b118-7ed6ada61553",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
