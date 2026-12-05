@@ -576,6 +576,13 @@ namespace AmbiBack
         }
         private void ListviewHandleOnlineState(CDevice myDevice, ListViewItem deviceListItem)
         {
+            // Firmware column (index 4): AmbiBack controllers report their version, other lights leave it empty
+            while (deviceListItem.SubItems.Count < 5)
+                deviceListItem.SubItems.Add("");
+            var ambiBack = myDevice as CDeviceAmbiBack;
+            deviceListItem.SubItems[4].Text = ambiBack != null && !string.IsNullOrEmpty(ambiBack.FirmwareVersion)
+                ? ambiBack.FirmwareVersion : "";
+
             if (myDevice.IsSerial())
             {
                 deviceListItem.SubItems[3].Text = L.F("st_usb", myDevice.szSerialPort);
@@ -2125,6 +2132,10 @@ namespace AmbiBack
 
                         // Show the Details dialog
                         newFrm.ShowDialog(this);
+                        newFrm.Dispose();
+
+                        // The dialog reads the firmware version (also for devices added by address)
+                        AddDeviceToListView(nodeMcuManagerDevice);
                     }
                     catch (Exception ex)
                     {

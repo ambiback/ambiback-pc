@@ -113,6 +113,22 @@ jobs:
             -OutRoot (Join-Path $env:RUNNER_TEMP 'build') `
             -SignPfx "${{ steps.sign.outputs.pfx }}"
 
+      # Microsoft Store package. The identity comes from Partner Center (App management >
+      # Product identity), stored as the repository variables MSIX_IDENTITY_NAME, MSIX_PUBLISHER
+      # and MSIX_PUBLISHER_DISPLAY_NAME; without them the package gets a test identity.
+      # It is only part of the workflow artifact (upload it in Partner Center), not of the release.
+      - name: MSIX package for the Microsoft Store
+        if: steps.vars.outputs.prerelease != 'true'
+        shell: pwsh
+        env:
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          ./installer/build-msix.ps1 `
+            -Version "${{ steps.vars.outputs.version }}" `
+            -OutRoot (Join-Path $env:RUNNER_TEMP 'build')
+
       - name: Remove code signing certificate
         if: always() && steps.sign.outputs.pfx != ''
         shell: pwsh

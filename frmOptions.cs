@@ -19,7 +19,8 @@ namespace AmbiBack
         {
             // The check box shows whether Windows starts this copy, not a setting taken over
             // from another copy; it is bound to the setting, so set that before binding
-            autostartWasThisCopy = CGlobals.IsWindowsStartupThisCopy();
+            // In the Store package Windows manages the autostart (startup task), not the Run key
+            autostartWasThisCopy = !AppPaths.IsPackaged && CGlobals.IsWindowsStartupThisCopy();
             Properties.Settings.Default.bLoadAmbiBackOnWindowsStartup = autostartWasThisCopy;
             InitializeComponent();
         }
@@ -36,7 +37,7 @@ namespace AmbiBack
             Properties.Settings.Default.Save();
 
             // Change the Windows autostart only when the user changed the check box here
-            if (chkLoadWindowsStartup.Checked != autostartWasThisCopy)
+            if (!AppPaths.IsPackaged && chkLoadWindowsStartup.Checked != autostartWasThisCopy)
                 CGlobals.SetLoadWindowsStartup(chkLoadWindowsStartup.Checked);
 
             this.Close();

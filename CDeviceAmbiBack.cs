@@ -69,6 +69,8 @@ namespace AmbiBack
         public byte Brightness { get; set; }
         public Color AmbientColor { get; set; }
         public byte AmbientScene { get; set; }
+        /// <summary>Firmware version the controller reports in its discovery packet (e.g. "0.5.241"), null when unknown.</summary>
+        public string FirmwareVersion { get; set; }
 
         public byte HDMIInput { get; set; }
         public string HDMIInputName1 { get; set; }
@@ -229,6 +231,8 @@ namespace AmbiBack
                 writer.WriteElementString("InternalDeviceID", this.InternalDeviceID);
                 this.WriteXmlElement(writer, "ConnectionType", this.ConnectionType);
                 writer.WriteElementString("InternalNetworkMAC", this.InternalNetworkMAC);
+                if (!string.IsNullOrEmpty(this.FirmwareVersion))
+                    writer.WriteElementString("FirmwareVersion", this.FirmwareVersion);
             }
             catch (Exception ex)
             {
@@ -270,6 +274,9 @@ namespace AmbiBack
                 InternalDeviceID = reader.ReadElementContentAsString("InternalDeviceID", "");
                 this.SetConnectionType((ConnectionTypes)this.ReadXmlElementAsByte(reader, "ConnectionType", (byte)ConnectionTypes.UDP));
                 InternalNetworkMAC = reader.ReadElementContentAsString("InternalNetworkMAC", "");
+                // Optional, written since 1.1.4
+                if (reader.IsStartElement("FirmwareVersion"))
+                    this.FirmwareVersion = reader.ReadElementContentAsString("FirmwareVersion", "");
             }
             catch (Exception ex)
             {
@@ -315,6 +322,8 @@ namespace AmbiBack
 
             this.InternalDeviceID = myDevCopyFrom.InternalDeviceID;
             this.InternalNetworkMAC = myDevCopyFrom.InternalNetworkMAC;
+            if (!string.IsNullOrEmpty(myDevCopyFrom.FirmwareVersion))
+                this.FirmwareVersion = myDevCopyFrom.FirmwareVersion;
 
             // The name is kept (the user may have changed it), except when it was broken by an older version
             if (IsNameBrokenByAscii(this.GetDeviceName(), myDevCopyFrom.GetDeviceName()))
@@ -372,6 +381,7 @@ namespace AmbiBack
             this.ValueGainPercent = myDevCopyFrom.ValueGainPercent;
             this.InternalDeviceID = myDevCopyFrom.InternalDeviceID;
             this.InternalNetworkMAC = myDevCopyFrom.InternalNetworkMAC;
+            this.FirmwareVersion = myDevCopyFrom.FirmwareVersion;
         }
         public override void SetDeviceID()
         {

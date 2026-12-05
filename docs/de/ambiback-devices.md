@@ -51,8 +51,23 @@ Im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät) wählst du, wi
 - **TCP** braucht ein stabiles WLAN.
 - **USB** für einen Controller, der direkt am PC hängt.
 
+## Gerät steuern und einstellen
+
+Die Spalte **Firmware** der Geräteliste zeigt, welche Firmware-Version ein Controller meldet.
+
+**Details** (Doppelklick auf ein Gerät) öffnet das Gerätefenster mit denselben drei Ansichten wie die AmbiBack-Manager-App für Android:
+
+- **Steuerung:** LEDs ein- und ausschalten, Modus (*Ambient* oder *Video (PC)*, bei Kamera-Controllern *Kamera*), Helligkeit, eine feste Farbe, die Lichtszenen mit Geschwindigkeit und Intensität, die Gesundheitsszenen mit Pulstiefe und der Status des Controllers (WLAN, FPS, Speicher, Laufzeit, Firmware). Vor den schnell flackernden Szenen fragt AmbiBack einmal nach.
+- **Erweitert:** alle Einstellungen der Firmware in der AmbiBack-Web-App (LED-Anordnung, Farbkorrektur, Kamera, WLAN, Firmware-Update …). Die Web-App ist im Programm enthalten und braucht kein Internet.
+- **Weboberfläche:** die Seite, die der Controller selbst ausliefert.
+
+![Steuerung](../images/device_quick_en.png)
+
+![Szenen, Gesundheitsszenen und Status](../images/device_scenes_en.png)
+
+Solange AmbiBack PC Farben an den Controller sendet, steht er im Modus *Video*. Wählst du eine Farbe oder Szene, wechselt er zu *Ambient*; mit *Video (PC)* oder *Starten* kommt das Bild wieder.
+
 ## Weitere Befehle
 
-- **Details** (Doppelklick auf ein Gerät) öffnet die Webseite des Controllers mit allen Firmware-Einstellungen.
 - **Offline entfernen** entfernt alle Geräte, die gerade nicht erreichbar sind.
 - **Löschen** entfernt das ausgewählte Gerät aus der Liste. Ist es noch im Netz, findet *Geräte suchen* es wieder.

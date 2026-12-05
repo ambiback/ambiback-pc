@@ -115,6 +115,7 @@
             this.chDeviceName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.chDeviceIP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.chDeviceStatus = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.chDeviceVersion = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.contextMenuDevices = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripMenuItemShowDetails = new System.Windows.Forms.ToolStripMenuItem();
             this.connectWifiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -1005,7 +1006,8 @@
             this.chDeviceType,
             this.chDeviceName,
             this.chDeviceIP,
-            this.chDeviceStatus});
+            this.chDeviceStatus,
+            this.chDeviceVersion});
             this.LVDevices.ContextMenuStrip = this.contextMenuDevices;
             this.LVDevices.FullRowSelect = true;
             this.LVDevices.GridLines = true;
@@ -1043,6 +1045,11 @@
             // 
             this.chDeviceStatus.Text = "Device Status";
             this.chDeviceStatus.Width = 100;
+            // 
+            // chDeviceVersion
+            // 
+            this.chDeviceVersion.Text = "Firmware";
+            this.chDeviceVersion.Width = 80;
             // 
             // contextMenuDevices
             // 
@@ -1265,6 +1272,7 @@
         private System.Windows.Forms.ColumnHeader chDeviceName;
         private System.Windows.Forms.ColumnHeader chDeviceIP;
         private System.Windows.Forms.ColumnHeader chDeviceStatus;
+        private System.Windows.Forms.ColumnHeader chDeviceVersion;
         private System.Windows.Forms.ImageList ILDevicesLarge;
         private System.Windows.Forms.ImageList ILDevicesSmall;
         private System.Windows.Forms.ToolStripMenuItem viewToolStripMenuItem;

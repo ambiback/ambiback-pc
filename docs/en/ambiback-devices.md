@@ -51,8 +51,23 @@ On the *Device* tab of the [settings](settings.md#device-tab) you choose how col
 - **TCP** needs a stable Wi-Fi.
 - **USB** for a controller connected directly to the PC.
 
+## Control and set up a device
+
+The **Firmware** column of the device list shows the firmware version a controller reports.
+
+**Details** (double-click a device) opens the device window with the same three views as the AmbiBack Manager app for Android:
+
+- **Quick Control:** switch the LEDs on and off, the mode (*Ambient* or *Video (PC)*, *Camera* on camera controllers), brightness, a solid color, the light scenes with speed and intensity, the health scenes with pulse depth, and the status of the controller (Wi-Fi, FPS, memory, uptime, firmware). Before the fast flickering scenes AmbiBack asks once.
+- **Full Control:** every firmware setting in the AmbiBack web app (LED layout, color correction, camera, Wi-Fi, firmware update …). The web app ships with the program and needs no internet.
+- **Web Interface:** the page the controller serves itself.
+
+![Quick Control](../images/device_quick_en.png)
+
+![Scenes, health scenes and status](../images/device_scenes_en.png)
+
+While AmbiBack PC sends colors to the controller, it is in *Video* mode. Choosing a color or scene switches it to *Ambient*; *Video (PC)* or *Start* brings the picture back.
+
 ## More commands
 
-- **Details** (double-click a device) opens the web page of the controller with all firmware settings.
 - **Remove Offline** removes every device that does not answer right now.
 - **Delete** removes the selected device from the list. If it is still on the network, *Find Devices* adds it again.

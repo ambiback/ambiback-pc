@@ -43,6 +43,11 @@ jobs:
             -BuildNumber $env:GITHUB_RUN_NUMBER `
             -OutRoot (Join-Path $env:RUNNER_TEMP 'build')
 
+      # Microsoft Store package with a test identity: checks that the MSIX can be built
+      - name: MSIX package (test identity)
+        shell: pwsh
+        run: ./installer/build-msix.ps1 -OutRoot (Join-Path $env:RUNNER_TEMP 'build')
+
       - name: Upload self test report and packages
         if: always()
         uses: actions/upload-artifact@v7

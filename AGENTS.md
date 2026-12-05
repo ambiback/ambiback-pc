@@ -22,3 +22,14 @@ AmbiBack PC is a C# .NET Framework WinForms app (`AmbiBack.PC.sln`). It captures
 - Release builds write errors and events to `ambiback.log` in the data folder: the program folder when it is writable, otherwise `%LOCALAPPDATA%\AmbiBack\PC`. The log is moved to `.old` at 1 MB.
 - `CGlobals.LogEvent(...)` writes events that belong in that log. `CGlobals.DebugOutput(...)` is debug output only; its facility "Error" (exceptions) also reaches the log.
 - Expected failures, such as COM ports that are not controllers, must not be logged as errors.
+
+## AmbiBack device window and web app
+
+- `frmDeviceAmbiBack` has the views of the AmbiBack Manager for Android: *Quick Control* (native, `AmbiBackApi` + `DeviceControls.cs`), *Full Control* (the AmbiBack web app) and *Web Interface* (the controller's own page).
+- The web app is the build of the `ambiback-ui` repository in `webui\` (index.html, icon.svg, assets\). It is served from that folder on the device's origin (`http://<device>/ambiback-pc-ui/`, WebView2 `WebResourceRequested`), so it needs no CORS and no internet. To update it: `npm run build` in ambiback-ui, then replace `webui\index.html`, `webui\icon.svg` and `webui\assets\*` with the files from `dist\`.
+- Quick Control uses the same firmware calls as the Android app: `/getparamatersasjson`, `/getstatusasjson`, `/setcolormode`, `/setcolor`, `/setparam` (ranges: brightness 0-255, ambientpreset 0-15, speed 1-10, intensity and health depth 1-100).
+
+## Microsoft Store (MSIX)
+
+- `installer\build-msix.ps1` packs the staging folder of `build-installer.ps1` as MSIX (manifest template `installer\msix\AppxManifest.xml`). Store identity from the repository variables `MSIX_*`; details in `docs\store\README.md`.
+- `AppPaths.IsPackaged` is true in the package: data always in `%LOCALAPPDATA%\AmbiBack\PC`, autostart through the package's startup task (no Run key), no setup hand-over.
