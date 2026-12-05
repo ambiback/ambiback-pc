@@ -36,6 +36,15 @@ Import-Certificate -FilePath D:\.build\ambiback-pc\release\dist\AmbiBack-PC-test
 
 Vorher die installierte AmbiBack-Version beenden (es läuft nur eine Instanz). Vor der Einreichung das Paket mit dem *Windows App Certification Kit* prüfen (`appcert.exe` aus dem Windows SDK).
 
+Das Kit läuft nur als Administrator:
+
+```powershell
+& "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath D:\.build\ambiback-pc\release\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
+elease\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
+```
+
+Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.Start` (öffnet Links und die Windows-Einstellungen) und die Zeichenfolge „cmd“ (ein JSON-Feld der Govee-LAN-Befehle, kein Programmaufruf); das ist ein Hinweis, kein Ausschlussgrund. Das Paket ist x64 und enthält nur den x64-WebView2-Loader, sonst schlägt *Platform appropriate files* fehl.
+
 ## Einreichung in Partner Center
 
 1. App-Namen **AmbiBack PC** reservieren.
