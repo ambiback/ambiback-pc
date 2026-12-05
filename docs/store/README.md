@@ -51,7 +51,7 @@ Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.
 2. *Eigenschaften:* Kategorie *Dienstprogramme & Tools* (Unterkategorie optional), Datenschutzrichtlinie: `https://github.com/ambiback/ambiback-pc/blob/main/PRIVACY.md`, Support: `https://github.com/ambiback/ambiback-pc/issues`.
 3. *Altersfreigabe:* Fragebogen ausfüllen (keine Nutzerinhalte, keine Käufe). Die Gesundheitsszenen erzeugen flackerndes Licht an den LEDs, nicht auf dem Bildschirm.
 4. *Pakete:* die `.msix` hochladen. Bei *runFullTrust* fragt Partner Center nach einer Begründung, z. B.: „Desktop-App (WinForms, .NET Framework): nimmt den Bildschirm per DXGI Desktop Duplication auf und steuert Leuchten über UDP/TCP im lokalen Netz und über serielle USB-Ports.“
-5. *Store-Einträge* Deutsch und Englisch: Texte aus [listing.md](listing.md), Screenshots (mind. 1, empfohlen 1366×768 oder größer) aus `docs/images/`.
+5. *Store-Einträge* Deutsch und Englisch: Texte aus [listing.md](listing.md), Screenshots aus [screenshots/](screenshots/) (`*_de.png` für Deutsch, `*_en.png` für Englisch, je 3 Stück, 1920×1080 und 1600×900). Sie zeigen Demo-Geräte; Adressen, Status und die Monitorvorschau sind nachbearbeitet.
 6. Einreichen. Die Prüfung dauert meist ein bis drei Werktage.
 
 ## Voraussetzungen beim Nutzer
