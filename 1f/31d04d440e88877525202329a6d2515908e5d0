@@ -1,0 +1,21 @@
+webui/assets/index-uY3dEzTi.js
+  s_039231c72aaed2::t_1f541a4cde1a72 9-10
+webui/index.html
+  s_039231c72aaed2::t_1bddd08d717420 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f31d04d440e88877525202329a6d2515908e5d0",
+  "prompts": {},
+  "sessions": {
+    "s_039231c72aaed2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15d126e1-583b-45a4-aa33-f08a7391081a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
