@@ -27,7 +27,7 @@ Funktionen:
 
 **Suchbegriffe:** Ambilight, LED, Hue, WLED, Bias Lighting, Hintergrundbeleuchtung, Govee
 
-**Neuerungen dieser Version:** Gerätefenster wie in der Android-App (Steuerung, Erweitert, Weboberfläche), Firmware-Version in der Geräteliste.
+**Neuerungen dieser Version:** Gerätefenster wie in der Android-App (Steuerung, Erweitert, Weboberfläche), Firmware-Version in der Geräteliste. Neues Symbol im Infobereich mit Statuspunkt: ein Klick öffnet das Programm, das Menü bietet mehr Funktionen. Eine gemeinsame Symbolleiste und eigene Menüs je Gerätetyp.
 
 ## English
 
@@ -56,4 +56,4 @@ Features:
 
 **Keywords:** ambilight, LED, Hue, WLED, bias lighting, backlight, Govee
 
-**What's new in this version:** device window as in the Android app (Quick Control, Full Control, Web Interface), firmware version in the device list.
+**What's new in this version:** Device window as in the Android app (Quick Control, Full Control, Web Interface), firmware version in the device list. New notification area icon with a status dot: a single click opens the program, and the menu offers more functions. One shared toolbar and separate menus for each device type.

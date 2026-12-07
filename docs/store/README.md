@@ -40,7 +40,6 @@ Das Kit läuft nur als Administrator:
 
 ```powershell
 & "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath D:\.build\ambiback-pc\release\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
-elease\dist\AmbiBack-PC-<Version>.msix -reportoutputpath $env:TEMP\wack.xml
 ```
 
 Erwartet: Gesamtergebnis *PASS*. Der Test *Blocked executables* meldet `Process.Start` (öffnet Links und die Windows-Einstellungen) sowie die Zeichenfolgen „cmd“ (ein JSON-Feld der Govee-LAN-Befehle) und „dNX“ (Zufallstreffer in den Binärdaten), keines davon ist ein Programmaufruf; das ist ein Hinweis, kein Ausschlussgrund. Das Paket ist x64 und enthält nur den x64-WebView2-Loader, sonst schlägt *Platform appropriate files* fehl.
