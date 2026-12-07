@@ -18,6 +18,9 @@ namespace AmbiBack
         // --- Needed for interaction
         public frmMain m_ParentForm;
 
+        /// <summary>Type chosen in the menu: preselected, and the automatic detection is off.</summary>
+        public DeviceType? PresetType;
+
         public frmAddDevice()
         {
             InitializeComponent();
@@ -367,6 +370,14 @@ namespace AmbiBack
 
             cbDeviceType.DataSource = arDevices;
             cbDeviceType.DisplayMember = "LongName";
+
+            if (PresetType.HasValue)
+            {
+                foreach (ListBoxDevice item in arDevices)
+                    if (item.ID == (int)PresetType.Value)
+                        cbDeviceType.SelectedItem = item;
+                chkAutoDiscover.Checked = false;
+            }
 
             this.chkAutoDiscover_CheckedChanged(sender, e); 
         }

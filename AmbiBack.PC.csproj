@@ -150,6 +150,10 @@
     <Compile Include="WebViewHost.cs" />
     <Compile Include="Localization.cs" />
     <Compile Include="Theme.cs" />
+    <Compile Include="frmMain.Devices.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmMain.Tray.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
       <SubType>Form</SubType>

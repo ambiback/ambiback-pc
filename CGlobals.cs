@@ -865,6 +865,22 @@ namespace AmbiBack
                 case DeviceType.AmbiBack_Cam_Phone_Controller:
                     szReturn = "ambiback_cam";
                     break;
+                // Symbols drawn by frmMain (letter on the type's color)
+                case DeviceType.WledDdp:
+                    szReturn = "wled";
+                    break;
+                case DeviceType.GoveeLan:
+                    szReturn = "govee";
+                    break;
+                case DeviceType.OpenRgb:
+                    szReturn = "openrgb";
+                    break;
+                case DeviceType.Nanoleaf:
+                    szReturn = "nanoleaf";
+                    break;
+                case DeviceType.Lifx:
+                    szReturn = "lifx";
+                    break;
             }
             return szReturn;
         }
