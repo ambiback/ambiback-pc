@@ -1,0 +1,33 @@
+Localization.cs
+  s_5c0dec7dff1040::t_3186148a95b111 98-120,493-515
+frmMain.cs
+  s_5c0dec7dff1040::t_de60708a44ab44 1858-1859,1904
+CGlobals.cs
+  s_5c0dec7dff1040::t_de60708a44ab44 868-883
+frmAddDevice.cs
+  s_5c0dec7dff1040::t_bb6930eb3e10cc 21-23,374-381
+AmbiBack.PC.csproj
+  s_5c0dec7dff1040::t_3186148a95b111 153-156
+frmMain.Style.cs
+  s_5c0dec7dff1040::t_94063df7a3cc61 11,14,17-18,51-57,151-153,400-406,408-416,449-451
+  s_5c0dec7dff1040::t_d7e8cda0c5fff9 407
+frmMain.Devices.cs
+  s_5c0dec7dff1040::t_00156206a93453 383-387
+  s_5c0dec7dff1040::t_3186148a95b111 1-382,388-670
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bdc8985f122948e02b57dd028af141bb07771e7a",
+  "prompts": {},
+  "sessions": {
+    "s_5c0dec7dff1040": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02d002ab-7fd8-4443-8828-cbc75d7bcaf7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
