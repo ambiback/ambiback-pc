@@ -94,9 +94,6 @@ namespace AmbiBack
         private IntPtr hPowerScheme;
         #endregion
 
-        // Other helpers
-        private Point pNotifyIcon;
-
         public void RegisterForPowerNotifications(IntPtr hwnd)
         {
             hPowerSrc = CGlobals.RegisterPowerSettingNotification(hwnd, ref CGlobals.GUID_ACDC_POWER_SOURCE, CGlobals.DEVICE_NOTIFY_WINDOW_HANDLE);
@@ -890,9 +887,6 @@ namespace AmbiBack
                     }
                 }
             }
-
-            // Make sure Ballon can be displayed
-            nficon.Tag = false;
 
             // Enum Comports manuall first!
             timerComPort_Tick(null, null);
@@ -2229,78 +2223,14 @@ namespace AmbiBack
             this.Hide();
         }
 
-        private void nficon_BalloonTipShown(object sender, EventArgs e)
-        {
-            nficon.Tag = true;
-        }
-        private void nficon_BalloonTipClosed(object sender, EventArgs e)
-        {
-            nficon.Tag = false;
-        }
-
-        private void nficon_MouseMove(object sender, MouseEventArgs e)
-        {
-            try
-            {
-                if ((bool)nficon.Tag == false)
-                {
-                    TimerTaskIcon.Enabled = true;
-                }
-                pNotifyIcon = Cursor.Position;
-            }
-            catch (Exception)
-            {
-                // DO NOTHING
-            }
-        }
-
         private void exitFromTaskIcon_Click(object sender, EventArgs e)
         {
-            nficon.Tag = false;
             exitToolStripMenuItem_Click(sender, e);
         }
 
         private void showToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            nficon.Tag = false;
-            this.Show();
-        }
-
-        private void nficon_DoubleClick(object sender, EventArgs e)
-        {
-            nficon.Tag = false;
-            this.Show();
-        }
-
-        private void TimerTaskIcon_Tick(object sender, EventArgs e)
-        {
-            try
-            {
-                TimerTaskIcon.Enabled = false;
-
-                if (pNotifyIcon == Cursor.Position)
-                {
-                    string szNew = "";
-                    int iNum = 1;
-                    foreach (Control myControl in panScreens.Controls)
-                    {
-                        AmbiMonitor myAmbiScreen = (AmbiMonitor)myControl;
-                        szNew += L.F("mon_title", iNum) + ": " + (myAmbiScreen.AmbiBackRunning ? (myAmbiScreen.screenHelper != null ? myAmbiScreen.szLastStatus : "") : L.T("mon_idle")) + "\r\n";
-                        iNum++;
-                    }
-                    nficon.BalloonTipIcon = ToolTipIcon.Info;
-                    nficon.BalloonTipText = szNew;
-                    nficon.ShowBalloonTip(5000);
-                }
-                else
-                {
-                    nficon.Tag = false;
-                }
-            }
-            catch (Exception ex)
-            {
-                CGlobals.HandleException("TimerTaskIcon_Tick", ex);
-            }
+            ShowFromTray();
         }
 
         private void timerComPort_Tick(object sender, EventArgs e)
