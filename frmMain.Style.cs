@@ -9,7 +9,6 @@ namespace AmbiBack
     {
         private ToolStripButton btnModeEasy, btnModeAdvanced;
         private ToolStripMenuItem mnuModeEasy, mnuModeAdvanced, mnuFind, mnuWifi, mnuCleanup;
-        private ToolStripMenuItem trayStatus, trayStart, trayStop;
         private Label lblDevicesEmpty;
 
         // App toolbar: status, Hue Bridge and options, mode switch, start / stop all
@@ -124,16 +123,7 @@ namespace AmbiBack
             lblDebug.TextAlign = ContentAlignment.MiddleRight;
             lblDebug.ForeColor = Theme.SecondaryText;
 
-            // Tray menu: status line and start/stop for all monitors
-            trayStatus = new ToolStripMenuItem { Enabled = false };
-            trayStart = new ToolStripMenuItem(null, null, (s, e) => StartStopAll(true));
-            trayStop = new ToolStripMenuItem(null, null, (s, e) => StartStopAll(false));
-            contextMenuTaskIcon.Items.Insert(0, trayStatus);
-            contextMenuTaskIcon.Items.Insert(1, new ToolStripSeparator());
-            contextMenuTaskIcon.Items.Insert(2, trayStart);
-            contextMenuTaskIcon.Items.Insert(3, trayStop);
-            contextMenuTaskIcon.Items.Insert(4, new ToolStripSeparator());
-            contextMenuTaskIcon.Opening += (s, e) => UpdateTrayMenu();
+            InitTray();
 
             L.LanguageChanged += (s, e) => { if (!IsDisposed) BeginInvoke((Action)ApplyTexts); };
             ApplyTexts();
@@ -227,10 +217,7 @@ namespace AmbiBack
             cbConnectionType.SelectedValueChanged += cbConnectionType_SelectedValueChanged;
             ApplyModeTexts();
 
-            showToolStripMenuItem.Text = L.T("tray_show");
-            exitFromTaskIcon.Text = L.T("tray_exit");
-            trayStart.Text = L.T("tray_start");
-            trayStop.Text = L.T("tray_stop");
+            ApplyTrayTexts();
 
             foreach (Control c in panScreens.Controls)
             {
@@ -394,8 +381,7 @@ namespace AmbiBack
 
             UpdateAppToolbar(running, total);
 
-            string tip = L.T("app") + " – " + (running > 0 ? L.F("tray_running", running, total) : L.T("tray_idle"));
-            nficon.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
+            UpdateTrayIcon(running, total);
             PlaceEmptyLabel();
         }
 
@@ -576,14 +562,6 @@ namespace AmbiBack
                     item.Checked = lamp.InGroup;
             if (selectedAmbiScreen != null)
                 selectedAmbiScreen.SetControlsBySelectedDevice();
-        }
-
-        private void UpdateTrayMenu()
-        {
-            int total, running = RunningMonitors(out total);
-            trayStatus.Text = running > 0 ? L.F("tray_running", running, total) : L.T("tray_idle");
-            trayStart.Enabled = running < total;
-            trayStop.Enabled = running > 0;
         }
 
         /// <summary>Start or stop every enabled monitor that has linked devices.</summary>

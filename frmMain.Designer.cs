@@ -129,7 +129,6 @@
             this.panScreens = new System.Windows.Forms.Panel();
             this.splitMain = new System.Windows.Forms.Splitter();
             this.tsConMain = new System.Windows.Forms.ToolStripContainer();
-            this.TimerTaskIcon = new System.Windows.Forms.Timer(this.components);
             this.timerComPort = new System.Windows.Forms.Timer(this.components);
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.cmdClearDebug = new System.Windows.Forms.Button();
@@ -359,13 +358,8 @@
             // 
             this.nficon.ContextMenuStrip = this.contextMenuTaskIcon;
             this.nficon.Icon = ((System.Drawing.Icon)(resources.GetObject("nficon.Icon")));
-            this.nficon.Tag = "";
             this.nficon.Text = "AmbiBack PC";
             this.nficon.Visible = true;
-            this.nficon.BalloonTipClosed += new System.EventHandler(this.nficon_BalloonTipClosed);
-            this.nficon.BalloonTipShown += new System.EventHandler(this.nficon_BalloonTipShown);
-            this.nficon.DoubleClick += new System.EventHandler(this.nficon_DoubleClick);
-            this.nficon.MouseMove += new System.Windows.Forms.MouseEventHandler(this.nficon_MouseMove);
             // 
             // contextMenuTaskIcon
             // 
@@ -1170,11 +1164,6 @@
             // 
             this.tsConMain.TopToolStripPanel.Controls.Add(this.tsDevices);
             // 
-            // TimerTaskIcon
-            // 
-            this.TimerTaskIcon.Interval = 2500;
-            this.TimerTaskIcon.Tick += new System.EventHandler(this.TimerTaskIcon_Tick);
-            // 
             // timerComPort
             // 
             this.timerComPort.Interval = 1000;
@@ -1339,7 +1328,6 @@
         private System.Windows.Forms.ContextMenuStrip contextMenuTaskIcon;
         private System.Windows.Forms.ToolStripMenuItem exitFromTaskIcon;
         private System.Windows.Forms.ToolStripMenuItem showToolStripMenuItem;
-        private System.Windows.Forms.Timer TimerTaskIcon;
         private System.Windows.Forms.Timer timerComPort;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripButton btnConfig;

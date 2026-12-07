@@ -84,6 +84,7 @@ namespace AmbiBack
             { "tray_start", "Start All Monitors" },
             { "tray_stop", "Stop All Monitors" },
             { "tray_exit", "Exit" },
+            { "tray_mode", "Mode" },
             { "tray_running", "Running on {0} of {1} monitors" },
             { "tray_idle", "Not running" },
 
@@ -457,6 +458,7 @@ namespace AmbiBack
             { "tray_start", "Alle Monitore starten" },
             { "tray_stop", "Alle Monitore stoppen" },
             { "tray_exit", "Beenden" },
+            { "tray_mode", "Modus" },
             { "tray_running", "Läuft auf {0} von {1} Monitoren" },
             { "tray_idle", "Gestoppt" },
 
