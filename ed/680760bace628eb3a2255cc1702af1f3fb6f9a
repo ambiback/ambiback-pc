@@ -1,0 +1,19 @@
+Properties/AssemblyInfo.cs
+  s_5c0dec7dff1040::t_e23e45898c5959 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ed680760bace628eb3a2255cc1702af1f3fb6f9a",
+  "prompts": {},
+  "sessions": {
+    "s_5c0dec7dff1040": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02d002ab-7fd8-4443-8828-cbc75d7bcaf7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
