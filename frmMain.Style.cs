@@ -8,13 +8,14 @@ namespace AmbiBack
     public partial class frmMain
     {
         private ToolStripButton btnModeEasy, btnModeAdvanced;
-        private ToolStripMenuItem mnuModeEasy, mnuModeAdvanced, mnuFind, mnuWifi, mnuCleanup;
+        private ToolStripMenuItem mnuModeEasy, mnuModeAdvanced;
         private Label lblDevicesEmpty;
 
-        // App toolbar: status, Hue Bridge and options, mode switch, start / stop all
+        // App toolbar: status, find and add devices, options, mode switch, start / stop all
         private ToolStrip tsApp;
         private ToolStripLabel tbStatus;
-        private ToolStripButton tbHue, tbOptions, tbStartStop;
+        private ToolStripButton tbFind, tbOptions, tbStartStop;
+        private ToolStripDropDownButton tbAdd;
         private ToolStripMenuItem mnuStartAll, mnuStopAll;
 
         private int Px(int v) { return (int)Math.Round(v * DeviceDpi / 96.0); }
@@ -47,22 +48,13 @@ namespace AmbiBack
             viewToolStripMenuItem.DropDownItems.Insert(1, mnuModeAdvanced);
             viewToolStripMenuItem.DropDownItems.Insert(2, new ToolStripSeparator());
 
-            // Devices menu: every toolbar command is also in the menu
-            mnuFind = new ToolStripMenuItem(null, null, btnEnumDevices_Click) { ShortcutKeys = Keys.F5 };
-            mnuWifi = new ToolStripMenuItem(null, null, connectWifiToolStripMenuItem_Click);
-            mnuCleanup = new ToolStripMenuItem(null, null, btnCleanup_Click);
-            devicesToolStripMenuItem.DropDownItems.Insert(0, mnuFind);
-            devicesToolStripMenuItem.DropDownItems.Insert(1, new ToolStripSeparator());
-            devicesToolStripMenuItem.DropDownItems.Add(mnuWifi);
-            devicesToolStripMenuItem.DropDownItems.Add(new ToolStripSeparator());
-            devicesToolStripMenuItem.DropDownItems.Add(mnuCleanup);
-            devicesToolStripMenuItem.DropDownOpening += (s, e) =>
-            {
-                bool sel = LVDevices.SelectedItems.Count > 0;
-                viewDetailsToolStripMenuItem.Enabled = sel;
-                deleteToolStripMenuItem.Enabled = sel;
-                mnuWifi.Enabled = sel && currentSelectedDevice != null && currentSelectedDevice.IsSerial();
-            };
+            // Devices menu, context menu of the list and the card on the Device tab (frmMain.Devices.cs)
+            AddTypeImages();
+            InitDeviceMenus();
+            InitDeviceCard();
+
+            // One toolbar: the commands of the former device toolbar are in the app toolbar and the menus
+            tsConMain.TopToolStripPanelVisible = false;
 
 
             // Device toolbar: the same symbol set as the app toolbar
@@ -138,11 +130,8 @@ namespace AmbiBack
             saveSettingsToolStripMenuItem.Text = L.T("m_save");
             exitToolStripMenuItem.Text = L.T("m_exit");
             devicesToolStripMenuItem.Text = L.T("m_devices");
-            mnuFind.Text = L.T("m_find");
             addDeviceToolStripMenuItem.Text = L.T("m_add");
             viewDetailsToolStripMenuItem.Text = L.T("m_details");
-            mnuWifi.Text = L.T("m_wifi");
-            mnuCleanup.Text = L.T("m_cleanup");
             deleteToolStripMenuItem.Text = L.T("m_delete");
             toolsToolStripMenuItem.Text = L.T("m_tools");
             connectHueBridgeToolStripMenuItem.Text = L.T("m_hue");
@@ -159,8 +148,9 @@ namespace AmbiBack
             mnuAbout.Text = L.T("m_about");
             btnModeEasy.Text = L.T("mode_easy");
             btnModeAdvanced.Text = L.T("mode_advanced");
-            tbHue.Text = L.T("tb_hue");
-            tbHue.ToolTipText = L.T("tb_hue_tip");
+            tbFind.Text = L.T("tb_find");
+            tbFind.ToolTipText = L.T("tb_find_tip");
+            tbAdd.Text = L.T("tb_add_device");
             tbOptions.Text = L.T("tb_options");
             tbOptions.ToolTipText = L.T("tb_options_tip");
             mnuStartAll.Text = L.T("tray_start");
@@ -407,7 +397,23 @@ namespace AmbiBack
             tbStatus = new ToolStripLabel { Margin = new Padding(0, 0, Px(16), 0), ImageAlign = ContentAlignment.MiddleLeft };
             tbStatus.Font = Theme.CardTitleFont;
 
-            tbHue = AppButton(Theme.Glyphs.Lightbulb, (s, e) => connectHueBridgeToolStripMenuItem_Click(s, e));
+            tbFind = AppButton(Theme.Glyphs.Search, btnEnumDevices_Click);
+            tbAdd = new ToolStripDropDownButton
+            {
+                DisplayStyle = ToolStripItemDisplayStyle.ImageAndText,
+                TextImageRelation = TextImageRelation.ImageBeforeText,
+                Padding = new Padding(Px(8), Px(4), Px(6), Px(4)),
+                Margin = new Padding(0, 0, Px(4), 0),
+                AutoToolTip = false,   // a tooltip would cover the first entry of the open list
+            };
+            SetGlyph(tbAdd, Theme.Glyphs.Add, Theme.PrimaryText);
+            tbAdd.DropDown.Renderer = new FlatToolStripRenderer();
+            tbAdd.DropDownItems.Add("-");   // filled when it opens, in the current language
+            tbAdd.DropDownOpening += (s, e) =>
+            {
+                tbAdd.DropDownItems.Clear();
+                tbAdd.DropDownItems.AddRange(BuildAddItems().ToArray());
+            };
             tbOptions = AppButton(Theme.Glyphs.Settings, (s, e) => optionsToolStripMenuItem.PerformClick());
 
             // Right edge (added from the right): Start All / Stop All, then the mode switch
@@ -440,7 +446,9 @@ namespace AmbiBack
             {
                 tbStatus,
                 new ToolStripSeparator(),
-                tbHue,
+                tbFind,
+                tbAdd,
+                new ToolStripSeparator(),
                 tbOptions,
                 tbStartStop,
                 btnModeAdvanced,

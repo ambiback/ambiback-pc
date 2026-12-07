@@ -1855,6 +1855,8 @@ namespace AmbiBack
             try
             {
                 this.Cursor = Cursors.WaitCursor;
+                if (LVDevices.SelectedItems.Count == 0)
+                    ShowDeviceCard(null);
 
                 if (LVDevices.SelectedItems.Count > 0 && LVDevices.SelectedItems[0].Tag != null)
                 {
@@ -1899,6 +1901,7 @@ namespace AmbiBack
 
                     // Devices with modes (Govee, OpenRGB) use the connection row for them
                     ShowModeRow(selectedDevice as CDeviceLedStrip);
+                    ShowDeviceCard(selectedDevice);
 
 #if USE_DREAMSCREEN
                     // Device bases settings 
