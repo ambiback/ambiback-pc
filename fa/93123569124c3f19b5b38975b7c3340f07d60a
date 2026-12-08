@@ -1,0 +1,21 @@
+README.de.md
+  s_aa049a65763d2d::t_1aad7e9553caa8 13,15-17,20
+README.md
+  s_aa049a65763d2d::t_3578ad96670de4 13,15-17,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa93123569124c3f19b5b38975b7c3340f07d60a",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
