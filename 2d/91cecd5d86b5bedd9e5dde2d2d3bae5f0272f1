@@ -1,0 +1,21 @@
+docs/store/listing.md
+  s_aa049a65763d2d::t_7aa3953b6347ef 7,11,14-28,33,41,45,48-62,67
+docs/store/README.md
+  s_aa049a65763d2d::t_64d34b99445654 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2d91cecd5d86b5bedd9e5dde2d2d3bae5f0272f1",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
