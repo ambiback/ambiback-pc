@@ -10,12 +10,14 @@ Es gehört zum [AmbiBack-Projekt](https://github.com/ambiback) und arbeitet mit 
 
 ## Download
 
-Die aktuelle Version gibt es auf der [Release-Seite](https://github.com/ambiback/ambiback-pc/releases/latest):
+**[AmbiBack PC im Microsoft Store](https://apps.microsoft.com/detail/9N1PF699VFJQ)** – kostenlos, installiert und aktualisiert sich automatisch. Empfohlen.
 
-- **`AmbiBack-PC-<Version>-setup.exe`** – Setup auf Deutsch oder Englisch, installiert ohne Administratorrechte. Empfohlen.
+Alternativ gibt es die aktuelle Version auf der [Release-Seite](https://github.com/ambiback/ambiback-pc/releases/latest):
+
+- **`AmbiBack-PC-<Version>-setup.exe`** – Setup auf Deutsch oder Englisch, installiert ohne Administratorrechte.
 - **`AmbiBack-PC-<Version>.zip`** – portable Version, einfach entpacken.
 
-Voraussetzung ist Windows 10 oder 11. Die Dateien sind nicht signiert, daher kann Windows SmartScreen beim ersten Start warnen: Klicke auf **Weitere Informationen** und dann auf **Trotzdem ausführen**.
+Voraussetzung ist Windows 10 oder 11. Die Dateien auf der Release-Seite sind nicht signiert, daher kann Windows SmartScreen beim ersten Start warnen: Klicke auf **Weitere Informationen** und dann auf **Trotzdem ausführen**.
 
 ## Schnellstart
 
