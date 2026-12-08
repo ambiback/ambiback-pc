@@ -66,4 +66,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** Device window as in the Android app (Quick Control, Full Control, Web Interface), firmware version in the device list. New notification area icon with a status dot: a single click opens the program, and the menu offers more functions. One shared toolbar and separate menus for each device type.
+**What's new in this version:** Full Control sets every lamp an Android phone with AmbiBack Cam sends to: zones, brightness and colours of each Hue light and each Nanoleaf panel, plus lowest brightness, delay and smoothing for each lamp. The camera picture keeps its own shape.
