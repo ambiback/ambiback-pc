@@ -12,12 +12,26 @@
 
 ## Download
 
-Lade die aktuelle Version von der [Release-Seite](https://github.com/ambiback/ambiback-pc/releases/latest). Jedes Release hat zwei Dateien:
+Am einfachsten geht es über den **[Microsoft Store](https://apps.microsoft.com/detail/9N1PF699VFJQ)**: kostenlos, ohne SmartScreen-Warnung, und Windows hält AmbiBack aktuell. Siehe [Aus dem Microsoft Store installieren](#aus-dem-microsoft-store-installieren).
+
+Alternativ lädst du die aktuelle Version von der [Release-Seite](https://github.com/ambiback/ambiback-pc/releases/latest). Jedes Release hat zwei Dateien:
 
 | Datei | Nimm sie, wenn |
 | --- | --- |
-| `AmbiBack-PC-<Version>-setup.exe` | du eine normale Installation mit Startmenü-Eintrag, Autostart und Deinstallation willst. Empfohlen. |
+| `AmbiBack-PC-<Version>-setup.exe` | du eine normale Installation mit Startmenü-Eintrag, Autostart und Deinstallation willst. |
 | `AmbiBack-PC-<Version>.zip` | du eine portable Kopie willst, etwa auf einem USB-Stick, oder kein Setup ausführen kannst. |
+
+## Aus dem Microsoft Store installieren
+
+1. Öffne [AmbiBack PC im Microsoft Store](https://apps.microsoft.com/detail/9N1PF699VFJQ) und klicke auf **Herunterladen** (oder **Installieren**).
+2. Starte AmbiBack PC über das Startmenü.
+
+Die Store-Version braucht Windows 10 Version 1809 oder neuer. Sie unterscheidet sich in ein paar Punkten vom Setup:
+
+- **Autostart:** Die Option in den [Einstellungen](settings.md) zeigt einen Link zu Windows *Einstellungen › Apps › Autostart*; schalte AmbiBack PC dort ein.
+- **Updates** kommen über den Store.
+- **Einstellungen** liegen unter `%LOCALAPPDATA%\AmbiBack\PC`. Hast du vorher das Setup oder die ZIP-Version benutzt und gibt es den Ordner schon, teilen sich beide Versionen Einstellungen und Geräte.
+- **WebView2** (für *Erweitert*, *Weboberfläche* und die Kalibriervideos) installiert der Store nicht mit. Windows 11 hat es, unter Windows 10 kommt es meist mit Edge. Fehlt es, zeigen diese Ansichten einen Hinweis; Steuerung und Umgebungslicht funktionieren ohne.
 
 ## Mit dem Setup installieren
 
@@ -60,7 +74,9 @@ Einstellungen und Geräteliste liegen im Programmordner, wenn dieser beschreibba
 
 ## Aktualisieren
 
-Starte das Setup der neuen Version. Es beendet ein laufendes AmbiBack, ersetzt die Dateien und startet es wieder. Einstellungen und Geräte bleiben erhalten.
+Die Store-Version aktualisiert sich über den Microsoft Store.
+
+Bei der Setup-Version starte das Setup der neuen Version. Es beendet ein laufendes AmbiBack, ersetzt die Dateien und startet es wieder. Einstellungen und Geräte bleiben erhalten.
 
 Bei der ZIP-Version entpackst du die neue Version über den alten Ordner.
 
