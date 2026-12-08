@@ -10,12 +10,14 @@ It is part of the [AmbiBack project](https://github.com/ambiback) and works with
 
 ## Download
 
-Get the latest version from the [releases page](https://github.com/ambiback/ambiback-pc/releases/latest):
+**[Get AmbiBack PC from the Microsoft Store](https://apps.microsoft.com/detail/9N1PF699VFJQ)** – free, installs and updates automatically. Recommended.
 
-- **`AmbiBack-PC-<version>-setup.exe`** – setup in German or English, installs without administrator rights. Recommended.
+Or get the latest version from the [releases page](https://github.com/ambiback/ambiback-pc/releases/latest):
+
+- **`AmbiBack-PC-<version>-setup.exe`** – setup in German or English, installs without administrator rights.
 - **`AmbiBack-PC-<version>.zip`** – portable version, just unzip.
 
-Windows 10 or 11 is required. The files are not code-signed, so Windows SmartScreen may warn on first start: click **More info**, then **Run anyway**.
+Windows 10 or 11 is required. The files on the releases page are not code-signed, so Windows SmartScreen may warn on first start: click **More info**, then **Run anyway**.
 
 ## Quick start
 
