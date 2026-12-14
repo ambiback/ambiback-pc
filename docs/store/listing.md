@@ -32,7 +32,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Gerätefenster wie in der Android-App (Steuerung, Erweitert, Weboberfläche), Firmware-Version in der Geräteliste. Neues Symbol im Infobereich mit Statuspunkt: ein Klick öffnet das Programm, das Menü bietet mehr Funktionen. Eine gemeinsame Symbolleiste und eigene Menüs je Gerätetyp.
+**Neuerungen dieser Version:** Die Steuerung stellt die Farben eines Android-Handys mit AmbiBack Cam ein (Sättigung, Farbtemperatur, Schwarzwert mit Messung). Erweitert hat neue Einstellungen des Handys: Licht beim Öffnen der App starten, Weitwinkelobjektiv und Zoom.
 
 ## English
 
