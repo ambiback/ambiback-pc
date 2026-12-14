@@ -66,4 +66,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** Full Control sets every lamp an Android phone with AmbiBack Cam sends to: zones, brightness and colours of each Hue light and each Nanoleaf panel, plus lowest brightness, delay and smoothing for each lamp. The camera picture keeps its own shape.
+**What's new in this version:** Quick Control sets the colours of an Android phone with AmbiBack Cam (saturation, colour temperature, black level with a measurement). Full Control has new settings of the phone: start the light when the app is opened, wide-angle lens and zoom.
