@@ -50,7 +50,11 @@ namespace AmbiBack
         private readonly Label lblQuickState = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleCenter };
         private readonly Button btnRetry = new Button { Visible = false };
         private readonly List<SectionCard> cards = new List<SectionCard>();
-        private SectionCard cardPower, cardBrightness, cardColor, cardScenes, cardHealth, cardStatus;
+        private SectionCard cardPower, cardBrightness, cardColor, cardScenes, cardHealth, cardPhoneColors, cardStatus;
+        // Colours of a phone running AmbiBack Cam 0.2 or newer
+        private SliderRow sldSaturation, sldWarmth, sldBlack;
+        private readonly ToggleSwitch tglAutoBlack = new ToggleSwitch();
+        private bool hasPhoneColors;
         private readonly ToggleSwitch tglPower = new ToggleSwitch();
         private readonly TileGrid gridModes = new TileGrid { MinTileWidth = 110, TileHeight = 34, MaxColumns = 3 };
         private readonly RadioButton rbAmbient = new RadioButton(), rbVideo = new RadioButton(), rbCam = new RadioButton();
@@ -263,6 +267,25 @@ namespace AmbiBack
             sldHealthDepth.Committed += async (s, e) => await RunAsync(() => api.SetParamAsync("setambienthealthintensity", sldHealthDepth.Value), false);
             cardHealth.Controls.Add(sldHealthDepth);
 
+            // Colours of a phone (AmbiBack Cam 0.2): the same settings as on its Light page
+            cardPhoneColors = AddCard();
+            sldSaturation = new SliderRow("", 0, 200, v => v + " %");
+            sldSaturation.Committed += async (s, e) => await RunAsync(() => api.SetParamAsync("setphonesaturation", sldSaturation.Value), false);
+            cardPhoneColors.Controls.Add(sldSaturation);
+            sldWarmth = new SliderRow("", -50, 50, v => v > 0 ? "+" + v : v.ToString());
+            sldWarmth.Committed += async (s, e) => await RunAsync(() => api.SetParamAsync("setphonewarmth", sldWarmth.Value), false);
+            cardPhoneColors.Controls.Add(sldWarmth);
+            tglAutoBlack.CheckedChanged += async (s, e) =>
+            {
+                if (updatingUi) return;
+                sldBlack.Enabled = !tglAutoBlack.Checked;
+                await RunAsync(() => api.SetParamAsync("setphoneautoblack", tglAutoBlack.Checked ? 1 : 0), false);
+            };
+            cardPhoneColors.Controls.Add(tglAutoBlack);
+            sldBlack = new SliderRow("", 0, 64, null);
+            sldBlack.Committed += async (s, e) => await RunAsync(() => api.SetParamAsync("setphoneblacklevel", sldBlack.Value), false);
+            cardPhoneColors.Controls.Add(sldBlack);
+
             // Status
             cardStatus = AddCard();
             metrics.Add("wifi", "");
@@ -274,8 +297,8 @@ namespace AmbiBack
             metrics.Add("firmware", "");
             cardStatus.Controls.Add(metrics);
 
-            foreach (var row in new[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth }) row.Height = 36;
-            tglPower.Height = 32;
+            foreach (var row in new[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth, sldSaturation, sldWarmth, sldBlack }) row.Height = 36;
+            tglPower.Height = tglAutoBlack.Height = 32;
 
             quickScroll.Layout += (s, e) => LayoutQuick();
             statusTimer.Tick += async (s, e) => await PollStatusAsync();
@@ -306,8 +329,8 @@ namespace AmbiBack
             int x = margin + Math.Max(0, (avail - w) / 2);
             int y = margin + quickScroll.AutoScrollPosition.Y;
             int scaledRow = Px(36);
-            foreach (var row in new Control[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth }) row.Height = scaledRow;
-            tglPower.Height = Px(32);
+            foreach (var row in new Control[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth, sldSaturation, sldWarmth, sldBlack }) row.Height = scaledRow;
+            tglPower.Height = tglAutoBlack.Height = Px(32);
             foreach (var card in cards)
             {
                 if (!card.Visible) continue;
@@ -348,6 +371,12 @@ namespace AmbiBack
             cardHealth.Title = L.T("q_health");
             cardHealth.Subtitle = L.T("q_health_desc");
             sldHealthDepth.Title = L.T("q_health_depth");
+            cardPhoneColors.Title = L.T("q_phone_colors");
+            cardPhoneColors.Subtitle = L.T("q_phone_colors_desc");
+            sldSaturation.Title = L.T("q_saturation");
+            sldWarmth.Title = L.T("q_warmth");
+            tglAutoBlack.Text = L.T("q_auto_black");
+            sldBlack.Title = L.T("q_black_level");
             cardStatus.Title = L.T("q_status");
             metrics.Rename("wifi", L.T("q_st_wifi"));
             metrics.Rename("ledfps", L.T("q_st_ledfps"));
@@ -423,6 +452,7 @@ namespace AmbiBack
             btnRetry.Visible = false;
             cardPower.Visible = cardBrightness.Visible = cardStatus.Visible = true;
             cardColor.Visible = cardScenes.Visible = cardHealth.Visible = !hasCamera;
+            cardPhoneColors.Visible = hasPhoneColors;
             quickScroll.PerformLayout();
             await PollStatusAsync();
             if (tabs.SelectedTab == tabQuick) statusTimer.Start();
@@ -452,7 +482,17 @@ namespace AmbiBack
                 sldSpeed.Value = AmbiBackApi.GetInt(p, "ambientspeed", 5);
                 sldIntensity.Value = AmbiBackApi.GetInt(p, "ambientintensity", 50);
                 sldHealthDepth.Value = AmbiBackApi.GetInt(p, "ambienthealthintensity", 80);
-                foreach (var s in new[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth }) s.ResetCommitted();
+                // A phone with AmbiBack Cam 0.2 or newer reports its colours
+                hasPhoneColors = p.ContainsKey("phonesaturation");
+                if (hasPhoneColors)
+                {
+                    sldSaturation.Value = AmbiBackApi.GetInt(p, "phonesaturation", 100);
+                    sldWarmth.Value = AmbiBackApi.GetInt(p, "phonewarmth", 0);
+                    sldBlack.Value = AmbiBackApi.GetInt(p, "phoneblacklevel", 0);
+                    tglAutoBlack.Checked = AmbiBackApi.GetInt(p, "phoneautoblack", 0) == 1;
+                    sldBlack.Enabled = !tglAutoBlack.Checked;
+                }
+                foreach (var s in new[] { sldBrightness, sldSpeed, sldIntensity, sldHealthDepth, sldSaturation, sldWarmth, sldBlack }) s.ResetCommitted();
                 SetPreset(AmbiBackApi.GetInt(p, "ambientpreset", 0));
                 ApplyMode(AmbiBackApi.GetInt(p, "ledmode", AmbiBackApi.ModeAmbient));
             }
