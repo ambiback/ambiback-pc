@@ -1,0 +1,19 @@
+Properties/AssemblyInfo.cs
+  s_08c3a4a5b483bf::t_b72da2e55704ab 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca200b1a885a8b2b5f6283d3a4365132ac6ebfc4",
+  "prompts": {},
+  "sessions": {
+    "s_08c3a4a5b483bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a275a6-1b0e-73a0-9e10-7b0794740ea3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
