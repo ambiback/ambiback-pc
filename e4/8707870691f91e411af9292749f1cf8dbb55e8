@@ -1,0 +1,23 @@
+.github/ISSUE_TEMPLATE/bug_report.yml
+  s_f035e1deb5e315::t_d8e7af7211f5c7 1-64
+.github/ISSUE_TEMPLATE/config.yml
+  s_f035e1deb5e315::t_11e80a2134826f 1-14
+.github/ISSUE_TEMPLATE/feature_request.yml
+  s_f035e1deb5e315::t_0206bba6c42997 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e48707870691f91e411af9292749f1cf8dbb55e8",
+  "prompts": {},
+  "sessions": {
+    "s_f035e1deb5e315": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcb5edfd-c63a-4265-80af-02bf35a40655",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
