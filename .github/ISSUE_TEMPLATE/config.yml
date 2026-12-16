@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or setup help / Frage oder Hilfe beim Einrichten
+    url: https://github.com/orgs/ambiback/discussions/categories/q-a
+    about: Ask the community in the Discussions. Fragen gerne auch auf Deutsch.
+  - name: Idea / Idee
+    url: https://github.com/orgs/ambiback/discussions/categories/ideas
+    about: Discuss ideas first, so others can join in.
+  - name: Show your setup / Zeig deinen Aufbau
+    url: https://github.com/orgs/ambiback/discussions/categories/show-and-tell
+    about: Photos and videos of your AmbiBack setup.
+  - name: Website
+    url: https://www.ambiback.de/
+    about: About the project and the devices.
