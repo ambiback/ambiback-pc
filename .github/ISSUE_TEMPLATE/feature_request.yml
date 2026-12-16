@@ -1,0 +1,27 @@
+name: Feature request / Wunsch
+description: Suggest a concrete improvement for AmbiBack PC. Schlag eine konkrete Verbesserung für AmbiBack PC vor.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For open ideas that need discussion, please use [Discussions › Ideas](https://github.com/orgs/ambiback/discussions/categories/ideas).
+        Offene Ideen, die erst besprochen werden sollen, passen besser in [Discussions › Ideas](https://github.com/orgs/ambiback/discussions/categories/ideas).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do? / Was möchtest du machen?
+      description: Describe the problem or the use case. / Beschreib das Problem oder den Anwendungsfall.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested solution / Lösungsvorschlag
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered / Andere Möglichkeiten, die du überlegt hast

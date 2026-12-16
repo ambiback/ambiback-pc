@@ -1,0 +1,64 @@
+name: Bug report / Fehler melden
+description: Something in AmbiBack PC does not work as expected. Etwas in AmbiBack PC funktioniert nicht wie erwartet.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Questions and setup help are better placed in the [Discussions](https://github.com/orgs/ambiback/discussions). For a report on how a light works, use the *Device test report* instead.
+        Danke für die Meldung! Fragen und Hilfe beim Einrichten passen besser in die [Discussions](https://github.com/orgs/ambiback/discussions). Du kannst auf Deutsch oder Englisch schreiben.
+
+        Please leave out passwords, keys and auth tokens. / Lass bitte Passwörter, Schlüssel und Auth-Tokens weg.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Was passiert?
+      description: What did you do, what did you expect, and what happened instead? / Was hast du gemacht, was hast du erwartet, was ist stattdessen passiert?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Schritte zum Nachstellen
+      placeholder: |
+        1. ...
+        2. ...
+
+  - type: input
+    id: version
+    attributes:
+      label: AmbiBack PC version / Version von AmbiBack PC
+      description: Help › About AmbiBack PC / Hilfe › Über AmbiBack PC
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and graphics card / Windows-Version und Grafikkarte
+      placeholder: e.g. Windows 11 24H2, NVIDIA RTX 4070, two monitors
+
+  - type: dropdown
+    id: receivers
+    attributes:
+      label: Receivers in use / Verwendete Empfänger
+      multiple: true
+      options:
+        - AmbiBack controller
+        - Philips Hue
+        - WLED / DDP
+        - Govee
+        - OpenRGB
+        - Nanoleaf
+        - LIFX
+        - DreamScreen
+        - None / Keine
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or screenshots / Log oder Screenshots
+      description: The file `ambiback.log` is in the program folder or in `%LOCALAPPDATA%\AmbiBack\PC`. / Die Datei `ambiback.log` liegt im Programmordner oder in `%LOCALAPPDATA%\AmbiBack\PC`.
+      render: text
