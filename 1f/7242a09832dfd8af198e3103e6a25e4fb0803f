@@ -1,0 +1,25 @@
+docs/en/govee.md
+  s_aa049a65763d2d::t_153c47314726fe 17,68,76,80-86,107
+CDeviceGovee.cs
+  s_aa049a65763d2d::t_3162f45f1f895e 7,47-51,151-155,157-158,164-195,306-307,309-310,312-364,387-392,417-469,471-512,514-527,529,531-544,546-558,560-561,564-583,585-587,590,593-597,601-607,609,612,618,620-634,684-685,687-689
+docs/de/govee.md
+  s_aa049a65763d2d::t_153c47314726fe 22,83,91,95-101,122
+HueSelfTest.cs
+  s_aa049a65763d2d::t_60f1e4be22c882 71-73,712-783
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f7242a09832dfd8af198e3103e6a25e4fb0803f",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
