@@ -14,7 +14,7 @@ The LAN API is off by default. Without it AmbiBack PC cannot find or control the
 2. Further down, under *Other*, switch on **LAN Control**.
 3. The app shows a note: with LAN Control the light can no longer be a *Distributed Gateway*, a sensor bound to it may work less well, and the light uses a little more power in standby. Tap **Confirm**.
 
-Not every model offers LAN Control. If it cannot be switched on and the app asks for a firmware update first, do the update: it is in the device settings next to the firmware version and needs Bluetooth, so keep the phone close to the light.
+Not every model offers LAN Control; Govee lists the models in its [LAN API guide](https://app-h5.govee.com/user-manual/wlan-guide). If a listed model has no switch, unplug the light for a moment and look again after about 30 minutes. If it cannot be switched on and the app asks for a firmware update first, do the update: it is in the device settings next to the firmware version and needs Bluetooth, so keep the phone close to the light.
 
 The PC and the light must be on the same network.
 
@@ -65,7 +65,7 @@ In *Segments* mode the layout works like for an [AmbiBack controller](ambiback-d
 2. Select the light. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
 3. Click **Start**.
 
-A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). Govee does not report how many segments a light has; set the counts so that the total matches the segments of your light, or the number the Govee app shows for DreamView. At most 255 colors are sent.
+A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). Over the LAN Govee does not report how many segments a light has. With an [API key](#names-and-segments-from-the-govee-app) AmbiBack PC takes the number from the Govee cloud; otherwise set the counts so that the total matches the segments of your light, or the number the Govee app shows for DreamView. At most 255 colors are sent.
 
 ## Settings
 
@@ -73,11 +73,17 @@ All sliders on the [*Colors* and *Device* tabs](settings.md) work for Govee:
 
 - **Frames per second**: 30 by default. In *Single color* mode at most 10 colors per second are sent anyway.
 - **Smoothing**: 0 (off) by default. Higher values fade the colors more softly; AmbiBack PC does this before sending.
-- **Red, Green, Blue**, **Color boost**, **Value gain**, **Maximum brightness** and **Minimum brightness** are applied in AmbiBack PC. The brightness set in the Govee app still limits the light.
+- **Red, Green, Blue**, **Color boost**, **Value gain**, **Maximum brightness** and **Minimum brightness** are applied in AmbiBack PC. While streaming AmbiBack PC sets the light to full brightness, so that only these sliders count (see below).
 
 ## Start and stop
 
-On start AmbiBack PC switches the light on. When it stops, the monitor turns off or the PC goes to sleep, a light in *Segments* mode returns to the scene or color set in the Govee app. In *Single color* mode it keeps the last color.
+On start AmbiBack PC asks the light how it is set (on or off, brightness, color), switches it on and sets it to full brightness. When AmbiBack stops, the monitor turns off or the PC goes to sleep, the light goes back to that state:
+
+- **Brightness** as before.
+- **If it was off**, it is switched off again.
+- **Color:** in *Segments* mode the light returns to the scene or color set in the Govee app. In *Single color* mode it gets its previous color; a scene (e.g. an effect from the Govee app) cannot be restored over the LAN.
+
+If the light does not answer the query at the start, AmbiBack PC leaves its brightness alone and leaves it on after the stop.
 
 Only one program can drive the light at a time: close DreamView in the Govee app and other tools that control the light over the LAN.
 
@@ -98,4 +104,5 @@ Add `single` at the end for *Single color* mode. It reports what the light answe
 | The light is not found | Is *LAN Control* switched on in the Govee Home app? Is the light on the same network? Some routers block multicast between Wi-Fi and LAN; **Add** it by IP address. A firewall must let UDP port 4002 in. |
 | The light stays on its own scene | In *Segments* mode: the model may not support DreamView, switch to *Single color*. Close DreamView in the Govee app. |
 | Colors on the wrong side | Change the start corner or direction on the monitor card. Check the counts per side against the segments of the light. |
+| The light stays on or brighter than before after the stop | It did not answer the query at the start (the answer comes in on UDP port 4002, which a firewall must let in). |
 | The colors change slowly | In *Single color* mode the light gets at most 10 colors per second. Use *Segments* if the model supports it. |

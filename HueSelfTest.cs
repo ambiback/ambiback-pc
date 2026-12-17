@@ -68,6 +68,9 @@ namespace AmbiBack.PhilipsHue
                 Test("Govee: razer segment colors", TestGoveeRazerColors),
                 Test("Govee: LAN commands as JSON", TestGoveeCommands),
                 Test("Govee: scan answer parsing", TestGoveeScan),
+                Test("Govee: status answer and brightness command", TestGoveeStatus),
+                Test("Govee: state put back after the stream", TestGoveeRestore),
+                Test("Govee: status query over the loopback", TestGoveeStatusQuery),
                 Test("Govee: device XML round trip", TestGoveeXml),
                 Test("Govee: cloud device list (names, segments)", TestGoveeCloudList),
                 Test("Govee: cloud name and segments on a device", TestGoveeCloudApply),
@@ -704,6 +707,78 @@ namespace AmbiBack.PhilipsHue
             Equal(20, (int)color["msg"]["data"]["color"]["g"]);
             Equal(0, (int)color["msg"]["data"]["colorTemInKelvin"]);
             Equal(0x0A141E, CDeviceGovee.AverageColor(new byte[] { 0, 0, 0, 20, 40, 60 }, 2));
+        }
+
+        private static void TestGoveeStatus()
+        {
+            var msg = Newtonsoft.Json.Linq.JObject.Parse("{\"msg\":{\"cmd\":\"devStatus\",\"data\":{\"onOff\":0,\"brightness\":40,\"color\":{\"r\":255,\"g\":128,\"b\":0},\"colorTemInKelvin\":0}}}")["msg"] as Newtonsoft.Json.Linq.JObject;
+            var status = CDeviceGovee.ParseStatusMessage(msg);
+            True(!status.On, "off");
+            Equal(40, status.Brightness);
+            Equal((byte)128, status.G);
+            Equal(0, status.ColorTemInKelvin);
+            var scan = Newtonsoft.Json.Linq.JObject.Parse("{\"msg\":{\"cmd\":\"scan\",\"data\":{\"ip\":\"10.0.0.2\"}}}")["msg"] as Newtonsoft.Json.Linq.JObject;
+            True(CDeviceGovee.ParseStatusMessage(scan) == null, "only devStatus answers count");
+            Equal("{\"msg\":{\"cmd\":\"brightness\",\"data\":{\"value\":100}}}", CDeviceGovee.BrightnessCommand(100));
+            Equal("{\"msg\":{\"cmd\":\"brightness\",\"data\":{\"value\":1}}}", CDeviceGovee.BrightnessCommand(0));
+            Equal("{\"msg\":{\"cmd\":\"devStatus\",\"data\":{}}}", CDeviceGovee.StatusCommand);
+            var white = Newtonsoft.Json.Linq.JObject.Parse(CDeviceGovee.ColorCommand(0, 0, 0, 12000));
+            Equal(9000, (int)white["msg"]["data"]["colorTemInKelvin"]);
+        }
+
+        private static void TestGoveeRestore()
+        {
+            string razerOff = CDeviceGovee.RazerCommand(CDeviceGovee.RazerEnablePacket(false));
+            // No answer at the start: only razer mode ends, as before
+            var none = CDeviceGovee.RestoreCommands(null, CDeviceGovee.ModeSegments);
+            Equal(1, none.Count);
+            Equal(razerOff, none[0]);
+            Equal(0, CDeviceGovee.RestoreCommands(null, CDeviceGovee.ModeSingleColor).Count);
+            // Was off with a color: brightness, color, then off
+            var off = new CDeviceGovee.GoveeStatus { On = false, Brightness = 40, R = 1, G = 2, B = 3 };
+            var single = CDeviceGovee.RestoreCommands(off, CDeviceGovee.ModeSingleColor);
+            Equal(3, single.Count);
+            Equal(CDeviceGovee.BrightnessCommand(40), single[0]);
+            Equal(CDeviceGovee.ColorCommand(1, 2, 3), single[1]);
+            Equal(CDeviceGovee.TurnCommand(false), single[2]);
+            // Was on in white: segments mode leaves the color to the light (its scene comes back)
+            var on = new CDeviceGovee.GoveeStatus { On = true, Brightness = 80, ColorTemInKelvin = 4000 };
+            var segments = CDeviceGovee.RestoreCommands(on, CDeviceGovee.ModeSegments);
+            Equal(2, segments.Count);
+            Equal(razerOff, segments[0]);
+            Equal(CDeviceGovee.BrightnessCommand(80), segments[1]);
+            Equal(CDeviceGovee.ColorCommand(0, 0, 0, 4000), CDeviceGovee.RestoreCommands(on, CDeviceGovee.ModeSingleColor)[1]);
+        }
+
+        private static void TestGoveeStatusQuery()
+        {
+            // A light on the loopback: answers devStatus to the port that asked, like the real ones to 4002
+            using (var light = new System.Net.Sockets.UdpClient(new IPEndPoint(IPAddress.Loopback, CDeviceGovee.ControlPort)))
+            {
+                var answering = new Thread(() =>
+                {
+                    try
+                    {
+                        light.Client.ReceiveTimeout = 3000;
+                        IPEndPoint from = null;
+                        byte[] request = light.Receive(ref from);
+                        if (Encoding.UTF8.GetString(request).Contains("devStatus"))
+                        {
+                            byte[] answer = Encoding.UTF8.GetBytes("{\"msg\":{\"cmd\":\"devStatus\",\"data\":{\"onOff\":1,\"brightness\":55,\"color\":{\"r\":9,\"g\":8,\"b\":7},\"colorTemInKelvin\":0}}}");
+                            light.Send(answer, answer.Length, from);
+                        }
+                    }
+                    catch (System.Net.Sockets.SocketException)
+                    {
+                    }
+                }) { IsBackground = true };
+                answering.Start();
+                var status = CDeviceGovee.QueryStatus(IPAddress.Loopback, 2000, 1);
+                answering.Join(3000);
+                True(status != null, "the light answered");
+                Equal(55, status.Brightness);
+                Equal((byte)9, status.R);
+            }
         }
 
         private static void TestGoveeScan()

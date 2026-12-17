@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using System.Threading;
 using System.Xml;
 using Newtonsoft.Json.Linq;
 
@@ -43,6 +44,11 @@ namespace AmbiBack
         private int lastColor = -1;
         /// <summary>Mode the stream was started with; the mode can be changed while streaming.</summary>
         private byte activeMode;
+        /// <summary>Status of the light before the stream started; null when it did not answer.</summary>
+        [NonSerialized]
+        private GoveeStatus stateBefore;
+        /// <summary>Pause between the commands at the end, so that the light does not drop one.</summary>
+        private const int CommandGapMs = 50;
 
         public CDeviceGovee()
         {
@@ -142,15 +148,51 @@ namespace AmbiBack
         #region Sending
         protected override void OnStreamStart()
         {
+            // Remember how the light was, to put it back at the stop. Full brightness only when the old one
+            // is known: the sliders of AmbiBack set the brightness then, not the one set in the Govee app.
+            IPAddress ip = this.GetIPAddress();
+            stateBefore = ip != null ? QueryStatus(ip) : null;
+            DoDebugOutput("CDeviceGovee|OnStreamStart|Status before: " + (stateBefore != null ? stateBefore.ToString() : "no answer"));
             Send(TurnCommand(true));
+            if (stateBefore != null && stateBefore.Brightness != 100)
+                Send(BrightnessCommand(100));
             StartMode(this.Mode);
         }
 
         protected override void OnStreamStop()
         {
-            // Back to the scene or color set in the Govee app; single color keeps the last color
-            if (activeMode == ModeSegments)
-                Send(RazerCommand(RazerEnablePacket(false)));
+            // Segments: the light goes back to the scene or color set in the Govee app by itself. Brightness,
+            // the color of single color mode and "off" come from the status read at the start.
+            List<string> commands = RestoreCommands(stateBefore, activeMode);
+            for (int i = 0; i < commands.Count; i++)
+            {
+                if (i > 0)
+                    Thread.Sleep(CommandGapMs);
+                Send(commands[i]);
+            }
+            stateBefore = null;
+        }
+
+        /// <summary>
+        /// Commands at the end of a stream that put the light back as it was before (<paramref name="before"/>
+        /// from devStatus; null when it did not answer, then only razer mode is ended).
+        /// </summary>
+        public static List<string> RestoreCommands(GoveeStatus before, byte mode)
+        {
+            var commands = new List<string>();
+            if (mode == ModeSegments)
+                commands.Add(RazerCommand(RazerEnablePacket(false)));
+            if (before == null)
+                return commands;
+            if (before.Brightness >= 1 && before.Brightness <= 100)
+                commands.Add(BrightnessCommand(before.Brightness));
+            if (mode == ModeSingleColor)
+                commands.Add(before.ColorTemInKelvin > 0
+                    ? ColorCommand(0, 0, 0, before.ColorTemInKelvin)
+                    : ColorCommand(before.R, before.G, before.B));
+            if (!before.On)
+                commands.Add(TurnCommand(false));
+            return commands;
         }
 
         private void StartMode(byte mode)
@@ -261,10 +303,65 @@ namespace AmbiBack
             return "{\"msg\":{\"cmd\":\"turn\",\"data\":{\"value\":" + (on ? 1 : 0) + "}}}";
         }
 
-        public static string ColorCommand(byte r, byte g, byte b)
+        /// <summary>Color, or with a color temperature (2000..9000 K) white of that temperature.</summary>
+        public static string ColorCommand(byte r, byte g, byte b, int colorTemInKelvin = 0)
         {
+            if (colorTemInKelvin != 0)
+                colorTemInKelvin = Math.Max(2000, Math.Min(9000, colorTemInKelvin));
             return "{\"msg\":{\"cmd\":\"colorwc\",\"data\":{\"color\":{\"r\":" + r + ",\"g\":" + g + ",\"b\":" + b
-                + "},\"colorTemInKelvin\":0}}}";
+                + "},\"colorTemInKelvin\":" + colorTemInKelvin + "}}}";
+        }
+
+        /// <summary>Brightness of the light in percent, 1..100.</summary>
+        public static string BrightnessCommand(int percent)
+        {
+            return "{\"msg\":{\"cmd\":\"brightness\",\"data\":{\"value\":" + Math.Max(1, Math.Min(100, percent)) + "}}}";
+        }
+
+        /// <summary>Asks for the status; the light answers to port 4002.</summary>
+        public const string StatusCommand = "{\"msg\":{\"cmd\":\"devStatus\",\"data\":{}}}";
+
+        /// <summary>What a Govee light answers to devStatus.</summary>
+        public class GoveeStatus
+        {
+            public bool On;
+            /// <summary>1..100 percent.</summary>
+            public int Brightness;
+            public byte R, G, B;
+            /// <summary>0 when the light shows a color, else 2000..9000.</summary>
+            public int ColorTemInKelvin;
+
+            public override string ToString()
+            {
+                return (On ? "on" : "off") + ", brightness " + Brightness + " %, "
+                    + (ColorTemInKelvin > 0 ? ColorTemInKelvin + " K" : "color " + R + "," + G + "," + B);
+            }
+        }
+
+        /// <summary>Parses a devStatus answer (the "msg" object); null when it is not one.</summary>
+        public static GoveeStatus ParseStatusMessage(JObject msg)
+        {
+            if (msg == null || (string)msg["cmd"] != "devStatus")
+                return null;
+            JObject data = msg["data"] as JObject;
+            if (data == null || data["onOff"] == null)
+                return null;
+            JObject color = data["color"] as JObject;
+            return new GoveeStatus
+            {
+                On = (int?)data["onOff"] == 1,
+                Brightness = (int?)data["brightness"] ?? 0,
+                R = ToByte(color?["r"]),
+                G = ToByte(color?["g"]),
+                B = ToByte(color?["b"]),
+                ColorTemInKelvin = (int?)data["colorTemInKelvin"] ?? 0,
+            };
+        }
+
+        private static byte ToByte(JToken value)
+        {
+            int v = value != null && value.Type == JTokenType.Integer ? (int)value : 0;
+            return (byte)Math.Max(0, Math.Min(255, v));
         }
 
         public const string ScanCommand = "{\"msg\":{\"cmd\":\"scan\",\"data\":{\"account_topic\":\"reserve\"}}}";
@@ -287,7 +384,12 @@ namespace AmbiBack
         /// <summary>Parses a scan answer; null when it is not one.</summary>
         public static GoveeInfo ParseScanResponse(string json)
         {
-            JObject msg = JObject.Parse(json)["msg"] as JObject;
+            return ParseScanMessage(JObject.Parse(json)["msg"] as JObject);
+        }
+
+        /// <summary>Parses a scan answer (the "msg" object); null when it is not one.</summary>
+        public static GoveeInfo ParseScanMessage(JObject msg)
+        {
             if (msg == null || (string)msg["cmd"] != "scan")
                 return null;
             JObject data = msg["data"] as JObject;
@@ -312,59 +414,226 @@ namespace AmbiBack
         {
             var result = new List<GoveeInfo>();
             byte[] scan = Encoding.UTF8.GetBytes(ScanCommand);
-            using (var client = new UdpClient(AddressFamily.InterNetwork))
+            using (var targetFound = new ManualResetEventSlim(false))
             {
-                // Port 4002 may be used by another Govee tool on this PC as well
-                client.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-                client.Client.Bind(new IPEndPoint(IPAddress.Any, ResponsePort));
-
-                var groupEndPoint = new IPEndPoint(MulticastGroup, ScanPort);
-                foreach (IPAddress local in AmbiBack.PhilipsHue.HueDiscovery.LocalIPv4Addresses())
+                Action<IPAddress, JObject> onAnswer = (from, msg) =>
                 {
-                    try
+                    GoveeInfo info = ParseScanMessage(msg);
+                    if (info == null)
+                        return;
+                    lock (result)
                     {
-                        client.Client.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.MulticastInterface, local.GetAddressBytes());
-                        client.Send(scan, scan.Length, groupEndPoint);
+                        if (result.Exists(i => i.DeviceId == info.DeviceId && i.Address.Equals(info.Address)))
+                            return;
+                        result.Add(info);
                     }
-                    catch (SocketException ex)
+                    if (target != null && info.Address.Equals(target))
+                        targetFound.Set();
+                };
+                UdpClient socket = Responses.Open(onAnswer);
+                try
+                {
+                    var groupEndPoint = new IPEndPoint(MulticastGroup, ScanPort);
+                    foreach (IPAddress local in AmbiBack.PhilipsHue.HueDiscovery.LocalIPv4Addresses())
                     {
-                        CGlobals.DebugOutput("Govee scan on " + local + ": " + ex.SocketErrorCode);
+                        try
+                        {
+                            Responses.Send(socket, scan, groupEndPoint, local);
+                        }
+                        catch (SocketException ex)
+                        {
+                            CGlobals.DebugOutput("Govee scan on " + local + ": " + ex.SocketErrorCode);
+                        }
+                    }
+                    if (target != null)
+                        Responses.Send(socket, scan, new IPEndPoint(target, ScanPort));
+                    targetFound.Wait(timeoutMs);
+                }
+                finally
+                {
+                    Responses.Close(onAnswer);
+                }
+            }
+            lock (result)
+                return new List<GoveeInfo>(result);
+        }
+
+        /// <summary>
+        /// Status of the light (on/off, brightness, color), null when it does not answer. Sent from port 4002,
+        /// so that the answer arrives there whether the light answers to 4002 or to the port that asked.
+        /// </summary>
+        public static GoveeStatus QueryStatus(IPAddress ip, int timeoutMs = 1000, int attempts = 2)
+        {
+            GoveeStatus status = null;
+            byte[] request = Encoding.UTF8.GetBytes(StatusCommand);
+            using (var answered = new ManualResetEventSlim(false))
+            {
+                Action<IPAddress, JObject> onAnswer = (from, msg) =>
+                {
+                    if (!from.Equals(ip))
+                        return;
+                    GoveeStatus s = ParseStatusMessage(msg);
+                    if (s == null)
+                        return;
+                    status = s;
+                    answered.Set();
+                };
+                UdpClient socket;
+                try
+                {
+                    socket = Responses.Open(onAnswer);
+                }
+                catch (SocketException ex)
+                {
+                    CGlobals.DebugOutput("Govee status: port " + ResponsePort + ": " + ex.SocketErrorCode);
+                    return null;
+                }
+                try
+                {
+                    for (int i = 0; i < attempts && !answered.IsSet; i++)
+                    {
+                        try
+                        {
+                            Responses.Send(socket, request, new IPEndPoint(ip, ControlPort));
+                        }
+                        catch (SocketException ex)
+                        {
+                            CGlobals.DebugOutput("Govee status to " + ip + ": " + ex.SocketErrorCode);
+                        }
+                        answered.Wait(Math.Max(1, timeoutMs / Math.Max(1, attempts)));
                     }
                 }
-                if (target != null)
-                    client.Send(scan, scan.Length, new IPEndPoint(target, ScanPort));
-
-                var clock = Stopwatch.StartNew();
-                while (clock.ElapsedMilliseconds < timeoutMs)
+                finally
                 {
-                    client.Client.ReceiveTimeout = Math.Max(1, timeoutMs - (int)clock.ElapsedMilliseconds);
+                    Responses.Close(onAnswer);
+                }
+            }
+            return status;
+        }
+
+        /// <summary>
+        /// Port 4002 of this PC, where Govee lights send their answers. Discovery and status queries share one
+        /// socket: with two sockets on the port, each would get only part of the answers.
+        /// </summary>
+        private static class Responses
+        {
+            private static readonly object sync = new object();
+            private static readonly List<Action<IPAddress, JObject>> handlers = new List<Action<IPAddress, JObject>>();
+            private static UdpClient socket;
+
+            /// <summary>Opens the port for the first user; the handler gets every answer until <see cref="Close"/>.</summary>
+            public static UdpClient Open(Action<IPAddress, JObject> handler)
+            {
+                lock (sync)
+                {
+                    if (socket == null)
+                    {
+                        var s = new UdpClient(AddressFamily.InterNetwork);
+                        try
+                        {
+                            // Port 4002 may be used by another Govee tool on this PC as well
+                            s.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+                            s.Client.Bind(new IPEndPoint(IPAddress.Any, ResponsePort));
+                        }
+                        catch
+                        {
+                            s.Close();
+                            throw;
+                        }
+                        socket = s;
+                        new Thread(() => ReceiveLoop(s)) { IsBackground = true, Name = "Govee answers" }.Start();
+                    }
+                    handlers.Add(handler);
+                    return socket;
+                }
+            }
+
+            /// <summary>Removes the handler; the last one closes the port.</summary>
+            public static void Close(Action<IPAddress, JObject> handler)
+            {
+                UdpClient closing = null;
+                lock (sync)
+                {
+                    handlers.Remove(handler);
+                    if (handlers.Count == 0 && socket != null)
+                    {
+                        closing = socket;
+                        socket = null;
+                    }
+                }
+                try
+                {
+                    closing?.Close();
+                }
+                catch (Exception ex)
+                {
+                    CGlobals.DebugOutput(ex);
+                }
+            }
+
+            /// <summary>Sends from port 4002, over <paramref name="multicastInterface"/> when given.</summary>
+            public static void Send(UdpClient s, byte[] data, IPEndPoint to, IPAddress multicastInterface = null)
+            {
+                lock (sync)
+                {
+                    if (multicastInterface != null)
+                        s.Client.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.MulticastInterface, multicastInterface.GetAddressBytes());
+                    s.Send(data, data.Length, to);
+                }
+            }
+
+            private static void ReceiveLoop(UdpClient s)
+            {
+                while (true)
+                {
                     byte[] data;
+                    IPEndPoint from = null;
                     try
                     {
-                        IPEndPoint from = null;
-                        data = client.Receive(ref from);
+                        data = s.Receive(ref from);
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        return;
                     }
                     catch (SocketException)
                     {
-                        break;      // timeout
+                        lock (sync)
+                        {
+                            if (socket != s)
+                                return;     // closed
+                        }
+                        Thread.Sleep(50);   // e.g. an ICMP "port unreachable" of an earlier send
+                        continue;
                     }
-                    GoveeInfo info;
+                    JObject msg;
                     try
                     {
-                        info = ParseScanResponse(Encoding.UTF8.GetString(data));
+                        msg = JObject.Parse(Encoding.UTF8.GetString(data))["msg"] as JObject;
                     }
                     catch (Newtonsoft.Json.JsonException)
                     {
                         continue;
                     }
-                    if (info == null || result.Exists(i => i.DeviceId == info.DeviceId && i.Address.Equals(info.Address)))
+                    if (msg == null)
                         continue;
-                    result.Add(info);
-                    if (target != null && info.Address.Equals(target))
-                        break;
+                    Action<IPAddress, JObject>[] current;
+                    lock (sync)
+                        current = handlers.ToArray();
+                    foreach (var handler in current)
+                    {
+                        try
+                        {
+                            handler(from.Address, msg);
+                        }
+                        catch (Exception ex) when (ex is Newtonsoft.Json.JsonException || ex is FormatException
+                            || ex is InvalidCastException || ex is OverflowException || ex is ArgumentException)
+                        {
+                            CGlobals.DebugOutput("Govee answer from " + from + ": " + ex.Message);
+                        }
+                    }
                 }
             }
-            return result;
         }
 
         /// <summary>The device at this address, null when it does not answer (no Govee, or LAN Control off).</summary>
@@ -412,7 +681,12 @@ namespace AmbiBack
             device.Mode = singleColor ? ModeSingleColor : ModeSegments;
             output(singleColor ? "Mode: single color" : "Mode: segments, " + device.PixelTotal + " colors (layout " + device.PixelHori + " x " + device.PixelVert + ")");
 
+            GoveeStatus before = QueryStatus(ip);
+            output("Status before: " + (before != null ? before.ToString() : "no answer to devStatus"));
             int framesReported = StreamTestPicture(device, seconds, output);
+            Thread.Sleep(300);
+            GoveeStatus after = QueryStatus(ip);
+            output("Status after:  " + (after != null ? after.ToString() : "no answer to devStatus"));
             output(framesReported > 0 ? "Done." : "No frames were sent.");
             return framesReported > 0;
         }
