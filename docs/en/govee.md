@@ -8,7 +8,13 @@ AmbiBack PC can drive Govee Wi-Fi lights (LED strips, light bars, TV backlights,
 
 ## Before you start: switch on LAN Control
 
-The LAN API is off by default. In the **Govee Home** app open the light, tap the gear icon for its settings and switch on **LAN Control**. Not every model offers it; without it AmbiBack PC cannot find or control the light.
+The LAN API is off by default. Without it AmbiBack PC cannot find or control the light.
+
+1. In the **Govee Home** app open the light and tap the gear icon at the top right (**Device settings**).
+2. Further down, under *Other*, switch on **LAN Control**.
+3. The app shows a note: with LAN Control the light can no longer be a *Distributed Gateway*, a sensor bound to it may work less well, and the light uses a little more power in standby. Tap **Confirm**.
+
+Not every model offers LAN Control. If it cannot be switched on and the app asks for a firmware update first, do the update: it is in the device settings next to the firmware version and needs Bluetooth, so keep the phone close to the light.
 
 The PC and the light must be on the same network.
 

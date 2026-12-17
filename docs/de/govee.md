@@ -8,7 +8,18 @@ AmbiBack PC kann Govee-WLAN-Leuchten (LED-Streifen, Lichtleisten, TV-Hintergrund
 
 ## Vorher: LAN-Steuerung einschalten
 
-Die LAN-API ist ab Werk aus. Öffne in der **Govee-Home**-App die Leuchte, tippe auf das Zahnrad für die Einstellungen und schalte **LAN-Steuerung** (*LAN Control*) ein. Nicht jedes Modell bietet das an; ohne diese Einstellung kann AmbiBack PC die Leuchte weder finden noch steuern.
+Die LAN-API ist ab Werk aus. Ohne diese Einstellung kann AmbiBack PC die Leuchte weder finden noch steuern.
+
+1. Öffne in der **Govee-Home**-App die Leuchte und tippe oben rechts auf das Zahnrad (**Geräteeinstellungen**).
+2. Schalte unten unter *Andere* **LAN Steuerung** ein.
+
+   ![Schalter LAN Steuerung in den Geräteeinstellungen der Govee-Home-App](../images/govee_lan_control_de.png)
+
+3. Die App zeigt einen Hinweis: Mit LAN-Steuerung kann die Leuchte kein *verteiltes Gateway* (*Distributed Gateway*) mehr sein, ein daran gebundener Sensor arbeitet dann eventuell schlechter, und die Leuchte braucht im Standby etwas mehr Strom. Tippe auf **Bestätigen**.
+
+   ![Hinweis der Govee-Home-App beim Einschalten der LAN-Steuerung](../images/govee_lan_control_tip_de.png)
+
+Nicht jedes Modell bietet LAN-Steuerung an. Lässt sie sich nicht einschalten und verlangt die App vorher ein Firmware-Update, mach zuerst das Update: Es steht in den Geräteeinstellungen bei der Firmware-Version und braucht Bluetooth, das Handy also in der Nähe der Leuchte.
 
 PC und Leuchte müssen im selben Netz sein.
 
