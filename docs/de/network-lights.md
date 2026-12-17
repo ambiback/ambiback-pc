@@ -116,7 +116,7 @@ Klicke auf **Stoppen** (oder **Alle stoppen**). Was die Leuchte dann macht:
 | Leuchte | Nach dem Stoppen |
 | --- | --- |
 | WLED | kehrt nach etwa 2,5 Sekunden zu ihrem eigenen Effekt zurück |
-| Govee | *Segmente*: zurück zur Szene aus der Govee-App · *Einzelfarbe*: behält die letzte Farbe |
+| Govee | Helligkeit und an/aus wie vor dem Start · *Segmente*: zurück zur Szene aus der Govee-App · *Einzelfarbe*: Farbe von vorher |
 | OpenRGB | behält die letzten Farben; lade dein Profil in OpenRGB, um deine Beleuchtung zurückzubekommen |
 | Nanoleaf | der Effekt von vorher wird wieder gewählt |
 | LIFX | bekommt Farbe und Ein-/Aus-Zustand von vorher |

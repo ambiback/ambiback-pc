@@ -19,7 +19,7 @@ Die LAN-API ist ab Werk aus. Ohne diese Einstellung kann AmbiBack PC die Leuchte
 
    ![Hinweis der Govee-Home-App beim Einschalten der LAN-Steuerung](../images/govee_lan_control_tip_de.png)
 
-Nicht jedes Modell bietet LAN-Steuerung an. Lässt sie sich nicht einschalten und verlangt die App vorher ein Firmware-Update, mach zuerst das Update: Es steht in den Geräteeinstellungen bei der Firmware-Version und braucht Bluetooth, das Handy also in der Nähe der Leuchte.
+Nicht jedes Modell bietet LAN-Steuerung an; Govee führt die Modelle in seiner [Anleitung zur LAN-API](https://app-h5.govee.com/user-manual/wlan-guide) auf (englisch). Fehlt der Schalter bei einem Modell aus der Liste, nimm die Leuchte kurz vom Strom und schau nach etwa 30 Minuten wieder nach. Lässt sie sich nicht einschalten und verlangt die App vorher ein Firmware-Update, mach zuerst das Update: Es steht in den Geräteeinstellungen bei der Firmware-Version und braucht Bluetooth, das Handy also in der Nähe der Leuchte.
 
 PC und Leuchte müssen im selben Netz sein.
 
@@ -80,7 +80,7 @@ Im Modus *Segmente* funktioniert die Anordnung wie bei einem [AmbiBack-Controlle
 2. Wähle die Leuchte aus. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
 3. Klicke auf **Starten**.
 
-Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Farben). Govee meldet nicht, wie viele Segmente eine Leuchte hat; stelle die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt, oder zu der Zahl, die die Govee-App für DreamView zeigt. Gesendet werden höchstens 255 Farben.
+Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Farben). Über das LAN meldet Govee nicht, wie viele Segmente eine Leuchte hat. Mit einem [API-Schlüssel](#namen-und-segmente-aus-der-govee-app) übernimmt AmbiBack PC die Zahl aus der Govee-Cloud; sonst stelle die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt, oder zu der Zahl, die die Govee-App für DreamView zeigt. Gesendet werden höchstens 255 Farben.
 
 ## Einstellungen
 
@@ -88,11 +88,17 @@ Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken 
 
 - **Bilder pro Sekunde**: standardmäßig 30. Im Modus *Einzelfarbe* werden ohnehin höchstens 10 Farben pro Sekunde gesendet.
 - **Glättung**: standardmäßig 0 (aus). Höhere Werte blenden die Farben weicher über; AmbiBack PC erledigt das vor dem Senden.
-- **Rot, Grün, Blau**, **Farbverstärkung**, **Helligkeitsverstärkung**, **Maximale Helligkeit** und **Minimale Helligkeit** wendet AmbiBack PC an. Die in der Govee-App eingestellte Helligkeit begrenzt die Leuchte weiterhin.
+- **Rot, Grün, Blau**, **Farbverstärkung**, **Helligkeitsverstärkung**, **Maximale Helligkeit** und **Minimale Helligkeit** wendet AmbiBack PC an. Während des Streamens stellt AmbiBack PC die Leuchte auf volle Helligkeit, damit nur diese Regler gelten (siehe unten).
 
 ## Starten und Stoppen
 
-Beim Start schaltet AmbiBack PC die Leuchte ein. Stoppt AmbiBack, geht der Monitor aus oder schläft der PC, kehrt eine Leuchte im Modus *Segmente* zur Szene oder Farbe aus der Govee-App zurück. Im Modus *Einzelfarbe* behält sie die letzte Farbe.
+Beim Start fragt AmbiBack PC die Leuchte, wie sie gerade eingestellt ist (an oder aus, Helligkeit, Farbe), schaltet sie ein und stellt sie auf volle Helligkeit. Stoppt AmbiBack, geht der Monitor aus oder schläft der PC, kommt die Leuchte wieder in diesen Zustand:
+
+- **Helligkeit** wie vorher.
+- **War sie aus**, geht sie wieder aus.
+- **Farbe:** Im Modus *Segmente* kehrt die Leuchte zur Szene oder Farbe aus der Govee-App zurück. Im Modus *Einzelfarbe* bekommt sie die Farbe von vorher; eine Szene (z. B. ein Effekt aus der Govee-App) lässt sich über das LAN nicht wiederherstellen.
+
+Antwortet die Leuchte beim Start nicht auf die Abfrage, ändert AmbiBack PC ihre Helligkeit nicht und lässt sie nach dem Stoppen an.
 
 Es kann immer nur ein Programm die Leuchte steuern: Beende DreamView in der Govee-App und andere Programme, die die Leuchte über das LAN steuern.
 
@@ -113,4 +119,5 @@ Mit `single` am Ende im Modus *Einzelfarbe*. Es zeigt, was die Leuchte über sic
 | Die Leuchte wird nicht gefunden | Ist *LAN-Steuerung* in der Govee-Home-App eingeschaltet? Ist die Leuchte im selben Netz? Manche Router sperren Multicast zwischen WLAN und LAN; **Hinzufügen** mit IP-Adresse. Eine Firewall muss UDP-Port 4002 hereinlassen. |
 | Die Leuchte bleibt bei ihrer eigenen Szene | Im Modus *Segmente*: Das Modell unterstützt DreamView eventuell nicht, wechsle zu *Einzelfarbe*. Beende DreamView in der Govee-App. |
 | Farben auf der falschen Seite | Ändere Startecke oder Richtung auf der Monitor-Karte. Prüfe die Zahlen je Seite gegen die Segmente der Leuchte. |
+| Die Leuchte bleibt nach dem Stoppen an oder heller als vorher | Sie hat beim Start nicht auf die Abfrage geantwortet (die Antwort kommt auf UDP-Port 4002, den eine Firewall hereinlassen muss). |
 | Die Farben ändern sich träge | Im Modus *Einzelfarbe* bekommt die Leuchte höchstens 10 Farben pro Sekunde. Nutze *Segmente*, wenn das Modell es unterstützt. |
