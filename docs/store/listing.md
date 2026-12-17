@@ -32,7 +32,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Die Steuerung stellt die Farben eines Android-Handys mit AmbiBack Cam ein (Sättigung, Farbtemperatur, Schwarzwert mit Messung). Erweitert hat neue Einstellungen des Handys: Licht beim Öffnen der App starten, Weitwinkelobjektiv und Zoom.
+**Neuerungen dieser Version:** Govee: Mit einem kostenlosen Govee-API-Schlüssel übernimmt AmbiBack PC die Namen aus der Govee-Home-App und die Zahl der Segmente von LED-Streifen. Während des Streamens leuchten Govee-Leuchten mit voller Helligkeit, nach dem Stoppen sind Helligkeit, Farbe und an/aus wieder wie vorher. Erweitert zeigt die neue Live-Seite und weitere Einstellungen eines Handys mit AmbiBack Cam (Bildrand, Verstärkung, Schwarzwert-Messung, Lampen).
 
 ## English
 
@@ -66,4 +66,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** Quick Control sets the colours of an Android phone with AmbiBack Cam (saturation, colour temperature, black level with a measurement). Full Control has new settings of the phone: start the light when the app is opened, wide-angle lens and zoom.
+**What's new in this version:** Govee: with a free Govee API key AmbiBack PC takes the names from the Govee Home app and the number of segments of LED strips. While streaming Govee lights run at full brightness; after the stop brightness, color and on/off are back as before. Full Control shows the new Live page and more settings of a phone with AmbiBack Cam (picture edge, boost, black level measurement, lamps).
