@@ -2,7 +2,7 @@
 
 [English](../en/govee.md) · **Deutsch** · [Benutzerhandbuch](../benutzerhandbuch.md)
 
-> **Tests:** Die Govee-Unterstützung ist nach der veröffentlichten LAN-API entstanden. Der Entwickler hat sie mit einem Govee-H619A-Streifen im Modus *Segmente* getestet; andere Modelle nur gegen eine nachgebaute Leuchte. Der Modus *Segmente* nutzt ein nicht dokumentiertes Protokoll. Wenn du eine Govee-Leuchte hast, [melde bitte, welches Modell in welchem Modus klappt](network-lights.md#test-melden). Schritt für Schritt für alle Netzwerk-Leuchten: [Netzwerk-Leuchten Schritt für Schritt](network-lights.md).
+> **Tests:** Die Govee-Unterstützung ist nach der veröffentlichten LAN-API entstanden. Der Entwickler hat sie mit einem Govee-H619A-Streifen im Modus *Segmente* getestet; andere Modelle nur gegen eine nachgebaute Leuchte. Der Modus *Segmente* nutzt ein nicht dokumentiertes Protokoll. Wenn du eine Govee-Leuchte hast, [melde bitte, welches Modell in welchem Modus klappt](network-lights.md#test-melden). Tester für andere Modelle als den H619A sammelt [Issue #67](https://github.com/ambiback/ambiback-pc/issues/67). Schritt für Schritt für alle Netzwerk-Leuchten: [Netzwerk-Leuchten Schritt für Schritt](network-lights.md).
 
 AmbiBack PC kann Govee-WLAN-Leuchten (LED-Streifen, Lichtleisten, TV-Hintergrundbeleuchtungen, Stehlampen) über die **Govee-LAN-API** ansteuern: direkt im Netzwerk, ohne Govee-Cloud und ohne Konto. Nur wenn du die Namen aus der Govee-App übernehmen willst (siehe unten), fragt AmbiBack PC sie mit deinem API-Schlüssel in der Govee-Cloud ab.
 

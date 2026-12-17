@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](../de/govee.md) · [User guide](../user-guide.md)
 
-> **Testing:** Govee support was built from the published LAN API. The maintainer has tested it with a Govee H619A strip in *Segments* mode; other models were tested against a simulated light only. The *Segments* mode uses an undocumented protocol. If you own a Govee light, please [report which model works in which mode](network-lights.md#report-a-test). Step by step for all network lights: [Network lights step by step](network-lights.md).
+> **Testing:** Govee support was built from the published LAN API. The maintainer has tested it with a Govee H619A strip in *Segments* mode; other models were tested against a simulated light only. The *Segments* mode uses an undocumented protocol. If you own a Govee light, please [report which model works in which mode](network-lights.md#report-a-test). Testers for models other than the H619A are collected in [issue #67](https://github.com/ambiback/ambiback-pc/issues/67). Step by step for all network lights: [Network lights step by step](network-lights.md).
 
 AmbiBack PC can drive Govee Wi-Fi lights (LED strips, light bars, TV backlights, floor lamps) over the **Govee LAN API**, directly on your network, without the Govee cloud and without an account. Only if you want the names from the Govee app (see below), AmbiBack PC asks the Govee cloud for them with your API key.
 
