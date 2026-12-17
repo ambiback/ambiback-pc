@@ -1,0 +1,29 @@
+docs/de/lifx.md
+  s_6d224d7654da94::t_432e4476ba76e6 5
+docs/de/nanoleaf.md
+  s_6d224d7654da94::t_1ca8de7bedfb53 5
+docs/de/openrgb.md
+  s_6d224d7654da94::t_78f89123ac3671 5
+docs/en/lifx.md
+  s_6d224d7654da94::t_0a1d46e28bb6a3 5
+docs/en/nanoleaf.md
+  s_6d224d7654da94::t_905fafc2bc3885 5
+docs/en/openrgb.md
+  s_6d224d7654da94::t_c5023ceafc65ed 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c64758474684b8ecb87d70bd0367c2c991dc17ff",
+  "prompts": {},
+  "sessions": {
+    "s_6d224d7654da94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5585c96-2a89-4986-9e23-92dd56c24a52",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
