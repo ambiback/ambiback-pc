@@ -18,7 +18,7 @@ OpenRGB muss laufen, solange AmbiBack PC seine Geräte nutzt.
 
 **Automatisch:** **Geräte suchen** (`F5`) fragt den OpenRGB-SDK-Server auf diesem PC. Jedes OpenRGB-Gerät erscheint in der Liste als *OpenRGB*, mit dem Namen, den OpenRGB ihm gibt.
 
-**Von Hand:** Klicke auf **Hinzufügen**, wähle den Gerätetyp **OpenRGB** und gib die Adresse des PCs ein, auf dem OpenRGB läuft (`localhost` für diesen PC). Alle Geräte dieses OpenRGB werden hinzugefügt. So bindest du auch ein OpenRGB auf einem anderen PC ein.
+**Von Hand:** Klicke auf **Hinzufügen**, wähle den Gerätetyp **OpenRGB** und gib die Adresse des PCs ein, auf dem OpenRGB läuft (`localhost` für diesen PC). Alle Geräte dieses OpenRGB werden hinzugefügt. Für ein OpenRGB auf einem anderen PC muss dessen SDK-Server auf einer Netzwerkschnittstelle lauschen (siehe [Probleme](#probleme)).
 
 AmbiBack PC findet ein Gerät an seinem Namen und Ort wieder, auch wenn OpenRGB die Geräte in anderer Reihenfolge auflistet.
 
@@ -60,14 +60,14 @@ Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken 
 & "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10
 ```
 
-Die Argumente sind die Adresse, die Gerätenummer aus der ausgegebenen Liste und die Sekunden; mit `single` am Ende im Modus *Eine Farbe auf allen LEDs*.
+Die Argumente sind die Adresse, die Gerätenummer aus der ausgegebenen Liste und die Sekunden. Mit `single` am Ende im Modus *Eine Farbe auf allen LEDs* (für Tastaturen, Mäuse, Lüfter, Arbeitsspeicher und andere Geräte, die nicht um den Bildschirm sitzen). Für einen Testbericht gib bitte die OpenRGB-Version und die Gerätenamen an, die OpenRGB anzeigt.
 
 ## Probleme
 
 | Problem | Lösung |
 | --- | --- |
 | Kein OpenRGB-Gerät wird gefunden | Läuft OpenRGB und ist der SDK-Server gestartet (Reiter *SDK Server*, *Start Server*)? Zeigt OpenRGB selbst die Geräte an? |
-| Ein OpenRGB auf einem anderen PC wird nicht gefunden | **Hinzufügen** mit Adresse. Auf jenem PC muss die Windows-Firewall OpenRGB Verbindungen auf TCP-Port 6742 annehmen lassen. |
+| Ein OpenRGB auf einem anderen PC wird nicht gefunden | **Hinzufügen** mit Adresse. Auf jenem PC muss der OpenRGB-SDK-Server auf einer Netzwerkschnittstelle lauschen, nicht nur auf localhost (z. B. OpenRGB mit `--server --server-host 0.0.0.0` starten), die Windows-Firewall muss Verbindungen auf TCP-Port 6742 annehmen, und beide PCs müssen in einem vertrauenswürdigen Netz sein. |
 | Ein Gerät bleibt nach einem Neustart von OpenRGB offline | Klicke auf **Geräte suchen**. Hat OpenRGB das Gerät umbenannt, füge es neu hinzu und lösche den alten Eintrag. |
 | Farben flackern oder kämpfen mit einem Effekt | Beende in OpenRGB Effekte für dieses Gerät und schließe andere RGB-Programme (Herstellersoftware), die es steuern. |
 | Farben an der falschen Stelle | Im Modus *LED-Streifen*: Ändere Startecke, Richtung oder die LEDs je Seite. Für Geräte, die nicht um den Bildschirm sitzen, nimm *Eine Farbe auf allen LEDs*. |

@@ -127,12 +127,12 @@ Dasselbe passiert, wenn der Monitor ausgeht oder der PC in den Ruhezustand wechs
 
 Jede Rückmeldung hilft, auch „funktioniert“. Bitte füll auf GitHub das **[Formular „Gerätetest melden“](https://github.com/ambiback/ambiback-pc/issues/new?template=device-test.yml)** aus (Deutsch oder Englisch; du brauchst ein kostenloses GitHub-Konto). Es fragt nach:
 
-1. **Die Leuchte:** Marke, Modell (z. B. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) und, falls bekannt, die Firmware.
+1. **Die Leuchte:** Marke, Modell (z. B. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) und, falls bekannt, die Firmware. Bei OpenRGB außerdem die OpenRGB-Version.
 2. **Die Version von AmbiBack PC** (*Hilfe › Über AmbiBack PC*).
 
    ![Der Info-Dialog mit der Version](../images/about_de.png)
 
-3. **Was geklappt hat:** von selbst gefunden? Von Hand hinzugefügt? Welcher Modus? Erscheinen die Farben an der richtigen Stelle? Flüssig oder ruckelig? Nach dem Stoppen wieder normal?
+3. **Was geklappt hat:** von selbst gefunden? Von Hand hinzugefügt? Welcher Modus? Erscheinen die Farben an der richtigen Stelle? Flüssig oder ruckelig? Verhält es sich beim Stoppen wie in der Tabelle in Schritt 7 beschrieben?
 4. **Was nicht geklappt hat**, und was du stattdessen gesehen hast. Ein Foto oder kurzes Video hilft sehr.
 5. **Die Ausgabe des Kommandozeilentests**, wenn du ihn ausführen kannst (er läuft ohne Monitor und auch bei geöffnetem AmbiBack PC):
 
@@ -140,7 +140,7 @@ Jede Rückmeldung hilft, auch „funktioniert“. Bitte füll auf GitHub das **[
 | --- | --- |
 | WLED / DDP | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --wled-test <adresse> 10` |
 | Govee | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --govee-test <adresse> 10` (mit `single` eine Farbe) |
-| OpenRGB | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10` (die 0 ist die Gerätenummer aus der ausgegebenen Liste) |
+| OpenRGB | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10` (die 0 ist die Gerätenummer aus der ausgegebenen Liste; mit `single` eine Farbe) |
 | Nanoleaf | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --nanoleaf-test <adresse> 10` (koppelt zuerst: Ein-/Aus-Knopf halten) |
 | LIFX | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --lifx-test 10` |
 
