@@ -19,8 +19,9 @@ AmbiBack PC ist ein Windows-Programm für Ambilight. Es nimmt den Bildschirminha
 - *Hue Bridge suchen:* Findet die lokale Suche keine Bridge, fragt AmbiBack PC den Dienst `discovery.meethue.com` von Philips/Signify. Dabei wird deine öffentliche IP-Adresse an Signify übermittelt.
 - *Kalibrier- und Demovideos:* Wenn du sie aufrufst, werden Videos von YouTube (Google) geladen. Es gelten die Datenschutzbestimmungen von Google.
 - *Firmware-Update in der Ansicht „Erweitert“:* Wenn du dort ein Update startest, lädt der Controller die Firmware von GitHub.
+- *Namen aus der Govee-App:* Nur wenn du in den Optionen einen Govee-API-Schlüssel einträgst, fragt AmbiBack PC beim Suchen die Geräteliste deines Govee-Kontos bei Govee (`openapi.api.govee.com`) ab, um Namen und Segmentzahl zu übernehmen. Dabei werden der Schlüssel und deine öffentliche IP-Adresse an Govee übermittelt. Es gelten die Datenschutzbestimmungen von Govee.
 
-**Gespeicherte Daten.** Einstellungen, die Geräteliste und der Schlüssel der Hue Bridge (mit Windows DPAPI verschlüsselt) werden nur lokal auf deinem PC gespeichert. Beim Deinstallieren der Store-App werden sie gelöscht, außer eine frühere Desktop-Version von AmbiBack PC hat den Ordner `%LOCALAPPDATA%\AmbiBack\PC` schon angelegt; dann teilen sich beide Versionen die Daten und sie bleiben erhalten.
+**Gespeicherte Daten.** Einstellungen, die Geräteliste und die Schlüssel der Hue Bridge und von Govee (mit Windows DPAPI verschlüsselt) werden nur lokal auf deinem PC gespeichert. Beim Deinstallieren der Store-App werden sie gelöscht, außer eine frühere Desktop-Version von AmbiBack PC hat den Ordner `%LOCALAPPDATA%\AmbiBack\PC` schon angelegt; dann teilen sich beide Versionen die Daten und sie bleiben erhalten.
 
 **Kontakt:** https://github.com/ambiback/ambiback-pc/issues
 
@@ -41,7 +42,8 @@ AmbiBack PC is a Windows program for ambient lighting. It captures the screen, c
 - *Finding a Hue Bridge:* if the local search finds no bridge, AmbiBack PC asks the Philips/Signify service `discovery.meethue.com`. Your public IP address is sent to Signify.
 - *Calibration and demo videos:* when you open them, the videos are loaded from YouTube (Google). Google's privacy policy applies.
 - *Firmware update in the Full Control view:* when you start an update there, the controller downloads the firmware from GitHub.
+- *Names from the Govee app:* only if you enter a Govee API key in the options, AmbiBack PC asks Govee (`openapi.api.govee.com`) for the device list of your Govee account when it searches, to take names and segment counts. The key and your public IP address are sent to Govee. Govee's privacy policy applies.
 
-**Stored data.** Settings, the device list and the Hue Bridge key (encrypted with Windows DPAPI) are only stored locally on your PC. Uninstalling the Store app deletes them, unless an earlier desktop version of AmbiBack PC already created the folder `%LOCALAPPDATA%\AmbiBack\PC`; then both versions share the data and it is kept.
+**Stored data.** Settings, the device list and the keys of the Hue Bridge and of Govee (encrypted with Windows DPAPI) are only stored locally on your PC. Uninstalling the Store app deletes them, unless an earlier desktop version of AmbiBack PC already created the folder `%LOCALAPPDATA%\AmbiBack\PC`; then both versions share the data and it is kept.
 
 **Contact:** https://github.com/ambiback/ambiback-pc/issues

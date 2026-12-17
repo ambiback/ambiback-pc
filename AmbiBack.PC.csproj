@@ -133,6 +133,7 @@
     <Compile Include="CDevicePhilipsHueLight.cs" />
     <Compile Include="CDeviceHueEntertainment.cs" />
     <Compile Include="CDeviceGovee.cs" />
+    <Compile Include="GoveeCloud.cs" />
     <Compile Include="CDeviceLedStrip.cs" />
     <Compile Include="CDeviceLedStripUdp.cs" />
     <Compile Include="CDeviceLifx.cs" />

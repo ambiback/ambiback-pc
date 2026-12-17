@@ -642,14 +642,34 @@ namespace AmbiBack
         /// </summary>
         public void SuggestLayout(int ledCount)
         {
-            if (ledCount < 4)
+            if (!SuggestedLayout(ledCount, out int hori, out int vert))
                 return;
-            int half = ledCount / 2;
-            int hori = Math.Max(1, Math.Min(MaxPixelHori, (int)Math.Round(half * 16.0 / 25.0)));
-            int vert = Math.Max(1, Math.Min(MaxPixelVert, half - hori));
             this.PixelHori = (byte)hori;
             this.PixelVert = (byte)vert;
             this.bInitDone = false;
+        }
+
+        /// <summary>The layout <see cref="SuggestLayout"/> sets for this count; false for an unknown count.</summary>
+        public static bool SuggestedLayout(int ledCount, out int hori, out int vert)
+        {
+            hori = vert = 0;
+            if (ledCount < 4)
+                return false;
+            int half = ledCount / 2;
+            hori = Math.Max(1, Math.Min(MaxPixelHori, (int)Math.Round(half * 16.0 / 25.0)));
+            vert = Math.Max(1, Math.Min(MaxPixelVert, half - hori));
+            return true;
+        }
+
+        /// <summary>
+        /// Whether the layout is still the one a new device gets, or the one suggested for the LED count
+        /// reported before: then the user has not set it, and it may follow a new count.
+        /// </summary>
+        public bool HasUntouchedLayout()
+        {
+            if (this.PixelHori == this.DefaultPixelHori && this.PixelVert == this.DefaultPixelVert)
+                return true;
+            return SuggestedLayout(this.ReceiverLedCount, out int hori, out int vert) && this.PixelHori == hori && this.PixelVert == vert;
         }
 
         /// <summary>IPv4 address of a host name or address text; null (with a message) when unknown.</summary>

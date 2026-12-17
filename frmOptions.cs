@@ -33,6 +33,9 @@ namespace AmbiBack
             Properties.Settings.Default.szLanguage = SelectedLanguage;
             L.Set(SelectedLanguage);
 
+            // Before saving: the key goes into the settings
+            SaveGoveeKey();
+
             // Trigger save settings
             Properties.Settings.Default.Save();
 

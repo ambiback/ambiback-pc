@@ -6,7 +6,7 @@ Besides AmbiBack controllers and Philips Hue, AmbiBack PC drives five more kinds
 
 > ### Help wanted: testers
 >
-> I can only test with my own devices: **WLED** and **Philips Hue**, perhaps **Govee** soon. **OpenRGB**, **Nanoleaf** and **LIFX** were built from the published protocol descriptions and tested against simulated devices, not against real ones.
+> I can only test with my own devices: **WLED**, **Philips Hue** and a **Govee** H619A strip. **OpenRGB**, **Nanoleaf** and **LIFX** were built from the published protocol descriptions and tested against simulated devices, not against real ones.
 >
 > If you own one of these lights, a short test helps a lot: follow this tutorial, then tell me what worked and what did not. See [Report a test](#report-a-test) at the end. Thank you!
 
@@ -14,7 +14,7 @@ Besides AmbiBack controllers and Philips Hue, AmbiBack PC drives five more kinds
 | --- | --- | --- |
 | WLED / DDP | maintainer's own devices | other DDP receivers (ESPHome, Hyperion, ESPixelStick) |
 | Philips Hue | maintainer's own devices | – |
-| Govee | perhaps soon by the maintainer | *Segments* mode on DreamView models, *Single color* on others |
+| Govee | maintainer: H619A in *Segments* mode | *Segments* mode on DreamView models, *Single color* on others |
 | OpenRGB | **testers wanted** | motherboards, RAM, fans, LED strips, keyboards |
 | Nanoleaf | **testers wanted** | panel places and the rotation from the Nanoleaf app |
 | LIFX | **testers wanted** | bulbs, LIFX Z / Lightstrip / Beam / Neon zones |

@@ -68,9 +68,16 @@ namespace AmbiBack
         protected override byte DefaultPixelHori { get { return 5; } }
         protected override byte DefaultPixelVert { get { return 3; } }
 
+        /// <summary>
+        /// Name last taken from the Govee Home app (<see cref="GoveeCloud"/>). The device name follows the app
+        /// only while it is this name or the model name, so a name given in AmbiBack is kept.
+        /// </summary>
+        public string CloudName { get; set; } = "";
+
         protected override void WriteStripXml(XmlWriter writer)
         {
             this.WriteXmlElement(writer, "Mode", this.Mode);
+            writer.WriteElementString("CloudName", this.CloudName ?? "");
         }
 
         protected override void ReadStripXml(XmlReader reader)
@@ -78,6 +85,58 @@ namespace AmbiBack
             this.Mode = this.ReadXmlElementAsByte(reader, "Mode", ModeSegments);
             if (this.Mode > ModeSingleColor)
                 this.Mode = ModeSegments;
+            // Missing in settings of older versions
+            if (reader.IsStartElement("CloudName"))
+                this.CloudName = reader.ReadElementContentAsString("CloudName", "");
+        }
+
+        /// <summary>Model from <see cref="CDeviceLedStrip.ReceiverInfo"/> ("H619A, Wi-Fi 1.02.03").</summary>
+        public string Sku
+        {
+            get
+            {
+                string info = this.ReceiverInfo ?? "";
+                int comma = info.IndexOf(',');
+                return (comma >= 0 ? info.Substring(0, comma) : info).Trim();
+            }
+        }
+
+        /// <summary>
+        /// Takes the name from the Govee Home app (unless the device was renamed in AmbiBack) and the segment
+        /// count of a strip; the layout follows the count while the user has not changed it.
+        /// True when something changed.
+        /// </summary>
+        public bool ApplyCloud(GoveeCloud.CloudDevice cloud)
+        {
+            if (cloud == null)
+                return false;
+            bool changed = false;
+            string sku = !string.IsNullOrEmpty(cloud.Sku) ? cloud.Sku : this.Sku;
+            string name = this.GetDeviceName() ?? "";
+            string cloudName = cloud.Name ?? "";
+            // The Govee app names a new device after its model: nothing to take then
+            bool hasOwnName = cloudName.Length > 0 && !string.Equals(cloudName, sku, StringComparison.OrdinalIgnoreCase);
+            bool nameFromAmbiBack = name.Length == 0 || name == "Govee" || name == "Govee " + sku
+                || (!string.IsNullOrEmpty(this.CloudName) && name == this.CloudName);
+            if (hasOwnName && nameFromAmbiBack && name != cloudName)
+            {
+                this.SetDeviceName(cloudName);
+                changed = true;
+            }
+            if (hasOwnName && this.CloudName != cloudName)
+            {
+                this.CloudName = cloudName;
+                changed = true;
+            }
+            if (cloud.Segments > 0 && cloud.Segments <= MaxSegments && cloud.Segments != this.ReceiverLedCount)
+            {
+                bool followCount = this.HasUntouchedLayout();
+                this.ReceiverLedCount = cloud.Segments;
+                if (followCount)
+                    this.SuggestLayout(cloud.Segments);
+                changed = true;
+            }
+            return changed;
         }
 
         #region Sending

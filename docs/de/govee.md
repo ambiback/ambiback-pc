@@ -2,9 +2,9 @@
 
 [English](../en/govee.md) · **Deutsch** · [Benutzerhandbuch](../benutzerhandbuch.md)
 
-> **Tests:** Die Govee-Unterstützung ist nach der veröffentlichten LAN-API entstanden und gegen eine nachgebaute Leuchte getestet; der Entwickler testet sie eventuell bald mit eigenen Geräten. Der Modus *Segmente* nutzt ein nicht dokumentiertes Protokoll. Wenn du eine Govee-Leuchte hast, [melde bitte, welches Modell in welchem Modus klappt](network-lights.md#test-melden). Schritt für Schritt für alle Netzwerk-Leuchten: [Netzwerk-Leuchten Schritt für Schritt](network-lights.md).
+> **Tests:** Die Govee-Unterstützung ist nach der veröffentlichten LAN-API entstanden. Der Entwickler hat sie mit einem Govee-H619A-Streifen im Modus *Segmente* getestet; andere Modelle nur gegen eine nachgebaute Leuchte. Der Modus *Segmente* nutzt ein nicht dokumentiertes Protokoll. Wenn du eine Govee-Leuchte hast, [melde bitte, welches Modell in welchem Modus klappt](network-lights.md#test-melden). Schritt für Schritt für alle Netzwerk-Leuchten: [Netzwerk-Leuchten Schritt für Schritt](network-lights.md).
 
-AmbiBack PC kann Govee-WLAN-Leuchten (LED-Streifen, Lichtleisten, TV-Hintergrundbeleuchtungen, Stehlampen) über die **Govee-LAN-API** ansteuern: direkt im Netzwerk, ohne Govee-Cloud und ohne Konto.
+AmbiBack PC kann Govee-WLAN-Leuchten (LED-Streifen, Lichtleisten, TV-Hintergrundbeleuchtungen, Stehlampen) über die **Govee-LAN-API** ansteuern: direkt im Netzwerk, ohne Govee-Cloud und ohne Konto. Nur wenn du die Namen aus der Govee-App übernehmen willst (siehe unten), fragt AmbiBack PC sie mit deinem API-Schlüssel in der Govee-Cloud ab.
 
 ## Vorher: LAN-Steuerung einschalten
 
@@ -19,6 +19,21 @@ PC und Leuchte müssen im selben Netz sein.
 **Von Hand:** Klicke auf **Hinzufügen**, gib die IP-Adresse der Leuchte ein und wähle den Gerätetyp **Govee (LAN)**, oder lass *Gerätetyp automatisch erkennen* angehakt. Die Adresse findest du in deinem Router.
 
 Eine Leuchte, die unter einer neuen Adresse wieder gefunden wird, behält ihre Einstellungen (sie wird an ihrer Geräte-ID erkannt).
+
+## Namen und Segmente aus der Govee-App
+
+Die LAN-API meldet nur das Modell, deshalb heißt eine neue Leuchte z. B. *Govee H619A*. Mit einem **Govee-API-Schlüssel** übernimmt AmbiBack PC auch den **Namen, den du der Leuchte in der Govee-Home-App gegeben hast**, und bei Streifen die **Zahl der Segmente**. Das ist freiwillig: Ohne Schlüssel wird nichts an Govee geschickt.
+
+1. **Schlüssel holen:** Öffne in der Govee-Home-App dein Profil, tippe auf das Zahnrad (Einstellungen) und wähle **API-Schlüssel beantragen** (*Apply for API Key*). Govee schickt den Schlüssel per E-Mail. Pro Konto gilt ein Schlüssel; ein neuer Antrag ersetzt den alten. Die genauen Namen in der App können je nach App-Version abweichen.
+2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**.
+3. AmbiBack PC übernimmt Namen und Segmente sofort und bei jedem **Geräte suchen** (`F5`) erneut.
+
+Was übernommen wird:
+
+- **Name:** solange die Leuchte noch den Namen hat, den AmbiBack PC ihr gegeben hat (das Modell oder den Namen aus der Govee-App). Ein Name, den du der Leuchte in AmbiBack PC gibst, bleibt; ein späteres Umbenennen in der Govee-App ändert dann nichts.
+- **Segmente:** werden als LED-Zahl der Leuchte gespeichert. Die Anordnung auf der Monitor-Karte folgt ihr, solange du sie nicht selbst geändert hast; sonst im Menü der Leuchte **Layout aus LED-Anzahl** wählen.
+
+Der Schlüssel wird für deinen Windows-Benutzer verschlüsselt gespeichert (DPAPI). Die Anfrage geht an `openapi.api.govee.com`; die Farben gehen immer über das lokale Netz. Ohne Internet funktionieren die Leuchten weiter, nur die Namen werden nicht aktualisiert. Zum Abschalten den Schlüssel in den Optionen löschen.
 
 ## Modus wählen
 

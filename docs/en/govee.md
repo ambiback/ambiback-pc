@@ -2,9 +2,9 @@
 
 **English** · [Deutsch](../de/govee.md) · [User guide](../user-guide.md)
 
-> **Testing:** Govee support was built from the published LAN API and tested against a simulated light; the maintainer may test it with own devices soon. The *Segments* mode uses an undocumented protocol. If you own a Govee light, please [report which model works in which mode](network-lights.md#report-a-test). Step by step for all network lights: [Network lights step by step](network-lights.md).
+> **Testing:** Govee support was built from the published LAN API. The maintainer has tested it with a Govee H619A strip in *Segments* mode; other models were tested against a simulated light only. The *Segments* mode uses an undocumented protocol. If you own a Govee light, please [report which model works in which mode](network-lights.md#report-a-test). Step by step for all network lights: [Network lights step by step](network-lights.md).
 
-AmbiBack PC can drive Govee Wi-Fi lights (LED strips, light bars, TV backlights, floor lamps) over the **Govee LAN API**, directly on your network, without the Govee cloud and without an account.
+AmbiBack PC can drive Govee Wi-Fi lights (LED strips, light bars, TV backlights, floor lamps) over the **Govee LAN API**, directly on your network, without the Govee cloud and without an account. Only if you want the names from the Govee app (see below), AmbiBack PC asks the Govee cloud for them with your API key.
 
 ## Before you start: switch on LAN Control
 
@@ -19,6 +19,21 @@ The PC and the light must be on the same network.
 **By hand:** click **Add**, enter the IP address of the light and choose **Govee (LAN)** as device type, or leave *Detect the device type automatically* ticked. You find the address in your router.
 
 A light found again under a new address keeps its settings (it is recognized by its device ID).
+
+## Names and segments from the Govee app
+
+The LAN API reports only the model, so a new light is called e.g. *Govee H619A*. With a **Govee API key** AmbiBack PC also takes the **name you gave the light in the Govee Home app** and, for strips, the **number of segments**. Optional: without a key nothing is sent to Govee.
+
+1. **Get a key:** in the Govee Home app open your profile, tap the gear icon (settings) and choose **Apply for API Key**. Govee sends the key by e-mail. Each account has one valid key; applying again replaces the old one. The exact names in the app may differ between app versions.
+2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**.
+3. AmbiBack PC takes the names and segments at once, and again on every **Find Devices** (`F5`).
+
+What is taken:
+
+- **Name:** as long as the light still has the name AmbiBack PC gave it (the model, or the name from the Govee app). A name you give the light in AmbiBack PC is kept; renaming it in the Govee app later changes nothing then.
+- **Segments:** stored as the light's LED count. The layout on the monitor card follows it while you have not changed the layout yourself; otherwise use **Layout from LED Count** in the menu of the light.
+
+The key is stored encrypted for your Windows user (DPAPI). The request goes to `openapi.api.govee.com`; the colors always go over the local network. Without internet access the lights keep working, only the names are not updated. To stop it, clear the key in the options.
 
 ## Choose the mode
 

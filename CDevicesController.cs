@@ -243,23 +243,58 @@ namespace AmbiBack
 
         /// <summary>
         /// Adds the Govee devices with LAN Control that answer the scan, or refreshes the address of known
-        /// ones (their layout, mode and sliders are kept).
+        /// ones (their layout, mode and sliders are kept). With a Govee API key, names and segment counts
+        /// come from the Govee cloud as well.
         /// </summary>
         public void EnumGoveeDevices()
         {
             try
             {
+                var found = new List<CDevice>();
                 foreach (CDeviceGovee.GoveeInfo info in CDeviceGovee.Discover())
                 {
                     CDevice device = CGlobals.mainConfig.Devices.Add(CDeviceGovee.FromInfo(info));
                     device.SetIsOnline(true);
+                    found.Add(device);
                     HandleDiscoveredDevice(device);
                 }
+                ApplyGoveeCloud(found.Count > 0, false);
             }
             catch (Exception ex)
             {
                 CGlobals.DebugOutput(ex);
             }
+        }
+
+        /// <summary>
+        /// Takes names and segment counts from the Govee cloud for all Govee devices in the list (only with an
+        /// API key; <paramref name="anyFound"/> false skips the request unless <paramref name="force"/>).
+        /// Returns the number of devices that changed, -1 when the cloud could not be asked.
+        /// </summary>
+        public int ApplyGoveeCloud(bool anyFound, bool force)
+        {
+            var known = new List<CDeviceGovee>();
+            foreach (CDevice d in CGlobals.mainConfig.Devices.GetDeviceList())
+                if (d is CDeviceGovee g && !string.IsNullOrEmpty(g.InternalNetworkMAC))
+                    known.Add(g);
+            if (known.Count == 0 || (!anyFound && !force) || string.IsNullOrEmpty(GoveeCloud.ApiKey))
+                return 0;
+            List<GoveeCloud.CloudDevice> cloud = GoveeCloud.GetDevices(force);
+            if (cloud == null)
+                return -1;
+            int changed = 0;
+            foreach (CDeviceGovee device in known)
+            {
+                // A new layout is picked up by a running stream like a change on the monitor card
+                if (device.ApplyCloud(GoveeCloud.Find(cloud, device.InternalNetworkMAC)))
+                {
+                    changed++;
+                    HandleDiscoveredDevice(device);
+                }
+            }
+            if (changed > 0)
+                CGlobals.mainConfig.SaveConfiguration();
+            return changed;
         }
 
         /// <summary>

@@ -87,7 +87,12 @@ namespace AmbiBack
                 IPAddress goveeAddress = ResolveAddress(txtDevice.Text);
                 CDeviceGovee.GoveeInfo info = goveeAddress != null ? CDeviceGovee.QueryInfo(goveeAddress) : null;
                 if (info != null)
-                    newDevice = CDeviceGovee.FromInfo(info);
+                {
+                    CDeviceGovee govee = CDeviceGovee.FromInfo(info);
+                    // Name and segments from the Govee app, only with a Govee API key in the options
+                    govee.ApplyCloud(GoveeCloud.Find(GoveeCloud.GetDevices(), info.DeviceId));
+                    newDevice = govee;
+                }
                 else if (iDeviceID == (int)DeviceType.GoveeLan)
                 {
                     this.Cursor = Cursors.Default;

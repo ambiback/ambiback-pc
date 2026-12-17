@@ -6,7 +6,7 @@ Neben AmbiBack-Controllern und Philips Hue steuert AmbiBack PC fünf weitere Art
 
 > ### Tester gesucht
 >
-> Ich kann nur mit meinen eigenen Geräten testen: **WLED** und **Philips Hue**, vielleicht bald auch **Govee**. **OpenRGB**, **Nanoleaf** und **LIFX** sind nach den veröffentlichten Protokollbeschreibungen entstanden und gegen nachgebaute Geräte getestet, nicht gegen echte.
+> Ich kann nur mit meinen eigenen Geräten testen: **WLED**, **Philips Hue** und einem **Govee**-Streifen H619A. **OpenRGB**, **Nanoleaf** und **LIFX** sind nach den veröffentlichten Protokollbeschreibungen entstanden und gegen nachgebaute Geräte getestet, nicht gegen echte.
 >
 > Wenn du eine dieser Leuchten hast, hilft ein kurzer Test sehr: Geh dieses Tutorial durch und sag mir, was geklappt hat und was nicht. Wie, steht unter [Test melden](#test-melden) am Ende. Danke!
 
@@ -14,7 +14,7 @@ Neben AmbiBack-Controllern und Philips Hue steuert AmbiBack PC fünf weitere Art
 | --- | --- | --- |
 | WLED / DDP | eigene Geräte des Entwicklers | andere DDP-Empfänger (ESPHome, Hyperion, ESPixelStick) |
 | Philips Hue | eigene Geräte des Entwicklers | – |
-| Govee | vielleicht bald durch den Entwickler | Modus *Segmente* bei DreamView-Modellen, *Einzelfarbe* bei anderen |
+| Govee | Entwickler: H619A im Modus *Segmente* | Modus *Segmente* bei DreamView-Modellen, *Einzelfarbe* bei anderen |
 | OpenRGB | **Tester gesucht** | Mainboards, Arbeitsspeicher, Lüfter, LED-Streifen, Tastaturen |
 | Nanoleaf | **Tester gesucht** | Lage der Panels und die Drehung aus der Nanoleaf-App |
 | LIFX | **Tester gesucht** | Glühbirnen, Zonen bei LIFX Z / Lightstrip / Beam / Neon |
