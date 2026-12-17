@@ -28,6 +28,8 @@ The LAN API reports only the model, so a new light is called e.g. *Govee H619A*.
 2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**.
 3. AmbiBack PC takes the names and segments at once, and again on every **Find Devices** (`F5`).
 
+![Govee light with the name from the Govee app](../images/govee_cloud_name_en.png)
+
 What is taken:
 
 - **Name:** as long as the light still has the name AmbiBack PC gave it (the model, or the name from the Govee app). A name you give the light in AmbiBack PC is kept; renaming it in the Govee app later changes nothing then.

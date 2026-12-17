@@ -28,6 +28,8 @@ Die LAN-API meldet nur das Modell, deshalb heißt eine neue Leuchte z. B. *Govee
 2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**.
 3. AmbiBack PC übernimmt Namen und Segmente sofort und bei jedem **Geräte suchen** (`F5`) erneut.
 
+![Govee-Leuchte mit dem Namen aus der Govee-App](../images/govee_cloud_name_de.png)
+
 Was übernommen wird:
 
 - **Name:** solange die Leuchte noch den Namen hat, den AmbiBack PC ihr gegeben hat (das Modell oder den Namen aus der Govee-App). Ein Name, den du der Leuchte in AmbiBack PC gibst, bleibt; ein späteres Umbenennen in der Govee-App ändert dann nichts.
