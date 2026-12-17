@@ -1,0 +1,75 @@
+HueEntertainment.cs
+  s_aa049a65763d2d::t_3e47da201ea850 418-419,424-425,427,431,437,444
+CDeviceLedStrip.cs
+  s_aa049a65763d2d::t_95de568d191ae1 645,652-674
+Localization.cs
+  s_aa049a65763d2d::t_2169f1bd4e32f5 234-242,640-648
+FormStyles.cs
+  s_aa049a65763d2d::t_55cb8dab16daad 363
+  s_aa049a65763d2d::t_1ee5a75d9d602d 427-511
+  s_aa049a65763d2d::t_fe602d2d9f8e3b 371
+docs/de/network-lights.md
+  s_aa049a65763d2d::t_36a88d39255e78 9,17
+App.config
+  s_aa049a65763d2d::t_2575aba6fd48b9 34-36
+GoveeCloud.cs
+  s_aa049a65763d2d::t_948a256be548a4 1-235
+docs/en/govee.md
+  s_aa049a65763d2d::t_f9155cd6241296 28,34
+  s_aa049a65763d2d::t_36a88d39255e78 5,7,23-27,29-33,35-37
+docs/en/network-lights.md
+  s_aa049a65763d2d::t_36a88d39255e78 9,17
+Properties/Settings.settings
+  s_aa049a65763d2d::t_5c0072700282b4 28-30
+frmOptions.cs
+  s_aa049a65763d2d::t_8202ed42791686 36-38
+docs/de/settings.md
+  s_aa049a65763d2d::t_2831d45a9ca4fe 45
+AmbiBack.PC.csproj
+  s_aa049a65763d2d::t_6c1ae586fd03cb 136
+Properties/Settings.Designer.cs
+  s_aa049a65763d2d::t_94dc7d564c9f75 120-131
+CDevicesController.cs
+  s_aa049a65763d2d::t_994a2635f85a8a 288
+  s_aa049a65763d2d::t_acd2dde4d9b093 246-247,253,258,261,269-287,289-299
+PRIVACY.md
+  s_aa049a65763d2d::t_36a88d39255e78 22,24,45,47
+CDeviceGovee.cs
+  s_aa049a65763d2d::t_802a84fcf3bb2c 71-76,80,88-139
+frmAddDevice.cs
+  s_aa049a65763d2d::t_59ed5887e3336d 90-95
+docs/en/settings.md
+  s_aa049a65763d2d::t_2831d45a9ca4fe 45
+docs/de/govee.md
+  s_aa049a65763d2d::t_36a88d39255e78 5,7,23-27,29-33,35-37
+  s_aa049a65763d2d::t_f9155cd6241296 28,34
+Program.cs
+  s_aa049a65763d2d::t_cbcb838315cc0c 209-213
+  s_a036bcc622c2d6::t_12d66843db1d4c 22
+HueSelfTest.cs
+  s_aa049a65763d2d::t_5af8987f2a89e3 72-73,727,745-822
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0d99effa228ff7e4ff11c38e5e49c2ac650058e3",
+  "prompts": {},
+  "sessions": {
+    "s_a036bcc622c2d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fd5a8-e2a8-7f01-8e81-8545f9349210",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    },
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
