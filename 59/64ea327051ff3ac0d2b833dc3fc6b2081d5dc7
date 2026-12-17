@@ -1,0 +1,21 @@
+docs/de/network-lights.md
+  s_aa049a65763d2d::t_2eccb65fab82e6 119
+docs/en/network-lights.md
+  s_aa049a65763d2d::t_e6b280b20999ae 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5964ea327051ff3ac0d2b833dc3fc6b2081d5dc7",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
