@@ -47,6 +47,12 @@ body:
     validations:
       required: true
 
+  - type: input
+    id: openrgb_version
+    attributes:
+      label: OpenRGB version (OpenRGB only) / OpenRGB-Version (nur OpenRGB)
+      description: e.g. 1.1 / z. B. 1.1
+
   - type: dropdown
     id: found
     attributes:
@@ -77,7 +83,7 @@ body:
         - label: The light changes color when the monitor is started / Die Leuchte wechselt die Farbe, wenn der Monitor gestartet ist
         - label: Colors appear in the right places / Die Farben erscheinen an den richtigen Stellen
         - label: Smooth, no flicker or jumps / Flüssig, ohne Flackern oder Springen
-        - label: Back to normal after stopping / Nach dem Stoppen wieder wie vorher
+        - label: After stopping, behaves as described in the tutorial (step 7) / Nach dem Stoppen wie im Tutorial beschrieben (Schritt 7)
 
   - type: textarea
     id: problems

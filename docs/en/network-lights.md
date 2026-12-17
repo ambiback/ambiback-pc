@@ -127,12 +127,12 @@ The same happens when the monitor turns off or the PC goes to sleep.
 
 Every report helps, also "works fine". Please fill in the **[device test form](https://github.com/ambiback/ambiback-pc/issues/new?template=device-test.yml)** on GitHub (you need a free GitHub account). It asks for:
 
-1. **The light:** brand, model (e.g. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) and, if you know it, the firmware.
+1. **The light:** brand, model (e.g. *Nanoleaf Shapes*, *LIFX Z*, *Govee H6199*) and, if you know it, the firmware. For OpenRGB also the OpenRGB version.
 2. **The AmbiBack PC version** (*Help › About AmbiBack PC*).
 
    ![The About dialog with the version](../images/about_en.png)
 
-3. **What worked:** found on its own? Added by hand? Which mode? Do the colors appear in the right place? Smooth or jerky? Back to normal after stopping?
+3. **What worked:** found on its own? Added by hand? Which mode? Do the colors appear in the right place? Smooth or jerky? Does it stop as described in the table in step 7?
 4. **What did not work**, and what you saw instead. A photo or short video helps a lot.
 5. **The output of the command-line test**, if you can run it (it works without a monitor and while AmbiBack PC is open):
 
@@ -140,7 +140,7 @@ Every report helps, also "works fine". Please fill in the **[device test form](h
 | --- | --- |
 | WLED / DDP | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --wled-test <address> 10` |
 | Govee | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --govee-test <address> 10` (add `single` for one color) |
-| OpenRGB | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10` (the 0 is the device number from the list it prints) |
+| OpenRGB | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10` (the 0 is the device number from the list it prints; add `single` for one color) |
 | Nanoleaf | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --nanoleaf-test <address> 10` (pairs first: hold the power button) |
 | LIFX | `& "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --lifx-test 10` |
 

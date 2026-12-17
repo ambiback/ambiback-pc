@@ -18,7 +18,7 @@ OpenRGB must keep running while AmbiBack PC uses its devices.
 
 **Found on their own:** **Find Devices** (`F5`) asks the OpenRGB SDK server on this PC. Every OpenRGB device appears in the list as *OpenRGB*, with the name OpenRGB gives it.
 
-**By hand:** click **Add**, choose **OpenRGB** as device type and enter the address of the PC that runs OpenRGB (`localhost` for this PC). All devices of that OpenRGB are added. Use this for an OpenRGB on another PC.
+**By hand:** click **Add**, choose **OpenRGB** as device type and enter the address of the PC that runs OpenRGB (`localhost` for this PC). All devices of that OpenRGB are added. For an OpenRGB on another PC, its SDK server must listen on a network interface (see [Problems](#problems)).
 
 AmbiBack PC finds a device again by its name and location, even if OpenRGB lists the devices in another order.
 
@@ -60,14 +60,14 @@ From a command line you can list the devices of an OpenRGB and stream a moving t
 & "$env:LOCALAPPDATA\Programs\AmbiBack\AmbiBack.exe" --openrgb-test localhost 0 10
 ```
 
-The arguments are the address, the device number from the list it prints, and the seconds; add `single` for *One color on all LEDs*.
+The arguments are the address, the device number from the list it prints, and the seconds. Add `single` for *One color on all LEDs* (for keyboards, mice, fans, RAM and other devices that do not sit around the screen). For a test report, please include the OpenRGB version and the device names OpenRGB shows.
 
 ## Problems
 
 | Problem | Solution |
 | --- | --- |
 | No OpenRGB device is found | Is OpenRGB running and the SDK server started (*SDK Server* tab, *Start Server*)? Does OpenRGB itself show the devices? |
-| An OpenRGB on another PC is not found | **Add** it by address. On that PC Windows Firewall must let OpenRGB accept connections on TCP port 6742. |
+| An OpenRGB on another PC is not found | **Add** it by address. On that PC the OpenRGB SDK server must listen on a network interface, not only on localhost (for example start OpenRGB with `--server --server-host 0.0.0.0`), Windows Firewall must let it accept connections on TCP port 6742, and both PCs must be on a trusted network. |
 | A device stays offline after OpenRGB was restarted | Click **Find Devices**. If OpenRGB renamed the device, add it again and delete the old entry. |
 | Colors flicker or fight with an effect | Stop effects for this device in OpenRGB and close other RGB tools (vendor software) that control it. |
 | Colors on the wrong place | In *LED strip* mode: change start corner or direction, or the LEDs per side. For devices not around the screen use *One color on all LEDs*. |
