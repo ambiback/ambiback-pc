@@ -116,7 +116,7 @@ Click **Stop** (or **Stop All**). What the light does then:
 | Light | After stopping |
 | --- | --- |
 | WLED | returns to its own effect after about 2.5 seconds |
-| Govee | *Segments*: back to the scene from the Govee app · *Single color*: keeps the last color |
+| Govee | brightness and on/off as before the start · *Segments*: back to the scene from the Govee app · *Single color*: previous color |
 | OpenRGB | keeps the last colors; load your profile in OpenRGB to get your lighting back |
 | Nanoleaf | the effect that ran before is selected again |
 | LIFX | gets the color and on/off state from before |
