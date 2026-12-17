@@ -12,12 +12,12 @@ Besides AmbiBack controllers and Philips Hue, AmbiBack PC drives five more kinds
 
 | Light | Tested with real devices | What to look at |
 | --- | --- | --- |
-| WLED / DDP | maintainer's own devices | other DDP receivers (ESPHome, Hyperion, ESPixelStick) |
+| WLED / DDP | maintainer's own devices | other DDP receivers (ESPHome, Hyperion, ESPixelStick): [testers wanted](https://github.com/ambiback/ambiback-pc/issues/68) |
 | Philips Hue | maintainer's own devices | – |
-| Govee | maintainer: H619A in *Segments* mode | *Segments* mode on DreamView models, *Single color* on others |
-| OpenRGB | **testers wanted** | motherboards, RAM, fans, LED strips, keyboards |
-| Nanoleaf | **testers wanted** | panel places and the rotation from the Nanoleaf app |
-| LIFX | **testers wanted** | bulbs, LIFX Z / Lightstrip / Beam / Neon zones |
+| Govee | maintainer: H619A in *Segments* mode | *Segments* mode on DreamView models, *Single color* on others: [testers wanted](https://github.com/ambiback/ambiback-pc/issues/67) |
+| OpenRGB | **[testers wanted](https://github.com/ambiback/ambiback-pc/issues/71)** | motherboards, RAM, fans, LED strips, keyboards |
+| Nanoleaf | **[testers wanted](https://github.com/ambiback/ambiback-pc/issues/69)** | panel places and the rotation from the Nanoleaf app |
+| LIFX | **[testers wanted](https://github.com/ambiback/ambiback-pc/issues/70)** | bulbs, LIFX Z / Lightstrip / Beam / Neon zones |
 
 ## Step 1: Prepare the light
 

@@ -12,12 +12,12 @@ Neben AmbiBack-Controllern und Philips Hue steuert AmbiBack PC fünf weitere Art
 
 | Leuchte | Mit echten Geräten getestet | Worauf achten |
 | --- | --- | --- |
-| WLED / DDP | eigene Geräte des Entwicklers | andere DDP-Empfänger (ESPHome, Hyperion, ESPixelStick) |
+| WLED / DDP | eigene Geräte des Entwicklers | andere DDP-Empfänger (ESPHome, Hyperion, ESPixelStick): [Tester gesucht](https://github.com/ambiback/ambiback-pc/issues/68) |
 | Philips Hue | eigene Geräte des Entwicklers | – |
-| Govee | Entwickler: H619A im Modus *Segmente* | Modus *Segmente* bei DreamView-Modellen, *Einzelfarbe* bei anderen |
-| OpenRGB | **Tester gesucht** | Mainboards, Arbeitsspeicher, Lüfter, LED-Streifen, Tastaturen |
-| Nanoleaf | **Tester gesucht** | Lage der Panels und die Drehung aus der Nanoleaf-App |
-| LIFX | **Tester gesucht** | Glühbirnen, Zonen bei LIFX Z / Lightstrip / Beam / Neon |
+| Govee | Entwickler: H619A im Modus *Segmente* | Modus *Segmente* bei DreamView-Modellen, *Einzelfarbe* bei anderen: [Tester gesucht](https://github.com/ambiback/ambiback-pc/issues/67) |
+| OpenRGB | **[Tester gesucht](https://github.com/ambiback/ambiback-pc/issues/71)** | Mainboards, Arbeitsspeicher, Lüfter, LED-Streifen, Tastaturen |
+| Nanoleaf | **[Tester gesucht](https://github.com/ambiback/ambiback-pc/issues/69)** | Lage der Panels und die Drehung aus der Nanoleaf-App |
+| LIFX | **[Tester gesucht](https://github.com/ambiback/ambiback-pc/issues/70)** | Glühbirnen, Zonen bei LIFX Z / Lightstrip / Beam / Neon |
 
 ## Schritt 1: Leuchte vorbereiten
 
