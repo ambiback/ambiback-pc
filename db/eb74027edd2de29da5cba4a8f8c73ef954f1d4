@@ -1,0 +1,21 @@
+docs/de/govee.md
+  s_6d224d7654da94::t_97bb1fec904e24 5
+docs/en/govee.md
+  s_6d224d7654da94::t_130c84063415df 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dbeb74027edd2de29da5cba4a8f8c73ef954f1d4",
+  "prompts": {},
+  "sessions": {
+    "s_6d224d7654da94": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5585c96-2a89-4986-9e23-92dd56c24a52",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
