@@ -57,7 +57,7 @@ The [user guide](docs/user-guide.md) covers:
 ## Status
 
 - Version 1.0. Philips Hue (Entertainment streaming, bridge discovery, own entertainment area) was tested against a real Hue Bridge v2. Other parts of the application are tested less after the migration.
-- **Testers wanted:** WLED and Philips Hue are tested with the maintainer's own devices, Govee perhaps soon. OpenRGB, Nanoleaf and LIFX were built from the protocol descriptions and tested against simulated devices only. If you own one of them, please test and [report how it works](docs/en/network-lights.md#report-a-test).
+- **Testers wanted:** WLED and Philips Hue are tested with the maintainer's own devices, Govee perhaps soon. OpenRGB, Nanoleaf and LIFX were built from the protocol descriptions and tested against simulated devices only. If you own one of them, please test and [report how it works](docs/en/network-lights.md#report-a-test). There is an issue per light: [Nanoleaf](https://github.com/ambiback/ambiback-pc/issues/69), [LIFX](https://github.com/ambiback/ambiback-pc/issues/70), [OpenRGB](https://github.com/ambiback/ambiback-pc/issues/71), [Govee](https://github.com/ambiback/ambiback-pc/issues/67), [other DDP receivers](https://github.com/ambiback/ambiback-pc/issues/68) (ESPHome, Hyperion, ESPixelStick) and [AmbiBack devices](https://github.com/ambiback/ambiback-pc/issues/66), see the [overview](https://github.com/ambiback/ambiback-pc/issues/58).
 - AmbiBack devices have not been on sale for around five years. This project is for DIY use and further development, with no product support. More at [ambiback.de](https://www.ambiback.de/); the parts for a DIY build are on the [AmbiBack parts page](https://www.ambiback.de/en/diy/parts/).
 
 ## Security
