@@ -1,0 +1,21 @@
+docs/de/govee.md
+  s_997c07f5a28628::t_09224c81aaa2e2 31-32
+docs/en/govee.md
+  s_997c07f5a28628::t_fe3108c319eb5b 31-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "abf86a8ccc45d3728a5db0f9b53f3a0f1e2dd4d8",
+  "prompts": {},
+  "sessions": {
+    "s_997c07f5a28628": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "acceca07-2c2b-4a31-b332-385685d6f272",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
