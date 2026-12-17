@@ -47,8 +47,12 @@ namespace AmbiBack
         /// <summary>Status of the light before the stream started; null when it did not answer.</summary>
         [NonSerialized]
         private GoveeStatus stateBefore;
-        /// <summary>Pause between the commands at the end, so that the light does not drop one.</summary>
-        private const int CommandGapMs = 50;
+        /// <summary>
+        /// Pause before and between the commands at the end: a light drops a command that comes right after
+        /// the previous one (seen on an H619A: the color sent 10 ms after the last frame was lost).
+        /// </summary>
+        private const int CommandGapMs = 150;
+        private readonly Stopwatch sinceSend = new Stopwatch();
 
         public CDeviceGovee()
         {
@@ -164,11 +168,12 @@ namespace AmbiBack
             // Segments: the light goes back to the scene or color set in the Govee app by itself. Brightness,
             // the color of single color mode and "off" come from the status read at the start.
             List<string> commands = RestoreCommands(stateBefore, activeMode);
-            for (int i = 0; i < commands.Count; i++)
+            foreach (string command in commands)
             {
-                if (i > 0)
-                    Thread.Sleep(CommandGapMs);
-                Send(commands[i]);
+                long wait = CommandGapMs - sinceSend.ElapsedMilliseconds;
+                if (sinceSend.IsRunning && wait > 0)
+                    Thread.Sleep((int)wait);
+                Send(command);
             }
             stateBefore = null;
         }
@@ -246,6 +251,7 @@ namespace AmbiBack
         private void Send(string json)
         {
             SendDatagram(Encoding.UTF8.GetBytes(json));
+            sinceSend.Restart();
         }
         #endregion
 
