@@ -415,31 +415,33 @@ namespace AmbiBack.PhilipsHue
     }
 
     /// <summary>
-    /// Keeps the Hue client key out of user.config in plain text: DPAPI, bound to the Windows user.
+    /// Keeps secrets out of user.config in plain text: DPAPI, bound to the Windows user. The purpose keeps
+    /// one secret from being read as another (Hue client key by default, Govee API key).
     /// </summary>
     public static class HueSecrets
     {
         private const string Prefix = "dpapi:";
-        private static readonly byte[] Entropy = Encoding.ASCII.GetBytes("AmbiBack.PC.HueClientKey");
+        public const string HueClientKey = "AmbiBack.PC.HueClientKey";
+        public const string GoveeApiKey = "AmbiBack.PC.GoveeApiKey";
 
-        public static string Protect(string secret)
+        public static string Protect(string secret, string purpose = HueClientKey)
         {
             if (string.IsNullOrEmpty(secret))
                 return "";
-            byte[] data = System.Security.Cryptography.ProtectedData.Protect(Encoding.UTF8.GetBytes(secret), Entropy,
+            byte[] data = System.Security.Cryptography.ProtectedData.Protect(Encoding.UTF8.GetBytes(secret), Encoding.ASCII.GetBytes(purpose),
                 System.Security.Cryptography.DataProtectionScope.CurrentUser);
             return Prefix + Convert.ToBase64String(data);
         }
 
         /// <summary>Returns null when empty or not readable (e.g. settings copied from another user).</summary>
-        public static string Unprotect(string stored)
+        public static string Unprotect(string stored, string purpose = HueClientKey)
         {
             if (string.IsNullOrEmpty(stored) || !stored.StartsWith(Prefix, StringComparison.Ordinal))
                 return null;
             try
             {
                 byte[] data = System.Security.Cryptography.ProtectedData.Unprotect(Convert.FromBase64String(stored.Substring(Prefix.Length)),
-                    Entropy, System.Security.Cryptography.DataProtectionScope.CurrentUser);
+                    Encoding.ASCII.GetBytes(purpose), System.Security.Cryptography.DataProtectionScope.CurrentUser);
                 return Encoding.UTF8.GetString(data);
             }
             catch (Exception ex) when (ex is System.Security.Cryptography.CryptographicException || ex is FormatException)

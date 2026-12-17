@@ -42,6 +42,7 @@ Click **Options** in the toolbar.
 | Keep running in the notification area when the window is closed | The close button only hides the window. Exit with *File › Exit* or the tray menu. |
 | Start AmbiBack when Windows starts | Adds this copy of AmbiBack to Windows startup. The line below shows which program Windows starts at the moment. If it is another copy, tick the box to start this copy instead. |
 | Language | German, English or the Windows language. |
+| Govee: API key | Optional: takes the names from the Govee Home app and the segments of strips ([Govee](govee.md#names-and-segments-from-the-govee-app)). **Check** asks Govee whether the key is valid. |
 | Debug log | Writes a log for troubleshooting; empty = default path. Hue keys are never logged. |
 
 **Tip:** for an ambient light that is simply always there, tick all three: start with Windows, start hidden, keep running when closed. Then click **Start All** once; AmbiBack remembers which monitors run.

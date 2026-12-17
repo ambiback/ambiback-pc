@@ -42,6 +42,7 @@ Klicke in der Toolbar auf **Optionen**.
 | Beim Schließen des Fensters im Infobereich weiterlaufen | Das Schließen-Kreuz blendet das Fenster nur aus. Beenden über *Datei › Beenden* oder das Tray-Menü. |
 | AmbiBack mit Windows starten | Trägt diese Kopie von AmbiBack in den Windows-Autostart ein. Die Zeile darunter zeigt, welches Programm Windows derzeit startet. Ist es eine andere Kopie, setze den Haken, um stattdessen diese Kopie zu starten. |
 | Sprache | Deutsch, Englisch oder die Windows-Sprache. |
+| Govee: API-Schlüssel | Freiwillig: übernimmt die Namen aus der Govee-Home-App und die Segmente von Streifen ([Govee](govee.md#namen-und-segmente-aus-der-govee-app)). **Prüfen** fragt bei Govee nach, ob der Schlüssel gilt. |
 | Debug-Protokoll | Schreibt ein Protokoll zur Fehlersuche; leer = Standardpfad. Hue-Schlüssel werden nie protokolliert. |
 
 **Tipp:** Für ein Umgebungslicht, das einfach immer da ist, hake alle drei an: mit Windows starten, ausgeblendet starten, beim Schließen weiterlaufen. Klicke dann einmal auf **Alle starten**; AmbiBack merkt sich, welche Monitore laufen.

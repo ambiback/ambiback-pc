@@ -360,7 +360,7 @@ namespace AmbiBack
             general.Controls.Add(cbLanguage);
             general.Size = new Size(w, cbLanguage.Bottom + inner);
 
-            int bottom = general.Bottom;
+            int bottom = AddGoveeCard(general.Bottom + pad, pad, inner, w).Bottom;
             if (showDebug)
             {
                 var debug = new CardGroupBox { Text = L.T("opt_debug") };
@@ -368,7 +368,7 @@ namespace AmbiBack
                 foreach (Control c in new Control[] { chkDebugLogging, lblDebugLog, txtDebugLog, cmdDbgBrowse, chkDbgDelete, chkDebugWindow })
                 { c.Anchor = AnchorStyles.Top | AnchorStyles.Left; debug.Controls.Add(c); }
                 gbDebug.Visible = false;
-                debug.Location = new Point(pad, general.Bottom + pad);
+                debug.Location = new Point(pad, bottom + pad);
                 y = DialogStyle.Px(this, 30);
                 chkDebugLogging.Text = L.T("opt_debug_file");
                 chkDebugLogging.AutoSize = true;
@@ -422,6 +422,91 @@ namespace AmbiBack
         {
             foreach (var kv in snapshot)
                 Properties.Settings.Default[kv.Key] = kv.Value;
+        }
+
+        private TextBox txtGoveeKey;
+        /// <summary>The Govee API key when the dialog opened; it is stored only when changed.</summary>
+        private string goveeKeyAtOpen = "";
+
+        /// <summary>Govee API key: optional, for the names from the Govee Home app and the segments of strips.</summary>
+        private CardGroupBox AddGoveeCard(int top, int pad, int inner, int w)
+        {
+            var card = new CardGroupBox { Text = L.T("opt_govee") };
+            Controls.Add(card);
+            card.Location = new Point(pad, top);
+            int y = DialogStyle.Px(this, 30);
+            var hint = new Label { AutoSize = false, Text = L.T("opt_govee_hint"), Location = new Point(inner, y) };
+            Theme.StyleHint(hint);
+            Size need = TextRenderer.MeasureText(hint.Text, hint.Font, new Size(w - 2 * inner, int.MaxValue), TextFormatFlags.WordBreak);
+            hint.Size = new Size(w - 2 * inner, need.Height + DialogStyle.Px(this, 2));
+            card.Controls.Add(hint);
+            y = hint.Bottom + DialogStyle.Px(this, 8);
+
+            var lblKey = new Label { Text = L.T("opt_govee_key"), AutoSize = true, Location = new Point(inner, y + DialogStyle.Px(this, 4)) };
+            goveeKeyAtOpen = GoveeCloud.ApiKey ?? "";
+            var check = new Button { Text = L.T("opt_govee_check"), AutoSize = true };
+            Theme.StyleSecondary(check);
+            txtGoveeKey = new TextBox
+            {
+                Location = new Point(DialogStyle.Px(this, 140), y),
+                UseSystemPasswordChar = true,
+                Text = goveeKeyAtOpen,
+            };
+            check.Location = new Point(w - inner - check.Width, y - 1);
+            txtGoveeKey.Width = check.Left - txtGoveeKey.Left - DialogStyle.Px(this, 6);
+            check.Height = txtGoveeKey.Height + 2;
+            card.Controls.Add(lblKey);
+            card.Controls.Add(txtGoveeKey);
+            card.Controls.Add(check);
+            y = txtGoveeKey.Bottom + DialogStyle.Px(this, 4);
+
+            var status = new Label { AutoSize = false, AutoEllipsis = true, Location = new Point(txtGoveeKey.Left, y), Size = new Size(w - txtGoveeKey.Left - inner, DialogStyle.Px(this, 18)) };
+            Theme.StyleHint(status);
+            card.Controls.Add(status);
+            y = status.Bottom + DialogStyle.Px(this, 2);
+
+            var how = new LinkLabel { AutoSize = true, Text = L.T("opt_govee_how"), Location = new Point(txtGoveeKey.Left, y), LinkColor = Theme.Accent };
+            how.LinkClicked += (s, e) =>
+            {
+                string url = L.Current == "de"
+                    ? "https://github.com/ambiback/ambiback-pc/blob/main/docs/de/govee.md#namen-und-segmente-aus-der-govee-app"
+                    : "https://github.com/ambiback/ambiback-pc/blob/main/docs/en/govee.md#names-and-segments-from-the-govee-app";
+                try { System.Diagnostics.Process.Start(url); }
+                catch (Exception ex) { CGlobals.DebugOutput(ex); }
+            };
+            card.Controls.Add(how);
+
+            check.Click += (s, e) =>
+            {
+                string key = txtGoveeKey.Text.Trim();
+                if (key.Length == 0)
+                    return;
+                check.Enabled = false;
+                status.Text = L.T("opt_govee_checking");
+                System.Threading.Tasks.Task.Run(() =>
+                {
+                    string url = Environment.GetEnvironmentVariable("AMBIBACK_GOVEE_API_URL");
+                    var devices = GoveeCloud.Fetch(key, out string error, string.IsNullOrEmpty(url) ? GoveeCloud.DefaultUrl : url);
+                    string text = devices != null ? L.F("opt_govee_ok", devices.Count)
+                        : error == "key" ? L.T("opt_govee_bad") : L.F("opt_govee_error", error);
+                    if (IsHandleCreated && !IsDisposed)
+                        BeginInvoke((Action)(() => { status.Text = text; check.Enabled = true; }));
+                });
+            };
+
+            card.Size = new Size(w, how.Bottom + inner);
+            return card;
+        }
+
+        /// <summary>Stores a changed Govee API key and takes the names and segments at once.</summary>
+        private void SaveGoveeKey()
+        {
+            string key = txtGoveeKey == null ? goveeKeyAtOpen : txtGoveeKey.Text.Trim();
+            if (key == goveeKeyAtOpen)
+                return;
+            GoveeCloud.ApiKey = key;
+            if (key.Length > 0 && CGlobals.deviceController != null)
+                System.Threading.Tasks.Task.Run(() => CGlobals.deviceController.ApplyGoveeCloud(true, true));
         }
 
         /// <summary>Language chosen in the dialog ("", "en" or "de").</summary>

@@ -19,7 +19,7 @@ namespace AmbiBack
         static int Main(string[] args)
         {
             // Command line self tests of the Hue and WLED streaming code (no UI, no second instance check)
-            if (args.Length > 0 && (args[0].StartsWith("--hue-", StringComparison.Ordinal) || args[0] == "--wled-test" || args[0] == "--govee-test" || args[0] == "--openrgb-test" || args[0] == "--nanoleaf-test" || args[0] == "--lifx-test"))
+            if (args.Length > 0 && (args[0].StartsWith("--hue-", StringComparison.Ordinal) || args[0] == "--wled-test" || args[0] == "--govee-test" || args[0] == "--govee-cloud" || args[0] == "--openrgb-test" || args[0] == "--nanoleaf-test" || args[0] == "--lifx-test"))
                 return RunHueSelfTest(args);
 
             try
@@ -205,6 +205,11 @@ namespace AmbiBack
                 int seconds = args.Length > 2 && int.TryParse(args[2], out int s) ? s : 10;
                 bool single = Array.IndexOf(args, "single") > 1;
                 return CDeviceGovee.RunStreamTest(args[1], seconds, single, line => Console.WriteLine(line)) ? 0 : 1;
+            }
+            else if (args[0] == "--govee-cloud" && args.Length >= 2)
+            {
+                // Lists the devices of a Govee account (names, segments) with a Govee API key
+                return GoveeCloud.RunListTest(args[1], line => Console.WriteLine(line)) ? 0 : 1;
             }
             else if (args[0] == "--openrgb-test" && args.Length >= 2)
             {

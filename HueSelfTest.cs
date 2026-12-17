@@ -69,6 +69,8 @@ namespace AmbiBack.PhilipsHue
                 Test("Govee: LAN commands as JSON", TestGoveeCommands),
                 Test("Govee: scan answer parsing", TestGoveeScan),
                 Test("Govee: device XML round trip", TestGoveeXml),
+                Test("Govee: cloud device list (names, segments)", TestGoveeCloudList),
+                Test("Govee: cloud name and segments on a device", TestGoveeCloudApply),
                 Test("OpenRGB: packet header", TestOpenRgbHeader),
                 Test("OpenRGB: UPDATELEDS layout", TestOpenRgbUpdateLeds),
                 Test("OpenRGB: controller data, protocol 4 and 0", TestOpenRgbControllerData),
@@ -722,6 +724,7 @@ namespace AmbiBack.PhilipsHue
             {
                 PixelHori = 6, PixelVert = 4, Mode = CDeviceGovee.ModeSingleColor, FramesPerSecond = 20,
                 FrameDelay = 200, ColorBluePercent = 80, ReceiverInfo = "H6046", InternalNetworkMAC = "1f80c5323236724e",
+                CloudName = "TV light bars",
             };
             device.SetDeviceID();
             var serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDeviceGovee));
@@ -739,6 +742,84 @@ namespace AmbiBack.PhilipsHue
             Equal(200, copy.FrameDelay);
             Equal((byte)80, copy.ColorBluePercent);
             Equal("H6046", copy.ReceiverInfo);
+            Equal("TV light bars", copy.CloudName);
+
+            // Settings of older versions have no CloudName
+            string old = writer.ToString().Replace("<CloudName>TV light bars</CloudName>", "");
+            var older = (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(old));
+            Equal("", older.CloudName);
+            Equal("H6046", older.ReceiverInfo);
+        }
+
+        private static void TestGoveeCloudList()
+        {
+            // Shape of GET /router/api/v1/user/devices (developer.govee.com), with a segment strip
+            string json = "{\"code\":200,\"message\":\"success\",\"data\":["
+                + "{\"sku\":\"H619A\",\"device\":\"1F:80:C5:32:32:36:72:4E\",\"deviceName\":\"Schreibtisch\",\"type\":\"devices.types.light\",\"capabilities\":["
+                + "{\"type\":\"devices.capabilities.on_off\",\"instance\":\"powerSwitch\",\"parameters\":{\"dataType\":\"ENUM\"}},"
+                + "{\"type\":\"devices.capabilities.segment_color_setting\",\"instance\":\"segmentedColorRgb\",\"parameters\":{\"dataType\":\"STRUCT\",\"fields\":["
+                + "{\"fieldName\":\"segment\",\"dataType\":\"Array\",\"options\":[{\"value\":0},{\"value\":1},{\"value\":2},{\"value\":3},{\"value\":4},{\"value\":5},{\"value\":6},{\"value\":7},{\"value\":8},{\"value\":9},{\"value\":10},{\"value\":11},{\"value\":12},{\"value\":13},{\"value\":14}],\"required\":true},"
+                + "{\"fieldName\":\"rgb\",\"dataType\":\"INTEGER\",\"range\":{\"min\":0,\"max\":16777215,\"precision\":1},\"reauired\":true}]}}]},"
+                + "{\"sku\":\"H6008\",\"device\":\"AA:BB:CC:DD:EE:FF:00:11\",\"deviceName\":\"H6008\",\"capabilities\":[]},"
+                + "{\"sku\":\"H6199\",\"device\":\"11:22:33:44:55:66:77:88\",\"capabilities\":[{\"type\":\"devices.capabilities.segment_color_setting\",\"instance\":\"segmentedBrightness\",\"parameters\":{\"fields\":[{\"fieldName\":\"segment\",\"elementRange\":{\"min\":0,\"max\":9}}]}}]}"
+                + "]}";
+            var list = GoveeCloud.Parse(json);
+            Equal(3, list.Count);
+            Equal("Schreibtisch", list[0].Name);
+            Equal("H619A", list[0].Sku);
+            Equal(15, list[0].Segments);
+            Equal(0, list[1].Segments);
+            Equal("", list[2].Name);
+            Equal(10, list[2].Segments);
+            True(GoveeCloud.Find(list, "1f80c5323236724e") == list[0], "the LAN id form must find the cloud entry");
+            True(GoveeCloud.Find(list, "0000") == null, "an unknown id must find nothing");
+
+            // Older API version: data.devices with model
+            var older = GoveeCloud.Parse("{\"code\":200,\"data\":{\"devices\":[{\"device\":\"11:22\",\"model\":\"H6159\",\"deviceName\":\"Bett\"}]}}");
+            Equal(1, older.Count);
+            Equal("H6159", older[0].Sku);
+            Equal("Bett", older[0].Name);
+        }
+
+        private static void TestGoveeCloudApply()
+        {
+            var info = new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.5"), DeviceId = "1F:80:C5:32:32:36:72:4E", Sku = "H619A", WifiVersion = "1.02.03" };
+            var cloud = new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H619A", Name = "Schreibtisch", Segments = 15 };
+
+            // New device: name and layout from the cloud
+            CDeviceGovee device = CDeviceGovee.FromInfo(info);
+            Equal("H619A", device.Sku);
+            True(device.ApplyCloud(cloud), "a new device must take the cloud data");
+            Equal("Schreibtisch", device.GetDeviceName());
+            Equal(15, device.ReceiverLedCount);
+            CDeviceLedStrip.SuggestedLayout(15, out int hori, out int vert);
+            Equal((byte)hori, device.PixelHori);
+            Equal((byte)vert, device.PixelVert);
+            True(!device.ApplyCloud(cloud), "the same data again changes nothing");
+
+            // Renamed in the Govee app: follows; renamed in AmbiBack: kept
+            cloud.Name = "Desk";
+            True(device.ApplyCloud(cloud), "a new name in the Govee app must be taken");
+            Equal("Desk", device.GetDeviceName());
+            device.SetDeviceName("Mein Streifen");
+            cloud.Name = "Desk 2";
+            device.ApplyCloud(cloud);
+            Equal("Mein Streifen", device.GetDeviceName());
+
+            // A layout the user set is kept, the count is still updated
+            device.PixelHori = 9;
+            device.PixelVert = 2;
+            cloud.Segments = 20;
+            True(device.ApplyCloud(cloud), "a new segment count must be stored");
+            Equal(20, device.ReceiverLedCount);
+            Equal((byte)9, device.PixelHori);
+            Equal((byte)2, device.PixelVert);
+
+            // The Govee app names a new device after its model: keep "Govee H619A"
+            CDeviceGovee plain = CDeviceGovee.FromInfo(info);
+            plain.ApplyCloud(new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H619A", Name = "H619A" });
+            Equal("Govee H619A", plain.GetDeviceName());
+            True(!plain.ApplyCloud(null), "no cloud entry changes nothing");
         }
 
         private static void TestOpenRgbHeader()
