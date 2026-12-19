@@ -1,0 +1,23 @@
+Localization.cs
+  s_aa049a65763d2d::t_45764b488fde03 121-125,536-540
+frmMain.Devices.cs
+  s_aa049a65763d2d::t_2a624ec97046f1 34,610-612,655-688
+HueSelfTest.cs
+  s_aa049a65763d2d::t_ff5a631ae4528e 727-735
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b37e90b27a36e908060e85e90001c26a3415848",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
