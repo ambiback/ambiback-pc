@@ -724,6 +724,15 @@ namespace AmbiBack.PhilipsHue
             Equal("{\"msg\":{\"cmd\":\"devStatus\",\"data\":{}}}", CDeviceGovee.StatusCommand);
             var white = Newtonsoft.Json.Linq.JObject.Parse(CDeviceGovee.ColorCommand(0, 0, 0, 12000));
             Equal(9000, (int)white["msg"]["data"]["colorTemInKelvin"]);
+            // Card text: off, on with color, on with white, no answer
+            Equal(L.T("govee_state_off"), frmMain.GoveeStateText(status));
+            status.On = true;
+            string color = frmMain.GoveeStateText(status);
+            True(color.Contains("40 %") && color.Contains("#FF8000"), color);
+            status.ColorTemInKelvin = 2700;
+            string kelvin = frmMain.GoveeStateText(status);
+            True(kelvin.Contains("2700 K") && !kelvin.Contains("#"), kelvin);
+            Equal(L.T("govee_state_none"), frmMain.GoveeStateText(null));
         }
 
         private static void TestGoveeRestore()

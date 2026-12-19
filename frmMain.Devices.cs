@@ -31,6 +31,7 @@ namespace AmbiBack
         private Panel pnlDeviceCard;
         private Label lblCardTitle, lblCardInfo;
         private FlowLayoutPanel flCardActions;
+        private int cardQuery;   // counts the state queries, so an old answer never fills the card of another device
 
         private DeviceFamily[] Families
         {
@@ -606,6 +607,9 @@ namespace AmbiBack
             DeviceFamily family = Array.Find(Families, f => f.Contains(device));
             lblCardTitle.Text = family != null ? family.Title : CGlobals.DEVICETYPESDISPLAYNAME[(int)device.GetDeviceType()];
             lblCardInfo.Text = CardInfo(device);
+            cardQuery++;
+            if (device is CDeviceGovee govee)
+                QueryGoveeState(govee);
 
             foreach (Control c in flCardActions.Controls) c.Dispose();
             flCardActions.Controls.Clear();
@@ -646,6 +650,40 @@ namespace AmbiBack
             string address = Address(device);
             if (address != null && !(device is CDevicePhilipsHueLight)) parts.Add(address);
             return string.Join(" · ", parts);
+        }
+
+        /// <summary>Govee: asks the lamp in the background and adds its state (on/off, brightness, color) to the card.</summary>
+        private void QueryGoveeState(CDeviceGovee govee)
+        {
+            IPAddress ip = govee.GetIPAddress();
+            if (ip == null) return;
+            string info = lblCardInfo.Text;
+            lblCardInfo.Text = info + Environment.NewLine + L.T("govee_state_wait");
+            int query = cardQuery;
+            System.Threading.Tasks.Task.Run(() => CDeviceGovee.QueryStatus(ip)).ContinueWith(t =>
+            {
+                string state = GoveeStateText(t.Status == System.Threading.Tasks.TaskStatus.RanToCompletion ? t.Result : null);
+                try
+                {
+                    BeginInvoke((Action)(() =>
+                    {
+                        if (query != cardQuery || lblCardInfo.IsDisposed) return;
+                        lblCardInfo.Text = info + Environment.NewLine + state;
+                        PlaceDeviceCard();
+                    }));
+                }
+                catch (InvalidOperationException) { }   // window closed meanwhile
+            });
+        }
+
+        internal static string GoveeStateText(CDeviceGovee.GoveeStatus status)
+        {
+            if (status == null) return L.T("govee_state_none");
+            if (!status.On) return L.T("govee_state_off");
+            string text = L.F("govee_state_on", status.Brightness);
+            if (status.ColorTemInKelvin > 0)
+                return text + " · " + status.ColorTemInKelvin + " K";
+            return text + " · " + L.F("govee_state_color", string.Format("#{0:X2}{1:X2}{2:X2}", status.R, status.G, status.B));
         }
 
         private Button CardButton(string text, char glyph, Action run)
