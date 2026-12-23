@@ -14,52 +14,50 @@ The best lights for AmbiBack PC are those that show several colors at once in [*
 
 ### Tested
 
-| Picture | Model | Light | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 5 m" width="120"> | H619A | RGBIC Pro LED strip, 5 m | [View](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
+| Model | Light | Amazon.de |
+| --- | --- | --- |
+| H619A | RGBIC Pro LED strip, 5 m | Ad: [View](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
 
 ### For TV and monitor
 
 Strips and light bars for the back of the screen or beside it. H619C and H619E are longer versions of the tested H619A.
 
-| Picture | Model | Light | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 10 m" width="120"> | H619C | RGBIC Pro LED strip, 10 m | [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 2 × 10 m" width="120"> | H619E | RGBIC Pro LED strip, 2 × 10 m | [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
-| <img src="../images/govee_model_h6047.jpg" alt="RGBIC gaming light bars with smart controller" width="120"> | H6047 | RGBIC gaming light bars with smart controller | [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
-| <img src="../images/govee_model_h61f5.jpg" alt="Strip Light 2 Pro, 5 m" width="120"> | H61F5 | Strip Light 2 Pro, 5 m | [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
-| <img src="../images/govee_model_h61d.jpg" alt="Neon Rope Light 2, 3 m" width="120"> | H61D3 | Neon Rope Light 2, 3 m | [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
-| <img src="../images/govee_model_h61d.jpg" alt="Neon Rope Light 2, 5 m" width="120"> | H61D5 | Neon Rope Light 2, 5 m | [View](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
-| <img src="../images/govee_model_h61c3.jpg" alt="RGBIC neon rope light for desks, 3 m" width="120"> | H61C3 | RGBIC neon rope light for desks, 3 m | [View](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
-| <img src="../images/govee_model_h61b.jpg" alt="RGBIC LED strip with cover, 3 m" width="120"> | H61B3 | RGBIC LED strip with cover, 3 m | [View](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
-| <img src="../images/govee_model_h61b.jpg" alt="RGBIC LED strip with cover, 10 m" width="120"> | H61B6 | RGBIC LED strip with cover, 10 m | [View](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
+| Model | Light | Amazon.de |
+| --- | --- | --- |
+| H619C | RGBIC Pro LED strip, 10 m | Ad: [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
+| H619E | RGBIC Pro LED strip, 2 × 10 m | Ad: [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6047 | RGBIC gaming light bars with smart controller | Ad: [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
+| H61F5 | Strip Light 2 Pro, 5 m | Ad: [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
+| H61D3 | Neon Rope Light 2, 3 m | Ad: [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
+| H61D5 | Neon Rope Light 2, 5 m | Ad: [View](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
+| H61C3 | RGBIC neon rope light for desks, 3 m | Ad: [View](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
+| H61B3 | RGBIC LED strip with cover, 3 m | Ad: [View](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
+| H61B6 | RGBIC LED strip with cover, 10 m | Ad: [View](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
 
 ### Room light
 
 Lamps that carry the screen colors into the room.
 
-| Picture | Model | Light | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h60b0.jpg" alt="Uplighter floor lamp" width="120"> | H60B0 | Uplighter floor lamp | [View](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
-| <img src="../images/govee_model_h6022.jpg" alt="Table Lamp 2" width="120"> | H6022 | Table Lamp 2 | [View](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
-| <img src="../images/govee_model_h6020.jpg" alt="Table Lamp 2 Pro x Sound by JBL" width="120"> | H6020 | Table Lamp 2 Pro x Sound by JBL | [View](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
-| <img src="../images/govee_model_h60a4.jpg" alt="Square ceiling light, 30 cm" width="120"> | H60A4 | Square ceiling light, 30 cm | [View](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
+| Model | Light | Amazon.de |
+| --- | --- | --- |
+| H60B0 | Uplighter floor lamp | Ad: [View](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
+| H6022 | Table Lamp 2 | Ad: [View](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
+| H6020 | Table Lamp 2 Pro x Sound by JBL | Ad: [View](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
+| H60A4 | Square ceiling light, 30 cm | Ad: [View](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
 
 ### Outdoor
 
 For patio and garden, for example for a movie night outside.
 
-| Picture | Model | Light | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h7025.jpg" alt="Outdoor clear bulb string lights, 15 m" width="120"> | H7025 | Outdoor clear bulb string lights, 15 m | [View](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
-| <img src="../images/govee_model_h7093.jpg" alt="Outdoor Spotlights 2, 2-pack" width="120"> | H7093 | Outdoor Spotlights 2, 2-pack | [View](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
-| <img src="../images/govee_model_h7094.jpg" alt="Outdoor Spotlights 2, 4-pack" width="120"> | H7094 | Outdoor Spotlights 2, 4-pack | [View](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
-| <img src="../images/govee_model_h7057.jpg" alt="Outdoor Flood Lights 2, 4-pack" width="120"> | H7057 | Outdoor Flood Lights 2, 4-pack | [View](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
-| <img src="../images/govee_model_h7076.jpg" alt="Outdoor UpDown wall light" width="120"> | H7076 | Outdoor UpDown wall light | [View](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+| Model | Light | Amazon.de |
+| --- | --- | --- |
+| H7025 | Outdoor clear bulb string lights, 15 m | Ad: [View](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
+| H7093 | Outdoor Spotlights 2, 2-pack | Ad: [View](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
+| H7094 | Outdoor Spotlights 2, 4-pack | Ad: [View](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
+| H7057 | Outdoor Flood Lights 2, 4-pack | Ad: [View](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
+| H7076 | Outdoor UpDown wall light | Ad: [View](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
 
 Compare the model number in the product details before you buy: lights with almost the same name can differ. The list is not complete; other models with LAN Control work at least in *Single color* mode.
-
-*The pictures were generated with AI from Govee's product photos and show the type of light; details and length can differ.*
 
 *The Amazon links are affiliate links. As an Amazon Associate I earn from qualifying purchases.*
 
