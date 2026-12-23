@@ -1,0 +1,21 @@
+docs/de/govee.md
+  s_a3535a67901553::t_d28b2645a74b4c 17-19,25-35,41-46,52-58
+docs/en/govee.md
+  s_a3535a67901553::t_5fece06d2f7a38 17-19,25-35,41-46,52-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b0ae4a1d52bcc3cfa9ea311a68543336906bdde",
+  "prompts": {},
+  "sessions": {
+    "s_a3535a67901553": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "36c255b6-1234-41d8-82ca-7263b0912223",
+        "model": "unknown"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
