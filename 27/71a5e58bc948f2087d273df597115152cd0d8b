@@ -1,0 +1,21 @@
+AmbiMonitor.Lamps.cs
+  s_aa049a65763d2d::t_79beda2eb04bd4 60,81-98
+HueSelfTest.cs
+  s_aa049a65763d2d::t_c04c37e916959f 97,678-696
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2771a5e58bc948f2087d273df597115152cd0d8b",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "unknown"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
