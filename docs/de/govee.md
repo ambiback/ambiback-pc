@@ -14,48 +14,50 @@ Für AmbiBack PC eignen sich am besten Leuchten, die im Modus [*Segmente*](#modu
 
 ### Getestet
 
-| Modell | Leuchte | Amazon.de |
-| --- | --- | --- |
-| H619A | RGBIC-Pro-LED-Streifen, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
+| Modell | Leuchte | Daten | Amazon.de |
+| --- | --- | --- | --- |
+| H619A | RGBIC-Pro-LED-Streifen, 5 m | 130 lm/m · 20 Segmente mit je 6 LEDs (von einem Nutzer gemessen) · 24 W | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
 
 ### Für Fernseher und Monitor
 
 Streifen und Lichtleisten für die Rückseite oder neben dem Bildschirm. H619C und H619E sind längere Ausführungen des getesteten H619A.
 
-| Modell | Leuchte | Amazon.de |
-| --- | --- | --- |
-| H619C | RGBIC-Pro-LED-Streifen, 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
-| H619E | RGBIC-Pro-LED-Streifen, 2 × 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
-| H6047 | RGBIC-Gaming-Lichtleisten mit Smart Controller | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
-| H61F5 | Lichtstreifen 2 Pro, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
-| H61D3 | Neonlichtschlauch 2, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
-| H61D5 | Neonlichtschlauch 2, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
-| H61C3 | RGBIC-Neonlichtschlauch für Schreibtische, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
-| H61B3 | RGBIC-LED-Streifen mit Abdeckung, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
-| H61B6 | RGBIC-LED-Streifen mit Abdeckung, 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
+| Modell | Leuchte | Daten | Amazon.de |
+| --- | --- | --- | --- |
+| H619C | RGBIC-Pro-LED-Streifen, 10 m | – | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
+| H619E | RGBIC-Pro-LED-Streifen, 2 × 10 m | – | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6047 | RGBIC-Gaming-Lichtleisten mit Smart Controller | 2 Leisten · 10 Segmente\* | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
+| H61F5 | Lichtstreifen 2 Pro, 5 m | 340 lm/m · 60 LEDs/m · 10 Segmente/m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
+| H61D3 | Neonlichtschlauch 2, 3 m | 15 Segmente\* | Anzeige: [Ansehen](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
+| H61D5 | Neonlichtschlauch 2, 5 m | 48 W | Anzeige: [Ansehen](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
+| H61C3 | RGBIC-Neonlichtschlauch für Schreibtische, 3 m | 84 LEDs/m · 42 Segmente · 36 W | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
+| H61B3 | RGBIC-LED-Streifen mit Abdeckung, 3 m | 60 LEDs/m · bis 50 Segmente (Angabe für die Baureihe) | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
+| H61B6 | RGBIC-LED-Streifen mit Abdeckung, 10 m | 60 LEDs/m · bis 50 Segmente (Angabe für die Baureihe) | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
 
 ### Raumlicht
 
 Lampen, die die Bildschirmfarben im Raum fortsetzen.
 
-| Modell | Leuchte | Amazon.de |
-| --- | --- | --- |
-| H60B0 | Uplighter-Stehlampe | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
-| H6022 | Tischlampe 2 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
-| H6020 | Tischlampe 2 Pro x Sound by JBL | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
-| H60A4 | Quadratische Deckenleuchte, 30 cm | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
+| Modell | Leuchte | Daten | Amazon.de |
+| --- | --- | --- | --- |
+| H60B0 | Uplighter-Stehlampe | 1.000 lm · 3 Zonen (oben, Mitte, unten) · 24 W | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
+| H6022 | Tischlampe 2 | 500 lm | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
+| H6020 | Tischlampe 2 Pro x Sound by JBL | 210 LEDs · 15 Segmente\* | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
+| H60A4 | Quadratische Deckenleuchte, 30 cm | 2.400 lm · 11 Segmente\* · 24 W | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
 
 ### Außen
 
 Für Terrasse und Garten, zum Beispiel beim Filmabend im Freien.
 
-| Modell | Leuchte | Amazon.de |
-| --- | --- | --- |
-| H7025 | Outdoor-Lichterkette mit klaren Lampen, 15 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
-| H7093 | Außenstrahler 2, 2er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
-| H7094 | Außenstrahler 2, 4er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
-| H7057 | Außenflutlichter 2, 4er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
-| H7076 | Outdoor-UpDown-Wandleuchte | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+| Modell | Leuchte | Daten | Amazon.de |
+| --- | --- | --- | --- |
+| H7025 | Outdoor-Lichterkette mit klaren Lampen, 15 m | 80 lm je Lampe · 15 Lampen, einzeln steuerbar · 24 W · IP67 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
+| H7093 | Außenstrahler 2, 2er-Pack | 700 lm je Strahler · 2 Strahler · IP67 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
+| H7094 | Außenstrahler 2, 4er-Pack | 700 lm je Strahler · 4 Strahler · 24 W · IP67 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
+| H7057 | Außenflutlichter 2, 4er-Pack | 4.000 lm zusammen · 4 Strahler · 85 W · IP66 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
+| H7076 | Outdoor-UpDown-Wandleuchte | 1.400 lm · 15 Segmente\* · 24 W · IP66 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+
+**Zu den Daten:** Sie stammen von den Produktseiten von Govee (Stand Dezember 2026); wo eine Angabe fehlt, nennt Govee sie nicht oder die Quellen widersprechen sich. Mit \* markierte Segmentzahlen haben Nutzer gemeldet, meist aus der Govee-App. Wie viele Segmente im Modus *Segmente* einzeln leuchten, kann davon abweichen. Bei H7076 sagt Govee nicht, ob die Lumen je Leuchte oder für das Set gelten.
 
 Vergleiche vor dem Kauf die Modellnummer in den Produktdetails: Fast gleich benannte Leuchten können sich unterscheiden. Die Liste ist nicht vollständig; andere Modelle mit LAN-Steuerung klappen mindestens im Modus *Einzelfarbe*.
 

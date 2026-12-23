@@ -14,48 +14,50 @@ The best lights for AmbiBack PC are those that show several colors at once in [*
 
 ### Tested
 
-| Model | Light | Amazon.de |
-| --- | --- | --- |
-| H619A | RGBIC Pro LED strip, 5 m | Ad: [View](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
+| Model | Light | Data | Amazon.de |
+| --- | --- | --- | --- |
+| H619A | RGBIC Pro LED strip, 5 m | 130 lm/m · 20 segments with 6 LEDs each (measured by a user) · 24 W | Ad: [View](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
 
 ### For TV and monitor
 
 Strips and light bars for the back of the screen or beside it. H619C and H619E are longer versions of the tested H619A.
 
-| Model | Light | Amazon.de |
-| --- | --- | --- |
-| H619C | RGBIC Pro LED strip, 10 m | Ad: [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
-| H619E | RGBIC Pro LED strip, 2 × 10 m | Ad: [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
-| H6047 | RGBIC gaming light bars with smart controller | Ad: [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
-| H61F5 | Strip Light 2 Pro, 5 m | Ad: [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
-| H61D3 | Neon Rope Light 2, 3 m | Ad: [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
-| H61D5 | Neon Rope Light 2, 5 m | Ad: [View](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
-| H61C3 | RGBIC neon rope light for desks, 3 m | Ad: [View](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
-| H61B3 | RGBIC LED strip with cover, 3 m | Ad: [View](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
-| H61B6 | RGBIC LED strip with cover, 10 m | Ad: [View](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
+| Model | Light | Data | Amazon.de |
+| --- | --- | --- | --- |
+| H619C | RGBIC Pro LED strip, 10 m | – | Ad: [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
+| H619E | RGBIC Pro LED strip, 2 × 10 m | – | Ad: [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6047 | RGBIC gaming light bars with smart controller | 2 bars · 10 segments\* | Ad: [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
+| H61F5 | Strip Light 2 Pro, 5 m | 340 lm/m · 60 LEDs/m · 10 segments/m | Ad: [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
+| H61D3 | Neon Rope Light 2, 3 m | 15 segments\* | Ad: [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
+| H61D5 | Neon Rope Light 2, 5 m | 48 W | Ad: [View](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
+| H61C3 | RGBIC neon rope light for desks, 3 m | 84 LEDs/m · 42 segments · 36 W | Ad: [View](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
+| H61B3 | RGBIC LED strip with cover, 3 m | 60 LEDs/m · up to 50 segments (stated for the series) | Ad: [View](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
+| H61B6 | RGBIC LED strip with cover, 10 m | 60 LEDs/m · up to 50 segments (stated for the series) | Ad: [View](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
 
 ### Room light
 
 Lamps that carry the screen colors into the room.
 
-| Model | Light | Amazon.de |
-| --- | --- | --- |
-| H60B0 | Uplighter floor lamp | Ad: [View](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
-| H6022 | Table Lamp 2 | Ad: [View](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
-| H6020 | Table Lamp 2 Pro x Sound by JBL | Ad: [View](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
-| H60A4 | Square ceiling light, 30 cm | Ad: [View](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
+| Model | Light | Data | Amazon.de |
+| --- | --- | --- | --- |
+| H60B0 | Uplighter floor lamp | 1,000 lm · 3 zones (top, middle, bottom) · 24 W | Ad: [View](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
+| H6022 | Table Lamp 2 | 500 lm | Ad: [View](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
+| H6020 | Table Lamp 2 Pro x Sound by JBL | 210 LEDs · 15 segments\* | Ad: [View](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
+| H60A4 | Square ceiling light, 30 cm | 2,400 lm · 11 segments\* · 24 W | Ad: [View](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
 
 ### Outdoor
 
 For patio and garden, for example for a movie night outside.
 
-| Model | Light | Amazon.de |
-| --- | --- | --- |
-| H7025 | Outdoor clear bulb string lights, 15 m | Ad: [View](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
-| H7093 | Outdoor Spotlights 2, 2-pack | Ad: [View](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
-| H7094 | Outdoor Spotlights 2, 4-pack | Ad: [View](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
-| H7057 | Outdoor Flood Lights 2, 4-pack | Ad: [View](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
-| H7076 | Outdoor UpDown wall light | Ad: [View](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+| Model | Light | Data | Amazon.de |
+| --- | --- | --- | --- |
+| H7025 | Outdoor clear bulb string lights, 15 m | 80 lm per bulb · 15 bulbs, individually controllable · 24 W · IP67 | Ad: [View](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
+| H7093 | Outdoor Spotlights 2, 2-pack | 700 lm per spotlight · 2 spotlights · IP67 | Ad: [View](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
+| H7094 | Outdoor Spotlights 2, 4-pack | 700 lm per spotlight · 4 spotlights · 24 W · IP67 | Ad: [View](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
+| H7057 | Outdoor Flood Lights 2, 4-pack | 4,000 lm in total · 4 lights · 85 W · IP66 | Ad: [View](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
+| H7076 | Outdoor UpDown wall light | 1,400 lm · 15 segments\* · 24 W · IP66 | Ad: [View](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+
+**About the data:** It comes from Govee's product pages (as of December 2026); where a value is missing, Govee does not state it or the sources disagree. Segment counts marked with \* were reported by users, mostly from the Govee app. How many segments light up separately in *Segments* mode can differ. For the H7076 Govee does not say whether the lumens are per light or for the set.
 
 Compare the model number in the product details before you buy: lights with almost the same name can differ. The list is not complete; other models with LAN Control work at least in *Single color* mode.
 
