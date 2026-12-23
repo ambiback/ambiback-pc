@@ -141,6 +141,11 @@
     <Compile Include="CDeviceOpenRgb.cs" />
     <Compile Include="CDeviceWled.cs" />
     <Compile Include="ILedStripLayout.cs" />
+    <Compile Include="LightLook.cs" />
+    <Compile Include="AmbiMonitor.Lamps.cs">
+      <DependentUpon>AmbiMonitor.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="CDevicesController.cs" />
     <Compile Include="CDevicesList.cs" />
     <Compile Include="CGlobals.cs" />
@@ -152,6 +157,10 @@
     <Compile Include="Localization.cs" />
     <Compile Include="Theme.cs" />
     <Compile Include="frmMain.Devices.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Light.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>

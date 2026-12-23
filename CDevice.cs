@@ -91,6 +91,29 @@ namespace AmbiBack
         public string InternalNetworkMAC { get; set; } = null;
         public bool DebugSupport { get; set; } = false; 
 
+        /// <summary>Common brightness and look, applied as the last step before sending; also keeps the shown colors.</summary>
+        public LightLook Look { get; } = new LightLook();
+
+        /// <summary>
+        /// Screen regions with the colors the lamps show, for the picture on the Light page. The device thread can
+        /// replace the arrays meanwhile, so only what fits together is used.
+        /// </summary>
+        public virtual void AddLampRegions(List<LampRegion> regions)
+        {
+            Rectangle[] areas = rectScanPixels;
+            int[] shown = Look.Shown;
+            if (areas == null) return;
+            for (int i = 0; i < areas.Length && i < shown.Length; i++)
+                AddLampRegion(regions, areas[i], shown[i]);
+        }
+
+        protected void AddLampRegion(List<LampRegion> regions, Rectangle area, int argb)
+        {
+            float w = iScanAreaWidth, h = iScanAreaHeight;
+            if (w <= 0 || h <= 0) return;
+            regions.Add(new LampRegion { Area = new RectangleF(area.X / w, area.Y / h, area.Width / w, area.Height / h), Color = Color.FromArgb(argb) });
+        }
+
         // Color Control Properties
         public byte ColorRedPercent { get; set; } = 100;
         public byte ColorGreenPercent { get; set; } = 100;

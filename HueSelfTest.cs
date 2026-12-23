@@ -55,6 +55,8 @@ namespace AmbiBack.PhilipsHue
                 Test("mDNS query for _hue._tcp.local", TestMdnsQuery),
                 Test("Light assistant: automatic places", TestAutoPlaces),
                 Test("Hue color pipeline: value gain and minimum brightness", TestLightSettings),
+                Test("Light: 100 % and Normal keep every color", TestLookNeutral),
+                Test("Light: brightness, vivid and calm look", TestLookModes),
                 Test("WLED: DDP packet layout", TestDdpPacket),
                 Test("WLED: DDP split of long strips", TestDdpSplit),
                 Test("WLED: /json/info parsing", TestWledInfo),
@@ -513,6 +515,75 @@ namespace AmbiBack.PhilipsHue
             Equal(Color.FromArgb(51, 51, 51).ToArgb(), CDeviceHueEntertainment.ApplyLightSettings(Color.Black, 300, 20, 100, 100, 100, 100).ToArgb());
             // Maximum brightness and color shares last
             Equal(Color.FromArgb(40, 15, 0).ToArgb(), CDeviceHueEntertainment.ApplyLightSettings(Color.FromArgb(80, 60, 0), 100, 0, 100, 50, 100, 50).ToArgb());
+        }
+
+        private static void TestLookNeutral()
+        {
+            WithLook(100, LightLookMode.Normal, () =>
+            {
+                var look = new LightLook();
+                for (int v = 0; v < 256; v++)
+                {
+                    look.Begin(1);
+                    look.Apply(0, Color.FromArgb(v, 255 - v, v / 2), out float r, out float g, out float b);
+                    Equal(v + "," + (255 - v) + "," + v / 2, LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                    Equal(v * 257, (int)(ushort)(r * 257 + 0.5f));   // 16 bit for Hue
+                }
+            });
+        }
+
+        private static void TestLookModes()
+        {
+            float r, g, b;
+            WithLook(50, LightLookMode.Normal, () =>
+            {
+                var look = new LightLook();
+                look.Begin(1, 0);
+                look.Apply(0, Color.FromArgb(200, 100, 0), out r, out g, out b);
+                Equal("100,50,0", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                Equal(Color.FromArgb(200, 100, 0).ToArgb(), look.Samples()[0]);   // shown without the dimming
+            });
+            WithLook(100, LightLookMode.Vivid, () =>
+            {
+                var look = new LightLook();
+                look.Begin(2, 0);
+                look.Apply(0, Color.FromArgb(200, 100, 20), out r, out g, out b);
+                Equal("200,60,0", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                look.Apply(1, Color.FromArgb(90, 90, 90), out r, out g, out b);               // gray stays gray
+                Equal("90,90,90", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+            });
+            WithLook(100, LightLookMode.Calm, () =>
+            {
+                var look = new LightLook();
+                look.Begin(1, 0);
+                look.Apply(0, Color.Black, out r, out g, out b);
+                look.Begin(1, 33);
+                look.Apply(0, Color.White, out r, out g, out b);
+                True(r > 0 && r < 30, "the first step is small");                      // one frame: only a small step
+                for (int i = 0; i < 150; i++)
+                {
+                    look.Begin(1, 33);
+                    look.Apply(0, Color.White, out r, out g, out b);
+                }
+                Equal(255, (int)LightLook.ToByte(r));       // ... but it arrives
+            });
+        }
+
+        private static void WithLook(int brightness, LightLookMode mode, Action body)
+        {
+            int oldBrightness = LightLook.Brightness;
+            LightLookMode oldMode = LightLook.Mode;
+            try
+            {
+                LightLook.Brightness = brightness;
+                LightLook.Mode = mode;
+                body();
+            }
+            finally
+            {
+                LightLook.Brightness = oldBrightness;
+                LightLook.Mode = oldMode;
+            }
         }
 
         private static void TestAutoPlaces()

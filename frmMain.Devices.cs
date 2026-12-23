@@ -163,6 +163,7 @@ namespace AmbiBack
 
         private void SelectDevice(CDevice device)
         {
+            EnsureDeviceList();
             foreach (ListViewItem item in LVDevices.Items)
             {
                 if (item.Tag != device) continue;
@@ -431,7 +432,7 @@ namespace AmbiBack
         private void ContextMenuDevices_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
             // Opened with the mouse: the device under it; with the keyboard: the selected one
-            ListView list = currentSystem != null ? lvSystem : LVDevices;
+            ListView list = currentSystem != null ? lvSystem : lvLights.Visible ? lvLights : LVDevices;
             Point pt = list.PointToClient(Cursor.Position);
             CDevice device = SelectedDevice;
             if (list.ClientRectangle.Contains(pt))
@@ -537,7 +538,7 @@ namespace AmbiBack
                 btnEnumDevices_Click(this, EventArgs.Empty);
                 return true;
             }
-            if ((LVDevices.Focused || lvSystem.Focused) && SelectedDevice != null)
+            if ((LVDevices.Focused || lvSystem.Focused || lvLights.Focused) && SelectedDevice != null)
             {
                 switch (keyData)
                 {

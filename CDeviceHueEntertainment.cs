@@ -286,8 +286,9 @@ namespace AmbiBack
                                 for (int i = 0; i < count; i++)
                                     channelIds[i] = channels[i].ID;
                             }
+                            Look.Begin(count);
                             for (int i = 0; i < count; i++)
-                                ToRgb16(brPixels[i], rgb16, i * 3);
+                                ToRgb16(brPixels[i], rgb16, i);
                         }
                         session.Send(channelIds, rgb16, count);
                         framesSent++;
@@ -483,6 +484,7 @@ namespace AmbiBack
 
             this.CalcColorsFromFrame(rectScanPixels.Length, brPixels, BuildPcGroupRectangles);
 
+            Look.Begin(count);
             for (int i = 0; i < count; i++)
             {
                 CDevicePhilipsHueLight light = layout.Channels[i].Value;
@@ -498,9 +500,26 @@ namespace AmbiBack
                 // The sliders of the light first (incl. its value gain), then those of the group
                 c = ApplyLightSettings(c, light.ValueGainPercent, light.MinimumLuminosityPercent, light.ColorRedPercent,
                     light.ColorGreenPercent, light.ColorBluePercent, light.MaxBrightnessPercent);
-                ToRgb16(c, rgb16, i * 3);
+                ToRgb16(c, rgb16, i);
+                light.Look.Show(Look.Shown[i]);
             }
             return count;
+        }
+
+        /// <summary>In the PC group a light can have several regions; each shows the color of its light.</summary>
+        public override void AddLampRegions(List<LampRegion> regions)
+        {
+            if (!PcGroup)
+            {
+                base.AddLampRegions(regions);
+                return;
+            }
+            Rectangle[] areas = rectScanPixels;
+            int[] shown = Look.Shown, start = pcRangeStart, count = pcRangeCount;
+            if (areas == null || start == null || count == null) return;
+            for (int i = 0; i < shown.Length && i < start.Length && i < count.Length; i++)
+                for (int k = start[i]; k < start[i] + count[i] && k < areas.Length; k++)
+                    AddLampRegion(regions, areas[k], shown[i]);
         }
 
         private void BuildPcGroupRectangles(int width, int height)
@@ -557,15 +576,16 @@ namespace AmbiBack
         #endregion
 
         #region Pixel processing
-        /// <summary>Applies the color and brightness sliders and widens 8 bit to 16 bit.</summary>
-        private void ToRgb16(Color c, ushort[] target, int offset)
+        /// <summary>Applies the sliders, then the common brightness and look, and widens 8 bit to 16 bit.</summary>
+        private void ToRgb16(Color c, ushort[] target, int channel)
         {
             // Value gain and color boost were applied with the screen colors (CDevice.AdjustColor)
             Color o = ApplyLightSettings(c, 100, this.MinimumLuminosityPercent, this.ColorRedPercent,
                 this.ColorGreenPercent, this.ColorBluePercent, this.MaxBrightnessPercent);
-            target[offset] = (ushort)(o.R * 257);
-            target[offset + 1] = (ushort)(o.G * 257);
-            target[offset + 2] = (ushort)(o.B * 257);
+            Look.Apply(channel, o, out float r, out float g, out float b);
+            target[channel * 3] = (ushort)(r * 257 + 0.5f);
+            target[channel * 3 + 1] = (ushort)(g * 257 + 0.5f);
+            target[channel * 3 + 2] = (ushort)(b * 257 + 0.5f);
         }
 
         /// <summary>

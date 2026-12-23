@@ -128,6 +128,7 @@ namespace AmbiBack
             tsConMain.ContentPanel.SizeChanged += (s, e) => LayoutPage();
 
             InitSliderValues();
+            InitLightPage();
         }
 
         private IEnumerable<DeviceFamily> AllFamilies()
@@ -252,7 +253,10 @@ namespace AmbiBack
                 BuildSystemColumns();
                 FillSystemActions();
             }
+            foreach (AmbiMonitor mon in GetMonitors()) mon.LampView = family == null;
             RefreshSystemPage();
+            // A device that was selected before keeps the selection; its monitor becomes the active card
+            if (family != null && changed) SelectOnSystemPage(SelectedDevice);
             LayoutPage();
         }
 
@@ -298,6 +302,7 @@ namespace AmbiBack
         private void RefreshSystems()
         {
             if (pnlSystem == null) return;
+            RefreshLights();
             foreach (var entry in navSystems)
             {
                 int count = DevicesOf(entry.Key).Count;
@@ -331,7 +336,7 @@ namespace AmbiBack
 
                 int online = devices.FindAll(d => d.IsSerial() || d.IsOnline()).Count;
                 lblSystemTitle.Text = FamilyTitle(currentSystem);
-                lblSystemInfo.Text = L.F("devices_summary", devices.Count, online);
+                lblSystemInfo.Text = L.F(devices.Count == 1 ? "devices_summary_one" : "devices_summary", devices.Count, online);
                 FillAssign(selected);
             }
             finally
@@ -488,12 +493,18 @@ namespace AmbiBack
         /// <summary>Light: the list of all devices. System: header, its devices, the monitor, then the settings.</summary>
         private void LayoutPage()
         {
-            if (pnlSystem == null) return;
+            if (pnlLight == null) return;
             Size area = tsConMain.ContentPanel.ClientSize;
             bool system = currentSystem != null;
+            // Easy: lamps on and off. The list of all devices also has the hint for an empty list
+            bool lamps = !system && !advancedMode && lvLights.Items.Count > 0;
             if (!system)
             {
-                LVDevices.SetBounds(0, 0, area.Width, area.Height);
+                int top = LayoutLight(area.Width);
+                var rest = new Rectangle(0, top, area.Width, Math.Max(0, area.Height - top));
+                LVDevices.Bounds = rest;
+                lvLights.Bounds = new Rectangle(Px(8), rest.Y, Math.Max(0, rest.Width - Px(8)), rest.Height);
+                FitLampColumns(lvLights.Width);
                 if (LVDevices.View == View.Details) FitLightColumns(area.Width);
             }
             else
@@ -522,9 +533,21 @@ namespace AmbiBack
                 pnlSystem.SetBounds(0, 0, area.Width, y);
                 tcMain.SetBounds(Px(8), y, area.Width - 2 * Px(8), Math.Max(0, area.Height - y - Px(4)));
             }
-            LVDevices.Visible = !system;
+            pnlLight.Visible = !system;
+            lvLights.Visible = lamps;
+            LVDevices.Visible = !system && !lamps;
+            EnsureDeviceList();
             pnlSystem.Visible = system;
             tcMain.Visible = system;
+        }
+
+        /// <summary>
+        /// The list of all devices keeps the selection for every page, also while it is hidden (Easy). Without its
+        /// window it would not report a selection, and Windows creates that only when the list is first shown.
+        /// </summary>
+        private void EnsureDeviceList()
+        {
+            if (IsHandleCreated && !LVDevices.IsHandleCreated) GC.KeepAlive(LVDevices.Handle);
         }
 
         /// <summary>The list of all devices shows address and firmware in Expert only.</summary>
@@ -563,6 +586,7 @@ namespace AmbiBack
             lblAssign.Text = L.T("dev_monitor");
             lvSystem.AccessibleName = L.T("nav_systems");
             cbAssign.AccessibleName = L.T("dev_monitor");
+            ApplyLightTexts();
             RebuildSystemPage();
         }
 

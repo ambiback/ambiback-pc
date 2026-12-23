@@ -300,6 +300,41 @@ namespace AmbiBack.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("100")]
+        public int nLightBrightness {
+            get {
+                return ((int)(this["nLightBrightness"]));
+            }
+            set {
+                this["nLightBrightness"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int nLightLook {
+            get {
+                return ((int)(this["nLightLook"]));
+            }
+            set {
+                this["nLightLook"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection szLastMonitors {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["szLastMonitors"]));
+            }
+            set {
+                this["szLastMonitors"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool bSettingsUpgradeRequired {
             get {

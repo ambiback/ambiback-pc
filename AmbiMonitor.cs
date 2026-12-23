@@ -175,26 +175,27 @@ namespace AmbiBack
         }
         public void SetControlsVisibility()
         {
-            lblLedsHori.Visible = bNumControlls;
-            cbLedsHori.Visible = bNumControlls;
-            lblLedsVert.Visible = bNumControlls;
-            cbLedsVert.Visible = bNumControlls;
+            lblLedsHori.Visible = bNumControlls && !lampView;
+            cbLedsHori.Visible = bNumControlls && !lampView;
+            lblLedsVert.Visible = bNumControlls && !lampView;
+            cbLedsVert.Visible = bNumControlls && !lampView;
 
             // Set Sector Controls
-            if (bSectorControls)
+            bool bSectors = bSectorControls && !lampView;
+            if (bSectors)
             {
                 tblSectors.Top = monPreview.Top;
                 tblSectors.Left = monPreview.Left;
                 tblSectors.Height = monPreview.Height;
                 tblSectors.Width = monPreview.Width;
             }
-            tblSectors.Visible = bSectorControls;
+            tblSectors.Visible = bSectors;
 
             // Set direction controls
-            chkTopLeft.Visible = bDirectionControls;
-            chkTopRight.Visible = bDirectionControls;
-            chkBottomLeft.Visible = bDirectionControls;
-            chkBottomRight.Visible = bDirectionControls;
+            chkTopLeft.Visible = bDirectionControls && !lampView;
+            chkTopRight.Visible = bDirectionControls && !lampView;
+            chkBottomLeft.Visible = bDirectionControls && !lampView;
+            chkBottomRight.Visible = bDirectionControls && !lampView;
         }
         public void SetControlsEnabledDisabled(bool bEnabled)
         {
@@ -783,6 +784,7 @@ namespace AmbiBack
             e.Graphics.Clear(this.BackColor); 
 
             DrawDirections();
+            DrawLamps(e.Graphics);
             if (CGlobals.mainForm.selectedAmbiScreen != null && 
                 CGlobals.mainForm.selectedAmbiScreen.Name != this.Name
                 ) {

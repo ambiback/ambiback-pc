@@ -1,0 +1,421 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace AmbiBack
+{
+    /// <summary>
+    /// The Light page: brightness and look of all lamps, below it the lamps. Easy shows a list with one
+    /// checkbox per lamp for on and off; Expert keeps the list of all devices with its columns.
+    /// </summary>
+    public partial class frmMain
+    {
+        private Panel pnlLight;
+        private Label lblLightTitle, lblBrightness, lblLook, lblLookHint, lblOwnValues, lblLamps;
+        private TrackBar tbLight;
+        private readonly RadioButton[] rbLook = new RadioButton[3];   // index = LightLookMode
+        private Panel pnlLook;
+        private ListView lvLights;
+        private Timer lampTimer, lightSaveTimer;
+        private bool syncingLights;
+        private int pendingToggles;
+
+        /// <summary>Monitor a lamp had before it was switched off, by device id; stored with the other settings.</summary>
+        private readonly Dictionary<string, int> lastMonitors = new Dictionary<string, int>();
+
+        private class BufferedListView : ListView
+        {
+            public BufferedListView() { DoubleBuffered = true; }
+        }
+
+        #region Building
+        private void InitLightPage()
+        {
+            LightLook.Brightness = Properties.Settings.Default.nLightBrightness;
+            LightLook.Mode = (LightLookMode)Properties.Settings.Default.nLightLook;
+            LoadLastMonitors();
+
+            pnlLight = new Panel { BackColor = Theme.Card };
+            lblLightTitle = new Label { AutoSize = true, Font = Theme.TitleFont, ForeColor = Theme.PrimaryText };
+            lblBrightness = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            tbLight = new TrackBar
+            {
+                AutoSize = false,
+                Height = Px(30),
+                Minimum = LightLook.MinBrightness,
+                Maximum = 100,
+                SmallChange = 5,
+                LargeChange = 10,
+                TickStyle = TickStyle.None,
+                Value = LightLook.Brightness,
+            };
+            pnlLight.Controls.AddRange(new Control[] { lblLightTitle, lblBrightness, tbLight });
+            AddSliderValue(tbLight, " %");
+            tbLight.ValueChanged += (s, e) =>
+            {
+                LightLook.Brightness = tbLight.Value;
+                SaveLightSoon();
+            };
+
+            lblLook = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            pnlLook = new Panel { BackColor = Theme.Card };
+            for (int i = 0; i < rbLook.Length; i++)
+            {
+                var look = (LightLookMode)i;
+                var rb = new RadioButton { AutoSize = false, Checked = LightLook.Mode == look };
+                Theme.StyleSegment(rb);
+                rb.CheckedChanged += (s, e) =>
+                {
+                    if (!rb.Checked) return;
+                    LightLook.Mode = look;
+                    ShowLookHint();
+                    SaveLightSoon();
+                };
+                rbLook[i] = rb;
+                pnlLook.Controls.Add(rb);
+            }
+            lblLookHint = new Label { AutoSize = true, ForeColor = Theme.SecondaryText };
+            lblOwnValues = new Label { AutoSize = true, ForeColor = Theme.SecondaryText, Visible = false };
+            lblLamps = new Label { AutoSize = true, Font = Theme.SectionFont, ForeColor = Theme.PrimaryText };
+            pnlLight.Controls.AddRange(new Control[] { lblLook, pnlLook, lblLookHint, lblOwnValues, lblLamps });
+            tsConMain.ContentPanel.Controls.Add(pnlLight);
+
+            lvLights = new BufferedListView
+            {
+                View = View.Details,
+                CheckBoxes = true,
+                FullRowSelect = true,
+                HideSelection = false,
+                MultiSelect = false,
+                BorderStyle = BorderStyle.None,
+                OwnerDraw = true,
+                SmallImageList = ILDevicesSmall,
+                ContextMenuStrip = contextMenuDevices,
+                Visible = false,
+            };
+            lvLights.DrawColumnHeader += (s, e) => e.DrawDefault = true;
+            lvLights.DrawSubItem += DrawLightCell;
+            lvLights.ItemChecked += LightChecked;
+            lvLights.SelectedIndexChanged += (s, e) =>
+            {
+                if (!syncingLights && lvLights.SelectedItems.Count > 0)
+                    SelectDevice(lvLights.SelectedItems[0].Tag as CDevice);
+            };
+            tsConMain.ContentPanel.Controls.Add(lvLights);
+
+            lightSaveTimer = new Timer { Interval = 800 };
+            lightSaveTimer.Tick += (s, e) => SaveLight();
+            lampTimer = new Timer { Interval = 150 };
+            lampTimer.Tick += (s, e) => ShowLampColors();
+            lampTimer.Start();
+            Disposed += (s, e) => { lampTimer.Dispose(); lightSaveTimer.Dispose(); };
+        }
+
+        private void ApplyLightTexts()
+        {
+            lblLightTitle.Text = L.T("nav_light");
+            lblBrightness.Text = tbLight.AccessibleName = L.T("light_brightness");
+            lblLook.Text = pnlLook.AccessibleName = L.T("light_look");
+            rbLook[(int)LightLookMode.Calm].Text = L.T("look_calm");
+            rbLook[(int)LightLookMode.Normal].Text = L.T("look_normal");
+            rbLook[(int)LightLookMode.Vivid].Text = L.T("look_vivid");
+            lblOwnValues.Text = L.T("light_own_values");
+            lvLights.AccessibleName = L.T("light_lamps");
+            ShowListTitle();
+            ShowLookHint();
+            lvLights.Columns.Clear();   // built again with the new texts
+            RefreshLights();
+            LayoutPage();
+        }
+
+        /// <summary>Easy: the lamps. Expert: the checkboxes belong to the selected monitor, so it is named.</summary>
+        private void ShowListTitle()
+        {
+            lblLamps.Text = advancedMode && selectedAmbiScreen != null ? L.F("light_devices_on", selectedAmbiScreen.Title) : L.T("light_lamps");
+        }
+
+        private void ShowLookHint()
+        {
+            LightLookMode m = LightLook.Mode;
+            lblLookHint.Text = L.T(m == LightLookMode.Calm ? "look_calm_hint" : m == LightLookMode.Vivid ? "look_vivid_hint" : "look_normal_hint");
+        }
+
+        /// <summary>The settings file is written once the slider rests, not with every step.</summary>
+        private void SaveLightSoon()
+        {
+            Properties.Settings.Default.nLightBrightness = LightLook.Brightness;
+            Properties.Settings.Default.nLightLook = (int)LightLook.Mode;
+            lightSaveTimer.Stop();
+            lightSaveTimer.Start();
+        }
+
+        private void SaveLight()
+        {
+            lightSaveTimer.Stop();
+            Properties.Settings.Default.Save();
+        }
+        #endregion
+
+        #region Lamps on and off
+        /// <summary>On: a single Hue light is in the PC group, everything else is assigned to a monitor.</summary>
+        private bool LightIsOn(CDevice device)
+        {
+            return device is CDevicePhilipsHueLight lamp ? lamp.InGroup : MonitorOf(device) != null;
+        }
+
+        private void LightChecked(object sender, ItemCheckedEventArgs e)
+        {
+            var device = e.Item.Tag as CDevice;
+            if (syncingLights || device == null || e.Item.Checked == LightIsOn(device)) return;
+            // Windows also reports checks while it builds the list again: switch only what is still
+            // different afterwards
+            ListViewItem item = e.Item;
+            pendingToggles++;
+            BeginInvoke((Action)(() =>
+            {
+                pendingToggles--;
+                if (IsDisposed) return;
+                if (item.ListView != null && item.Checked != LightIsOn(device))
+                    SwitchLight(device, item.Checked);
+                RefreshLights();
+            }));
+        }
+
+        private void SwitchLight(CDevice device, bool on)
+        {
+            if (device is CDevicePhilipsHueLight)
+            {
+                ListViewItem item = ListItemOf(device);   // its checkbox is the membership in the PC group
+                if (item != null) item.Checked = on;
+                return;
+            }
+            if (!on)
+            {
+                AmbiMonitor current = MonitorOf(device);
+                if (current != null) lastMonitors[device.GetDeviceID()] = current.ScreenNumber;
+                AssignMonitor(device, null);
+                return;
+            }
+            List<AmbiMonitor> monitors = GetMonitors();
+            AmbiMonitor target = null;
+            if (lastMonitors.TryGetValue(device.GetDeviceID(), out int screen))
+                target = monitors.Find(m => m.ScreenNumber == screen);
+            target = target ?? selectedAmbiScreen ?? (monitors.Count > 0 ? monitors[0] : null);
+            if (target == null) return;
+            lastMonitors.Remove(device.GetDeviceID());
+            AssignMonitor(device, target);
+        }
+
+        private void LoadLastMonitors()
+        {
+            StringCollection stored = Properties.Settings.Default.szLastMonitors;
+            if (stored == null) return;
+            foreach (string line in stored)
+            {
+                int at = line.LastIndexOf('=');
+                if (at > 0 && int.TryParse(line.Substring(at + 1), out int screen))
+                    lastMonitors[line.Substring(0, at)] = screen;
+            }
+        }
+
+        /// <summary>Called when the monitors and their devices are saved.</summary>
+        private void StoreLastMonitors()
+        {
+            var lines = new StringCollection();
+            foreach (var entry in lastMonitors) lines.Add(entry.Key + "=" + entry.Value);
+            Properties.Settings.Default.szLastMonitors = lines;
+        }
+        #endregion
+
+        #region List and layout
+        /// <summary>Color or brightness values of its own, which the common settings leave as they are.</summary>
+        private static bool HasOwnValues(CDevice d)
+        {
+            if (d.MaxBrightnessPercent < 99) return true;   // a controller reports 255 steps, rounded
+            if (d is CDeviceAmbiBack) return false;         // the rest is the normal setup of a controller
+            return d.ColorRedPercent != 100 || d.ColorGreenPercent != 100 || d.ColorBluePercent != 100 ||
+                d.ColorBoostPercent != 0 || d.ValueGainPercent > 100 || d.MinimumLuminosityPercent != 0;
+        }
+
+        private void RefreshLights()
+        {
+            if (pnlLight == null || pendingToggles > 0) return;
+            var devices = new List<CDevice>();
+            foreach (ListViewItem item in LVDevices.Items)
+                if (item.Tag is CDevice d) devices.Add(d);
+
+            bool own = devices.Exists(HasOwnValues);
+            bool layout = own != ownValues;
+            ownValues = own;
+
+            syncingLights = true;
+            try
+            {
+                if (lvLights.Columns.Count == 0)
+                {
+                    lvLights.Columns.Add(L.T("col_name"));
+                    lvLights.Columns.Add(L.T("dev_monitor"));
+                    lvLights.Columns.Add(L.T("col_status"));
+                    layout = true;
+                }
+                bool same = lvLights.Items.Count == devices.Count;
+                for (int i = 0; same && i < devices.Count; i++)
+                    same = lvLights.Items[i].Tag == devices[i];
+                if (!same)
+                {
+                    lvLights.BeginUpdate();
+                    lvLights.Items.Clear();
+                    foreach (CDevice d in devices)
+                    {
+                        var item = new ListViewItem { Tag = d, ImageKey = CGlobals.GetImageKey(d.GetDeviceType()) };
+                        item.SubItems.Add("");
+                        item.SubItems.Add("");
+                        lvLights.Items.Add(item);
+                    }
+                    lvLights.EndUpdate();
+                    layout = true;
+                }
+                CDevice selected = SelectedDevice;
+                foreach (ListViewItem item in lvLights.Items)
+                {
+                    var d = (CDevice)item.Tag;
+                    bool on = LightIsOn(d);
+                    if (item.Checked != on) item.Checked = on;
+                    SetCell(item, 0, d.GetDeviceName());
+                    SetCell(item, 1, on ? FollowsText(d) : "");
+                    SetCell(item, 2, !on ? L.T("light_off") : d.IsSerial() ? L.F("st_usb", d.szSerialPort) : L.T(d.IsOnline() ? "st_online" : "st_offline"));
+                    if (item.Selected != (d == selected)) item.Selected = d == selected;
+                }
+            }
+            finally
+            {
+                syncingLights = false;
+            }
+            if (layout) LayoutPage();
+        }
+
+        private bool ownValues;
+
+        /// <summary>Places the common settings; returns where the list begins.</summary>
+        private int LayoutLight(int width)
+        {
+            int left = Px(14), label = Px(110), w = Math.Max(Px(260), width - 2 * left), y = Px(12), row = Px(30);
+            lblLightTitle.Location = new Point(left - Px(3), y);
+            y = lblLightTitle.Bottom + Px(8);
+
+            Label value = sliderValues[tbLight];
+            int valueWidth = Px(50);
+            lblBrightness.SetBounds(left - Px(3), y, label, row);
+            tbLight.SetBounds(left + label - Px(8), y, w - label - valueWidth + Px(8), row);
+            value.SetBounds(left + w - valueWidth, y, valueWidth, row);
+            y += row + Px(8);
+
+            lblLook.SetBounds(left - Px(3), y, label, row);
+            int segment = Math.Min(Px(100), (w - label) / rbLook.Length);
+            pnlLook.SetBounds(left + label, y, segment * rbLook.Length, row);
+            for (int i = 0; i < rbLook.Length; i++)
+                rbLook[i].SetBounds(i * (segment - 1), 0, segment, row);
+            y += row + Px(4);
+            lblLookHint.MaximumSize = lblOwnValues.MaximumSize = new Size(w - label, 0);
+            lblLookHint.Location = new Point(left + label - Px(3), y);
+            y = lblLookHint.Bottom + Px(4);
+            lblOwnValues.Visible = ownValues;
+            if (ownValues)
+            {
+                lblOwnValues.Location = new Point(left + label - Px(3), y);
+                y = lblOwnValues.Bottom + Px(4);
+            }
+            y += Px(10);
+            ShowListTitle();
+            lblLamps.Location = new Point(left - Px(3), y);
+            y = lblLamps.Bottom + Px(4);
+            pnlLight.SetBounds(0, 0, width, y);
+            return y;
+        }
+
+        private void FitLampColumns(int width)
+        {
+            if (lvLights.Columns.Count != 3) return;
+            width -= SystemInformation.VerticalScrollBarWidth;
+            int[] shares = { 50, 27, 23 };
+            for (int i = 0; i < shares.Length; i++)
+            {
+                int w = width * shares[i] / 100;
+                if (lvLights.Columns[i].Width != w) lvLights.Columns[i].Width = w;
+            }
+        }
+        #endregion
+
+        #region Current colors
+        private readonly Dictionary<CDevice, int[]> lampColors = new Dictionary<CDevice, int[]>();
+
+        /// <summary>The colors a lamp shows right now; null while it is off or nothing runs.</summary>
+        private int[] CurrentColors(CDevice device, List<AmbiMonitor> monitors)
+        {
+            CDevice sender = device;
+            if (device is CDevicePhilipsHueLight lamp)
+            {
+                if (!lamp.InGroup) return null;
+                sender = null;   // the PC group sends its color
+                foreach (AmbiMonitor mon in monitors)
+                    foreach (CDevice d in mon.GetDevices())
+                        if (d is CDeviceHueEntertainment area && area.PcGroup) sender = d;
+            }
+            if (sender == null || !monitors.Exists(m => m.AmbiBackRunning && m.MonitorEnabled && m.GetDevices().Contains(sender)))
+                return null;
+            int[] samples = device.Look.Samples();
+            return samples.Length > 0 ? samples : null;
+        }
+
+        private void ShowLampColors()
+        {
+            if (currentSystem != null || !Visible || WindowState == FormWindowState.Minimized) return;
+            List<AmbiMonitor> monitors = GetMonitors();
+            foreach (AmbiMonitor mon in monitors) mon.ShowLamps();
+            if (!lvLights.Visible) return;
+            foreach (ListViewItem item in lvLights.Items)
+            {
+                var d = (CDevice)item.Tag;
+                int[] now = CurrentColors(d, monitors);
+                bool had = lampColors.TryGetValue(d, out int[] before);
+                if (now == null ? !had : had && System.Linq.Enumerable.SequenceEqual(now, before)) continue;
+                if (now == null) lampColors.Remove(d); else lampColors[d] = now;
+                if (item.SubItems.Count > 2) lvLights.Invalidate(item.SubItems[2].Bounds);
+            }
+        }
+
+        /// <summary>Status: the current colors of the lamp while it runs, otherwise a dot for online or offline.</summary>
+        private void DrawLightCell(object sender, DrawListViewSubItemEventArgs e)
+        {
+            var device = e.Item.Tag as CDevice;
+            if (e.ColumnIndex != 2 || device == null)
+            {
+                e.DrawDefault = true;
+                return;
+            }
+            bool live = lampColors.TryGetValue(device, out int[] colors), on = LightIsOn(device);
+            Color color = !on ? Theme.ControlBorder : device.IsSerial() ? Theme.Accent : device.IsOnline() ? Theme.Success : Theme.ControlBorder;
+            bool sel = e.Item.Selected, active = sel && lvLights.Focused;
+            using (var b = new SolidBrush(active ? SystemColors.Highlight : sel ? SystemColors.Control : lvLights.BackColor))
+                e.Graphics.FillRectangle(b, e.Bounds);
+            int box = Px(24), x = e.Bounds.X + Px(6), middle = e.Bounds.Y + e.Bounds.Height / 2;
+            if (live)
+            {
+                var bar = new Rectangle(x, middle - Px(6), box, Px(12));
+                for (int i = 0; i < colors.Length; i++)
+                    using (var b = new SolidBrush(Color.FromArgb(colors[i])))
+                        e.Graphics.FillRectangle(b, bar.X + box * i / colors.Length, bar.Y, box * (i + 1) / colors.Length - box * i / colors.Length, bar.Height);
+                using (var p = new Pen(active ? Color.White : Theme.ControlBorder)) e.Graphics.DrawRectangle(p, bar);
+            }
+            else
+                Theme.DrawStatusDot(e.Graphics, color, x + (box - Px(8)) / 2, middle, Px(8));
+            var r = new Rectangle(x + box + Px(6), e.Bounds.Y, e.Bounds.Width - box - Px(14), e.Bounds.Height);
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, lvLights.Font, r,
+                active ? SystemColors.HighlightText : on ? Theme.PrimaryText : Theme.SecondaryText,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        }
+        #endregion
+    }
+}

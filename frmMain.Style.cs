@@ -369,7 +369,7 @@ namespace AmbiBack
                 if (dev.IsSerial() || dev.IsOnline()) online++;
             }
             int total, running = RunningMonitors(out total);
-            string text = count == 0 ? L.T("devices_none") : L.F("devices_summary", count, online);
+            string text = count == 0 ? L.T("devices_none") : L.F(count == 1 ? "devices_summary_one" : "devices_summary", count, online);
             if (running > 0) text += " · " + L.F("running_summary", running, total);
             toolStripStatusLabel1.Text = text;
 

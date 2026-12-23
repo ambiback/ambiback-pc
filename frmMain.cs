@@ -999,6 +999,7 @@ namespace AmbiBack
                 selectedAmbiScreen = (AmbiMonitor)sender;
                 selectedAmbiScreen.SetSelected(true);
                 selectedAmbiScreen.SetControlsBySelectedDevice();
+                ShowListTitle();
 
                 // Check Devices for selection first
                 foreach (ListViewItem lvItem in LVDevices.Items)
@@ -1147,6 +1148,7 @@ namespace AmbiBack
             }
 
             Properties.Settings.Default.szAmbiScreens = szAmbiScreens;
+            StoreLastMonitors();
             Properties.Settings.Default.Save();
 
             // Trigger Save Configuration here!

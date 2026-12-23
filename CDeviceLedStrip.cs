@@ -602,18 +602,20 @@ namespace AmbiBack
                 smoothed = new float[n * 3];
                 alpha = 1f;
             }
+            Look.Begin(n);
             for (int i = 0; i < n; i++)
             {
                 // Value gain and color boost were applied with the screen colors (CDevice.AdjustColor)
                 Color c = CDeviceHueEntertainment.ApplyLightSettings(brPixels[i], 100, this.MinimumLuminosityPercent,
                     this.ColorRedPercent, this.ColorGreenPercent, this.ColorBluePercent, this.MaxBrightnessPercent);
+                Look.Apply(i, c, out float r, out float g, out float b);
                 int o = i * 3;
-                smoothed[o] += (c.R - smoothed[o]) * alpha;
-                smoothed[o + 1] += (c.G - smoothed[o + 1]) * alpha;
-                smoothed[o + 2] += (c.B - smoothed[o + 2]) * alpha;
-                rgb[o] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o] + 0.5f)));
-                rgb[o + 1] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o + 1] + 0.5f)));
-                rgb[o + 2] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o + 2] + 0.5f)));
+                smoothed[o] += (r - smoothed[o]) * alpha;
+                smoothed[o + 1] += (g - smoothed[o + 1]) * alpha;
+                smoothed[o + 2] += (b - smoothed[o + 2]) * alpha;
+                rgb[o] = LightLook.ToByte(smoothed[o]);
+                rgb[o + 1] = LightLook.ToByte(smoothed[o + 1]);
+                rgb[o + 2] = LightLook.ToByte(smoothed[o + 2]);
             }
             return n * 3;
         }
