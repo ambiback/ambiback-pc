@@ -14,52 +14,50 @@ Für AmbiBack PC eignen sich am besten Leuchten, die im Modus [*Segmente*](#modu
 
 ### Getestet
 
-| Bild | Modell | Leuchte | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC-Pro-LED-Streifen, 5 m" width="120"> | H619A | RGBIC-Pro-LED-Streifen, 5 m | [Ansehen](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
+| Modell | Leuchte | Amazon.de |
+| --- | --- | --- |
+| H619A | RGBIC-Pro-LED-Streifen, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
 
 ### Für Fernseher und Monitor
 
 Streifen und Lichtleisten für die Rückseite oder neben dem Bildschirm. H619C und H619E sind längere Ausführungen des getesteten H619A.
 
-| Bild | Modell | Leuchte | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC-Pro-LED-Streifen, 10 m" width="120"> | H619C | RGBIC-Pro-LED-Streifen, 10 m | [Ansehen](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
-| <img src="../images/govee_model_h619.jpg" alt="RGBIC-Pro-LED-Streifen, 2 × 10 m" width="120"> | H619E | RGBIC-Pro-LED-Streifen, 2 × 10 m | [Ansehen](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
-| <img src="../images/govee_model_h6047.jpg" alt="RGBIC-Gaming-Lichtleisten mit Smart Controller" width="120"> | H6047 | RGBIC-Gaming-Lichtleisten mit Smart Controller | [Ansehen](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
-| <img src="../images/govee_model_h61f5.jpg" alt="Lichtstreifen 2 Pro, 5 m" width="120"> | H61F5 | Lichtstreifen 2 Pro, 5 m | [Ansehen](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
-| <img src="../images/govee_model_h61d.jpg" alt="Neonlichtschlauch 2, 3 m" width="120"> | H61D3 | Neonlichtschlauch 2, 3 m | [Ansehen](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
-| <img src="../images/govee_model_h61d.jpg" alt="Neonlichtschlauch 2, 5 m" width="120"> | H61D5 | Neonlichtschlauch 2, 5 m | [Ansehen](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
-| <img src="../images/govee_model_h61c3.jpg" alt="RGBIC-Neonlichtschlauch für Schreibtische, 3 m" width="120"> | H61C3 | RGBIC-Neonlichtschlauch für Schreibtische, 3 m | [Ansehen](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
-| <img src="../images/govee_model_h61b.jpg" alt="RGBIC-LED-Streifen mit Abdeckung, 3 m" width="120"> | H61B3 | RGBIC-LED-Streifen mit Abdeckung, 3 m | [Ansehen](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
-| <img src="../images/govee_model_h61b.jpg" alt="RGBIC-LED-Streifen mit Abdeckung, 10 m" width="120"> | H61B6 | RGBIC-LED-Streifen mit Abdeckung, 10 m | [Ansehen](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
+| Modell | Leuchte | Amazon.de |
+| --- | --- | --- |
+| H619C | RGBIC-Pro-LED-Streifen, 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
+| H619E | RGBIC-Pro-LED-Streifen, 2 × 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6047 | RGBIC-Gaming-Lichtleisten mit Smart Controller | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
+| H61F5 | Lichtstreifen 2 Pro, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
+| H61D3 | Neonlichtschlauch 2, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
+| H61D5 | Neonlichtschlauch 2, 5 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
+| H61C3 | RGBIC-Neonlichtschlauch für Schreibtische, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
+| H61B3 | RGBIC-LED-Streifen mit Abdeckung, 3 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
+| H61B6 | RGBIC-LED-Streifen mit Abdeckung, 10 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
 
 ### Raumlicht
 
 Lampen, die die Bildschirmfarben im Raum fortsetzen.
 
-| Bild | Modell | Leuchte | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h60b0.jpg" alt="Uplighter-Stehlampe" width="120"> | H60B0 | Uplighter-Stehlampe | [Ansehen](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
-| <img src="../images/govee_model_h6022.jpg" alt="Tischlampe 2" width="120"> | H6022 | Tischlampe 2 | [Ansehen](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
-| <img src="../images/govee_model_h6020.jpg" alt="Tischlampe 2 Pro x Sound by JBL" width="120"> | H6020 | Tischlampe 2 Pro x Sound by JBL | [Ansehen](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
-| <img src="../images/govee_model_h60a4.jpg" alt="Quadratische Deckenleuchte, 30 cm" width="120"> | H60A4 | Quadratische Deckenleuchte, 30 cm | [Ansehen](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
+| Modell | Leuchte | Amazon.de |
+| --- | --- | --- |
+| H60B0 | Uplighter-Stehlampe | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
+| H6022 | Tischlampe 2 | Anzeige: [Ansehen](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
+| H6020 | Tischlampe 2 Pro x Sound by JBL | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
+| H60A4 | Quadratische Deckenleuchte, 30 cm | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
 
 ### Außen
 
 Für Terrasse und Garten, zum Beispiel beim Filmabend im Freien.
 
-| Bild | Modell | Leuchte | Amazon.de |
-| --- | --- | --- | --- |
-| <img src="../images/govee_model_h7025.jpg" alt="Outdoor-Lichterkette mit klaren Lampen, 15 m" width="120"> | H7025 | Outdoor-Lichterkette mit klaren Lampen, 15 m | [Ansehen](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
-| <img src="../images/govee_model_h7093.jpg" alt="Außenstrahler 2, 2er-Pack" width="120"> | H7093 | Außenstrahler 2, 2er-Pack | [Ansehen](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
-| <img src="../images/govee_model_h7094.jpg" alt="Außenstrahler 2, 4er-Pack" width="120"> | H7094 | Außenstrahler 2, 4er-Pack | [Ansehen](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
-| <img src="../images/govee_model_h7057.jpg" alt="Außenflutlichter 2, 4er-Pack" width="120"> | H7057 | Außenflutlichter 2, 4er-Pack | [Ansehen](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
-| <img src="../images/govee_model_h7076.jpg" alt="Outdoor-UpDown-Wandleuchte" width="120"> | H7076 | Outdoor-UpDown-Wandleuchte | [Ansehen](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+| Modell | Leuchte | Amazon.de |
+| --- | --- | --- |
+| H7025 | Outdoor-Lichterkette mit klaren Lampen, 15 m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
+| H7093 | Außenstrahler 2, 2er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
+| H7094 | Außenstrahler 2, 4er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
+| H7057 | Außenflutlichter 2, 4er-Pack | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
+| H7076 | Outdoor-UpDown-Wandleuchte | Anzeige: [Ansehen](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
 
 Vergleiche vor dem Kauf die Modellnummer in den Produktdetails: Fast gleich benannte Leuchten können sich unterscheiden. Die Liste ist nicht vollständig; andere Modelle mit LAN-Steuerung klappen mindestens im Modus *Einzelfarbe*.
-
-*Die Bilder sind mit KI nach den Produktfotos von Govee erzeugt und zeigen die Bauart; Details und Länge können abweichen.*
 
 *Die Amazon-Links sind Partnerlinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*
 
