@@ -52,6 +52,7 @@ namespace AmbiBack
             AddTypeImages();
             InitDeviceMenus();
             InitDeviceCard();
+            InitSystems();
 
             // One toolbar: the commands of the former device toolbar are in the app toolbar and the menus
             tsConMain.TopToolStripPanelVisible = false;
@@ -219,10 +220,11 @@ namespace AmbiBack
                 var dev = item.Tag as CDevice;
                 if (dev != null) ListviewHandleOnlineState(dev, item);
             }
+            ApplySystemTexts();
             UpdateDeviceSummary();
         }
 
-        /// <summary>Easy: monitors, devices, colors and device settings. Advanced: also the Debug tab and list styles.</summary>
+        /// <summary>Easy: monitors, lights, name and mode. Expert: also colors, timing, addresses, the Debug tab and list styles.</summary>
         private void SetMode(bool advanced, bool save = true)
         {
             btnModeEasy.Checked = mnuModeEasy.Checked = !advanced;
@@ -231,6 +233,7 @@ namespace AmbiBack
             btnModeAdvanced.ForeColor = advanced ? Color.White : Theme.PrimaryText;
             advancedMode = advanced;
             UpdateTabs(currentSelectedDevice);
+            ApplySystemMode();
             foreach (ToolStripItem i in new ToolStripItem[] { mnuDetails, mnuList, mnuTile, mnuSmallIcons, mnuLargeIcons, btnChangeView })
                 i.Visible = advanced;
             if (save && Properties.Settings.Default.bAdvancedMode != advanced)
@@ -240,11 +243,11 @@ namespace AmbiBack
             }
         }
 
-        /// <summary>Minimum size as designed (960 x 720 at 96 DPI), window not larger than the working area.</summary>
+        /// <summary>Minimum size as designed (1120 x 720 at 96 DPI), window not larger than the working area.</summary>
         private void FitToScreen()
         {
             Rectangle wa = Screen.FromControl(this).WorkingArea;
-            MinimumSize = new Size(Math.Min(Px(960), wa.Width), Math.Min(Px(720), wa.Height));
+            MinimumSize = new Size(Math.Min(Px(1120), wa.Width), Math.Min(Px(720), wa.Height));
             Size = new Size(Math.Min(Width, wa.Width), Math.Min(Height, wa.Height));
             if (StartPosition == FormStartPosition.CenterScreen)
                 Location = new Point(wa.Left + (wa.Width - Width) / 2, wa.Top + (wa.Height - Height) / 2);
@@ -253,17 +256,25 @@ namespace AmbiBack
         private bool advancedMode;
 
         /// <summary>
-        /// Colors and Device always; Debug only in Advanced mode and for devices with debug support.
+        /// Device always; Colors only in Expert mode; Debug only there and for devices with debug support.
         /// The Expert tab stays hidden, as before (it was disabled in the original code).
         /// </summary>
         private void UpdateTabs(CDevice device)
         {
             bool debug = advancedMode && device != null && device.DebugSupport;
-            if (tcMain.TabPages.Contains(tabExpert)) tcMain.TabPages.Remove(tabExpert);
-            if (!tcMain.TabPages.Contains(tabMain)) tcMain.TabPages.Insert(0, tabMain);
-            if (!tcMain.TabPages.Contains(tabAdvanced)) tcMain.TabPages.Insert(1, tabAdvanced);
-            if (debug && !tcMain.TabPages.Contains(tabDebug)) tcMain.TabPages.Add(tabDebug);
-            if (!debug && tcMain.TabPages.Contains(tabDebug)) tcMain.TabPages.Remove(tabDebug);
+            var pages = new System.Collections.Generic.List<TabPage> { tabAdvanced };
+            if (advancedMode) pages.Add(tabMain);
+            if (debug) pages.Add(tabDebug);
+
+            bool same = tcMain.TabPages.Count == pages.Count;
+            for (int i = 0; same && i < pages.Count; i++)
+                same = tcMain.TabPages[i] == pages[i];
+            if (same) return;
+            // Rebuilt as a whole: inserting a page does nothing while the tabs have not been shown yet
+            TabPage selected = tcMain.SelectedTab;
+            tcMain.TabPages.Clear();
+            tcMain.TabPages.AddRange(pages.ToArray());
+            tcMain.SelectedTab = pages.Contains(selected) ? selected : tabAdvanced;
         }
 
         /// <summary>Stack the monitor cards in the left column with a gap between them.</summary>
@@ -308,18 +319,23 @@ namespace AmbiBack
         /// <summary>Status column with a colored dot; the dot color is stored in the sub item's Tag.</summary>
         private void LVDevices_DrawSubItem(object sender, DrawListViewSubItemEventArgs e)
         {
-            if (e.ColumnIndex != 3 || !(e.SubItem.Tag is Color))
+            DrawStatusCell(LVDevices, 3, e);
+        }
+
+        private void DrawStatusCell(ListView list, int column, DrawListViewSubItemEventArgs e)
+        {
+            if (e.ColumnIndex != column || !(e.SubItem.Tag is Color))
             {
                 e.DrawDefault = true;
                 return;
             }
-            bool sel = e.Item.Selected;
-            using (var b = new SolidBrush(sel ? SystemColors.Highlight : LVDevices.BackColor))
+            bool sel = e.Item.Selected, active = sel && list.Focused;   // gray without the focus, like the other cells
+            using (var b = new SolidBrush(active ? SystemColors.Highlight : sel ? SystemColors.Control : list.BackColor))
                 e.Graphics.FillRectangle(b, e.Bounds);
             int x = e.Bounds.X + Px(6), size = Px(8);
-            Theme.DrawStatusDot(e.Graphics, sel ? Color.White : (Color)e.SubItem.Tag, x, e.Bounds.Y + e.Bounds.Height / 2, size);
+            Theme.DrawStatusDot(e.Graphics, active ? Color.White : (Color)e.SubItem.Tag, x, e.Bounds.Y + e.Bounds.Height / 2, size);
             var r = new Rectangle(x + size + Px(6), e.Bounds.Y, e.Bounds.Width - size - Px(12), e.Bounds.Height);
-            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, LVDevices.Font, r, sel ? SystemColors.HighlightText : Theme.PrimaryText,
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, list.Font, r, active ? SystemColors.HighlightText : Theme.PrimaryText,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
@@ -373,6 +389,7 @@ namespace AmbiBack
 
             UpdateTrayIcon(running, total);
             PlaceEmptyLabel();
+            RefreshSystems();
         }
 
         /// <summary>

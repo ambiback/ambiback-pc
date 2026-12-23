@@ -185,8 +185,8 @@ namespace AmbiBack
                 connectHueBridgeToolStripMenuItem_Click(this, EventArgs.Empty);
             else if (device is CDeviceLedStrip)
             {
-                if (tcMain.TabPages.Contains(tabAdvanced))
-                    tcMain.SelectedTab = tabAdvanced;
+                ShowSystem(FamilyOf(device));
+                tcMain.SelectedTab = tabAdvanced;
             }
             else
                 viewDetailsToolStripMenuItem_Click(this, EventArgs.Empty);
@@ -220,8 +220,8 @@ namespace AmbiBack
         {
             SelectDevice(device);
             if (!txtDeviceName.Enabled) return;
-            if (tcMain.TabPages.Contains(tabAdvanced))
-                tcMain.SelectedTab = tabAdvanced;
+            ShowSystem(FamilyOf(device));
+            tcMain.SelectedTab = tabAdvanced;
             txtDeviceName.Focus();
             txtDeviceName.SelectAll();
         }
@@ -431,11 +431,12 @@ namespace AmbiBack
         private void ContextMenuDevices_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
             // Opened with the mouse: the device under it; with the keyboard: the selected one
-            Point pt = LVDevices.PointToClient(Cursor.Position);
+            ListView list = currentSystem != null ? lvSystem : LVDevices;
+            Point pt = list.PointToClient(Cursor.Position);
             CDevice device = SelectedDevice;
-            if (LVDevices.ClientRectangle.Contains(pt))
+            if (list.ClientRectangle.Contains(pt))
             {
-                ListViewItem hit = LVDevices.GetItemAt(pt.X, pt.Y);
+                ListViewItem hit = list.GetItemAt(pt.X, pt.Y);
                 if (hit != null && !hit.Selected)
                     hit.Selected = true;
                 device = hit?.Tag as CDevice;
@@ -536,7 +537,7 @@ namespace AmbiBack
                 btnEnumDevices_Click(this, EventArgs.Empty);
                 return true;
             }
-            if (LVDevices.Focused && SelectedDevice != null)
+            if ((LVDevices.Focused || lvSystem.Focused) && SelectedDevice != null)
             {
                 switch (keyData)
                 {
@@ -572,11 +573,10 @@ namespace AmbiBack
         private void PlaceDeviceCard()
         {
             if (pnlDeviceCard == null) return;
-            int top = Math.Max(cbConnectionType.Bottom, lblConnectionType.Bottom);
-            if (cbStripMode != null && cbStripMode.Visible) top = Math.Max(top, cbStripMode.Bottom);
+            LayoutDeviceTab();
             int left = lblConnectionType.Left, right = cbConnectionType.Right;
             LayoutDeviceCard();
-            pnlDeviceCard.SetBounds(left, top + Px(16), Math.Max(Px(100), right - left), pnlDeviceCard.Height);
+            pnlDeviceCard.SetBounds(left, deviceRowsBottom + Px(10), Math.Max(Px(100), right - left), pnlDeviceCard.Height);
             pnlDeviceCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         }
 
@@ -604,8 +604,7 @@ namespace AmbiBack
                 return;
             }
 
-            DeviceFamily family = Array.Find(Families, f => f.Contains(device));
-            lblCardTitle.Text = family != null ? family.Title : CGlobals.DEVICETYPESDISPLAYNAME[(int)device.GetDeviceType()];
+            lblCardTitle.Text = CGlobals.DEVICETYPESDISPLAYNAME[(int)device.GetDeviceType()];
             lblCardInfo.Text = CardInfo(device);
             cardQuery++;
             if (device is CDeviceGovee govee)
@@ -629,7 +628,7 @@ namespace AmbiBack
         private string CardInfo(CDevice device)
         {
             var parts = new List<string>();
-            if (device is CDeviceAmbiBack ab && !string.IsNullOrEmpty(ab.FirmwareVersion))
+            if (device is CDeviceAmbiBack ab && advancedMode && !string.IsNullOrEmpty(ab.FirmwareVersion))
                 parts.Add(L.F("card_firmware", ab.FirmwareVersion));
             if (device is CDeviceHueEntertainment area)
             {
@@ -648,7 +647,7 @@ namespace AmbiBack
             if (device.IsSerial())
                 parts.Add(L.F("st_usb", device.szSerialPort));
             string address = Address(device);
-            if (address != null && !(device is CDevicePhilipsHueLight)) parts.Add(address);
+            if (advancedMode && address != null && !(device is CDevicePhilipsHueLight)) parts.Add(address);
             return string.Join(" · ", parts);
         }
 
@@ -657,8 +656,8 @@ namespace AmbiBack
         {
             IPAddress ip = govee.GetIPAddress();
             if (ip == null) return;
-            string info = lblCardInfo.Text;
-            lblCardInfo.Text = info + Environment.NewLine + L.T("govee_state_wait");
+            string info = lblCardInfo.Text.Length > 0 ? lblCardInfo.Text + Environment.NewLine : "";
+            lblCardInfo.Text = info + L.T("govee_state_wait");
             int query = cardQuery;
             System.Threading.Tasks.Task.Run(() => CDeviceGovee.QueryStatus(ip)).ContinueWith(t =>
             {
@@ -668,7 +667,7 @@ namespace AmbiBack
                     BeginInvoke((Action)(() =>
                     {
                         if (query != cardQuery || lblCardInfo.IsDisposed) return;
-                        lblCardInfo.Text = info + Environment.NewLine + state;
+                        lblCardInfo.Text = info + state;
                         PlaceDeviceCard();
                     }));
                 }

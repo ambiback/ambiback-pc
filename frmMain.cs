@@ -174,7 +174,7 @@ namespace AmbiBack
                 this.ListviewHandleOnlineState(newDevice, deviceListItem);
 
                 // Preselect last selected device!
-                if (deviceListItem.Name == Properties.Settings.Default.device_selected)
+                if (currentSystem == null && deviceListItem.Name == Properties.Settings.Default.device_selected)
                 {
                     deviceListItem.Selected = true;
                 }
@@ -641,9 +641,8 @@ namespace AmbiBack
             cbStripMode.SelectedIndexChanged += cbStripMode_SelectedIndexChanged;
             // Network lights have no connection type: the row shows their mode, or nothing
             bool networkLight = strip != null;
-            cbStripMode.Visible = show;
-            cbConnectionType.Visible = !networkLight;
-            lblConnectionType.Visible = !networkLight || show;
+            modeRow = show;
+            connectionRow = !networkLight;
             lblConnectionType.Text = L.T(show ? "lbl_mode" : "lbl_conntype");
         }
 
@@ -664,7 +663,7 @@ namespace AmbiBack
             FillModeItems();
             cbStripMode.SelectedIndex = Math.Min(selected, cbStripMode.Items.Count - 1);
             cbStripMode.SelectedIndexChanged += cbStripMode_SelectedIndexChanged;
-            if (cbStripMode.Visible)
+            if (modeRow)
                 lblConnectionType.Text = L.T("lbl_mode");
         }
 
@@ -1021,8 +1020,13 @@ namespace AmbiBack
                     }
                 }
 
+                // On the page of a system the selected device stays; the card shows its screen areas
+                if (currentSystem != null)
+                {
+                    selectedAmbiScreen.SetSelectedDevice(currentSelectedDevice);
+                }
                 // Preselect last selected device!
-                if (selectedAmbiScreen.GetSelectedDevice() != null)
+                else if (selectedAmbiScreen.GetSelectedDevice() != null)
                 {
                     foreach (ListViewItem deviceListItem in LVDevices.Items)
                     {
@@ -1866,7 +1870,6 @@ namespace AmbiBack
                     // Unset old selected device, this will also avoid that Trackbars send data to controller
                     this.currentSelectedDevice = null;
 
-                    tcMain.Visible = true;
                     string szSelectedTab = tcMain.SelectedTab.Name;
 
                     // Tabs depend on the device (debug support) and on Easy / Advanced mode
@@ -1874,7 +1877,7 @@ namespace AmbiBack
                     if (tcMain.TabPages[szSelectedTab] != null)
                         tcMain.SelectedTab = tcMain.TabPages[szSelectedTab];
                     else
-                        tcMain.SelectedTab = tcMain.TabPages["tabMain"];
+                        tcMain.SelectedTab = tabAdvanced;
 
                     // Set Control Defaults
                     this.txtDeviceName.Text = selectedDevice.GetDeviceName();
@@ -2044,6 +2047,7 @@ namespace AmbiBack
             tabMain.Enabled = bEnableOptions;
             btnConfig.Enabled = bEnableOptions;
             btnDelete.Enabled = bEnableOptions;
+            SystemSelectionChanged();
         }
 
         private void LVDevices_ItemChecked(object sender, ItemCheckedEventArgs e)

@@ -70,7 +70,7 @@ namespace AmbiBack
             { "m_videos", "&Calibration and Demo Videos" },
             { "m_view", "&View" },
             { "m_easy", "&Easy" },
-            { "m_advanced", "&Advanced" },
+            { "m_advanced", "E&xpert" },
             { "m_view_details", "Details" },
             { "m_view_list", "List" },
             { "m_view_tile", "Tiles" },
@@ -90,7 +90,16 @@ namespace AmbiBack
 
             // Mode
             { "mode_easy", "Easy" },
-            { "mode_advanced", "Advanced" },
+            { "mode_advanced", "Expert" },
+
+            // Sidebar and system pages
+            { "nav_light", "Light" },
+            { "nav_systems", "Systems" },
+            { "nav_other", "Other" },
+            { "nav_add", "Add System" },
+            { "follows_none", "Not assigned" },
+            { "follows_group", "PC group" },
+            { "sys_govee_key", "Govee API Key…" },
 
             // Device toolbar and list
             { "tb_hue", "Hue Bridge" },
@@ -488,7 +497,7 @@ namespace AmbiBack
             { "m_videos", "&Kalibrier- und Demovideos" },
             { "m_view", "&Ansicht" },
             { "m_easy", "&Einfach" },
-            { "m_advanced", "E&rweitert" },
+            { "m_advanced", "E&xperte" },
             { "m_view_details", "Details" },
             { "m_view_list", "Liste" },
             { "m_view_tile", "Kacheln" },
@@ -506,7 +515,15 @@ namespace AmbiBack
             { "tray_idle", "Gestoppt" },
 
             { "mode_easy", "Einfach" },
-            { "mode_advanced", "Erweitert" },
+            { "mode_advanced", "Experte" },
+
+            { "nav_light", "Licht" },
+            { "nav_systems", "Systeme" },
+            { "nav_other", "Weitere" },
+            { "nav_add", "System hinzufügen" },
+            { "follows_none", "Nicht zugeordnet" },
+            { "follows_group", "PC-Gruppe" },
+            { "sys_govee_key", "Govee-API-Schlüssel…" },
 
             { "tb_hue", "Hue Bridge" },
             { "tb_hue_tip", "Hue Bridge verbinden und Entertainment-Bereiche wählen" },
