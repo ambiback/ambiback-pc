@@ -18,13 +18,13 @@ The controller supports 2.4 GHz Wi-Fi only.
 
 ## Find devices
 
-**Find Devices** (or `F5`) sends a search into the local network and asks the USB ports. AmbiBack controllers that answer appear in the list. The search also runs on start.
+**Find Devices** (or `F5`) sends a search into the local network and asks the USB ports. AmbiBack controllers that answer appear on the **AmbiBack** page. The search also runs on start.
 
 The answers arrive on UDP port 1337. If nothing is found although the controller is on, check the [firewall](troubleshooting.md#windows-firewall).
 
 ## Add a device by hand
 
-If the search does not find a device (for example in another network segment), use **Add**:
+If the search does not find a device (for example in another network segment), use **Add Device** in the toolbar:
 
 ![Add device](../images/add_device_en.png)
 
@@ -36,16 +36,16 @@ Tip: give the controller a fixed IP address in your router, so the entry stays v
 
 ## Set up the LED layout
 
-1. Click **Use** on the monitor card, then click the card to select it.
-2. Tick the controller in the device list to link it to this monitor.
-3. Select the controller. The monitor card now shows its layout:
+1. Click **Use** on the monitor card.
+2. Select the controller on the **AmbiBack** page.
+3. Choose the monitor under **Monitor**. The monitor card now shows its layout:
    - Enter the number of LEDs **vertical** (one side) and **horizontal** (top or bottom).
    - With the boxes in the corners, choose where the strip starts and in which direction it runs. The arrows show the path.
 4. Click **Start** and play a [calibration video](main-window.md#calibration-and-demo-videos). If colors appear on the wrong side, change the start corner or the direction.
 
 ## Connection type
 
-On the *Device* tab of the [settings](settings.md#device-tab) you choose how colors are sent:
+In *Expert*, on the *Device* tab of the [settings](settings.md#device-tab) you choose how colors are sent:
 
 - **UDP** (default) works on any Wi-Fi.
 - **TCP** needs a stable Wi-Fi.
@@ -53,7 +53,7 @@ On the *Device* tab of the [settings](settings.md#device-tab) you choose how col
 
 ## Control and set up a device
 
-The **Firmware** column of the device list shows the firmware version a controller reports.
+In *Expert* the **Firmware** column on the *Light* page shows the firmware version a controller reports.
 
 **Details** (double-click a device) opens the device window with the same three views as the AmbiBack Manager app for Android:
 

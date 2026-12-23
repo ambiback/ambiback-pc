@@ -4,9 +4,11 @@
 
 ## Geräteeinstellungen
 
-Die Regler rechts unten gelten für das in der Liste ausgewählte Gerät und wirken sofort.
+Öffne links die Seite eines Systems und wähle ein Gerät aus. Seine Einstellungen stehen unter der Liste und wirken sofort. *Einfach* zeigt den Namen und, falls vorhanden, den Modus; alles andere steht in *Experte*. Helligkeit und Wirkung für alle Lampen findest du auf der [Seite „Licht“](main-window.md#die-seite-licht).
 
 ### Reiter „Farben“
+
+Nur in *Experte*.
 
 | Regler | Wirkung |
 | --- | --- |
@@ -18,6 +20,8 @@ Die Regler rechts unten gelten für das in der Liste ausgewählte Gerät und wir
 
 ### Reiter „Gerät“
 
+Verbindung, Bilder pro Sekunde, Glättung und innerer Bildbereich nur in *Experte*.
+
 | Einstellung | Wirkung |
 | --- | --- |
 | Gerätename | Name des Geräts, sofern das Gerät eine Umbenennung unterstützt. |
@@ -28,7 +32,7 @@ Die Regler rechts unten gelten für das in der Liste ausgewählte Gerät und wir
 
 ### Reiter „Debug“
 
-Im Modus *Erweitert* erscheint bei Controllern mit Debug-Unterstützung zusätzlich der Reiter **Debug** (Syslog-Ausgabe, Geräteinfo, Neustart).
+In *Experte* erscheint bei Controllern mit Debug-Unterstützung zusätzlich der Reiter **Debug** (Syslog-Ausgabe, Geräteinfo, Neustart).
 
 ## Optionen
 

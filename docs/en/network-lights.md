@@ -35,24 +35,24 @@ The PC and the lights must be on the same network. If Windows Firewall asks on t
 
 ## Step 2: Find or add the light
 
-**Automatically:** AmbiBack PC searches when it starts; click **Find Devices** (`F5`) to search again. WLED, Govee, OpenRGB (on this PC) and LIFX lights appear in the device list on their own, with their names. A green dot means online.
+Click **Add System** on the left and choose the type of light. Its page opens and shows the steps.
 
-**By hand:** if a light is not found, click **Add** and enter its IP address. You find the address in your router or in the app of the light.
+**Automatically:** AmbiBack PC searches when it starts; click **Find Devices** (`F5`) to search again. WLED, Govee, OpenRGB (on this PC) and LIFX lights appear on the page of their system on their own, with their names. A green dot means online.
 
-![The Add device dialog](../images/wled_add_en.png)
+**By hand:** if a light is not found, click **Add WLED…** (or Govee, LIFX …) on the page and enter its IP address. You find the address in your router or in the app of the light.
 
-- Leave *Detect the device type automatically* ticked: AmbiBack PC tries WLED, Govee, OpenRGB and LIFX at that address.
-- Or untick it and choose the type yourself. For a DDP receiver that is not WLED choose **WLED / DDP**; for OpenRGB on another PC choose **OpenRGB** (all its devices are added).
-- **Nanoleaf** is always added this way: choose **Nanoleaf**, enter its address (or leave it empty to take the first Nanoleaf found), click **OK**, hold the power button for 5–7 seconds until the lights flash, and click **OK** again within 30 seconds.
+![Adding a light by its address](../images/wled_add_en.png)
+
+- For a DDP receiver that is not WLED also choose **Add WLED…**; for OpenRGB on another PC choose **Add OpenRGB…** (all its devices are added).
+- **Nanoleaf** is always added this way: choose **Add Nanoleaf…**, enter its address (or leave it empty to take the first Nanoleaf found), click **Add**, hold the power button for 5–7 seconds until the lights flash, and click **OK** within 30 seconds.
 
 Every light is recognized again later by its MAC address, serial number or device ID, also when your router gives it a new address. Its settings stay.
 
 ## Step 3: Link the light to a monitor
 
 1. Click **Use** on the card of the monitor the light belongs to. The card shows a live preview.
-2. Click the card to select it (blue border).
-3. Tick the light in the device list.
-4. Select the light (click its name). The tabs below the list now show its settings.
+2. Select the light on the page of its system (click its name).
+3. Choose the monitor under **Monitor**. The tabs below show the settings of the light.
 
 ## Step 4: Choose the mode
 
@@ -94,7 +94,7 @@ For WLED, OpenRGB and LIFX strips AmbiBack PC suggests a layout from the LED cou
 
 Click **Start** on the monitor card, or **Start All** in the toolbar. The light now follows the picture.
 
-Fine-tune on the [*Colors* and *Device* tabs](settings.md):
+Brightness and look for all lamps are on the [Light page](main-window.md#light-page). Fine-tune a single light in *Expert* on its [*Colors* and *Device* tabs](settings.md):
 
 | Light | Frames per second | Smoothing |
 | --- | --- | --- |

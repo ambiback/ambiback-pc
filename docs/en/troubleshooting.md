@@ -54,7 +54,7 @@ Other firewalls or security suites (e.g. from an antivirus) need the same except
 | The Hue Bridge is not found | Check that the PC and the bridge are on the same network and click **Search**. Otherwise type its IP address (Hue app: *Settings › Bridges › i*). |
 | "Connect" reports an error | Press the link button on the bridge and click *Connect* **within 30 seconds**. |
 | "Without a streaming key" | The connection comes from an older version. Press the link button and *Connect* again. |
-| The Hue lights stay dark | Are lights ticked in the group (or chosen in *Choose Lights*)? Is the group linked to the monitor, and is the monitor started? |
+| The Hue lights stay dark | Do lights belong to the PC group (**Monitor** on the Philips Hue page, or *Choose Lights*)? Is the group linked to the monitor, and is the monitor started? |
 | The lights flicker or jump | Use one path per light: the PC group **or** an area from the Hue app, not both, and no other sync app (Hue Sync, Hue Sync Box, TV sync) at the same time. |
 | "The bridge already has 20 entertainment areas" | Remove unused areas with **Delete…** in the Hue dialog or in the Hue app. |
 | A light is missing from the list | Only color lights with entertainment support are shown; plugs and white lights are not. |

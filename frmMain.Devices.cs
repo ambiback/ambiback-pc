@@ -130,9 +130,9 @@ namespace AmbiBack
             return items;
         }
 
-        private static string AddText(DeviceFamily f)
+        private string AddText(DeviceFamily f)
         {
-            return f.AddType == DeviceType.PhilipsHueColorLight ? L.T("add_hue") : L.F("add_of_type", f.Title);
+            return f.AddType == DeviceType.PhilipsHueColorLight ? L.T("add_hue") : L.F("add_of_type", FamilyTitle(f));
         }
 
         /// <summary>Hue: the bridge dialog; every other type: the address dialog with that type chosen.</summary>
@@ -145,7 +145,12 @@ namespace AmbiBack
             }
             try
             {
-                using (var form = new frmAddDevice { m_ParentForm = this, PresetType = type })
+                using (var form = new frmAddDevice
+                {
+                    m_ParentForm = this,
+                    PresetType = type,
+                    PresetName = type.HasValue ? FamilyTitle(Array.Find(Families, f => f.AddType == type)) : null,
+                })
                     form.ShowDialog(this);
             }
             catch (Exception ex)
@@ -212,7 +217,11 @@ namespace AmbiBack
         private void OpenWeb(CDevice device)
         {
             string url = WebUrl(device);
-            if (url == null) return;
+            if (url != null) OpenUrl(url);
+        }
+
+        private static void OpenUrl(string url)
+        {
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
             catch (Exception ex) { CGlobals.DebugOutput(ex); }
         }

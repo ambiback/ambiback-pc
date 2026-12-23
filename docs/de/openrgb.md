@@ -16,15 +16,15 @@ OpenRGB muss laufen, solange AmbiBack PC seine Geräte nutzt.
 
 ## OpenRGB-Geräte hinzufügen
 
-**Automatisch:** **Geräte suchen** (`F5`) fragt den OpenRGB-SDK-Server auf diesem PC. Jedes OpenRGB-Gerät erscheint in der Liste als *OpenRGB*, mit dem Namen, den OpenRGB ihm gibt.
+**Automatisch:** **Geräte suchen** (`F5`) fragt den OpenRGB-SDK-Server auf diesem PC. Jedes OpenRGB-Gerät erscheint auf der Seite **OpenRGB**, mit dem Namen, den OpenRGB ihm gibt.
 
-**Von Hand:** Klicke auf **Hinzufügen**, wähle den Gerätetyp **OpenRGB** und gib die Adresse des PCs ein, auf dem OpenRGB läuft (`localhost` für diesen PC). Alle Geräte dieses OpenRGB werden hinzugefügt. Für ein OpenRGB auf einem anderen PC muss dessen SDK-Server auf einer Netzwerkschnittstelle lauschen (siehe [Probleme](#probleme)).
+**Von Hand:** Klicke auf der Seite OpenRGB auf **OpenRGB hinzufügen…** (**System hinzufügen › OpenRGB**, wenn es sie noch nicht gibt) und gib die Adresse des PCs ein, auf dem OpenRGB läuft (`localhost` für diesen PC). Alle Geräte dieses OpenRGB werden hinzugefügt. Für ein OpenRGB auf einem anderen PC muss dessen SDK-Server auf einer Netzwerkschnittstelle lauschen (siehe [Probleme](#probleme)).
 
 AmbiBack PC findet ein Gerät an seinem Namen und Ort wieder, auch wenn OpenRGB die Geräte in anderer Reihenfolge auflistet.
 
 ## Modus wählen
 
-Wähle das Gerät aus und öffne den Reiter **Gerät**. Dort steht statt der Verbindung die Einstellung *Modus*:
+Wähle das Gerät auf der Seite OpenRGB aus. *Modus* steht auf dem Reiter **Gerät** (das Bild zeigt *Experte*):
 
 ![OpenRGB-Gerät mit der Einstellung Modus auf dem Reiter Gerät](../images/openrgb_device_de.png)
 
@@ -37,7 +37,7 @@ Für ein von OpenRGB gemeldetes Gerät schlägt AmbiBack PC aus der LED-Anzahl e
 
 ## Starten und Stoppen
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und hake die OpenRGB-Geräte in der Geräteliste an.
+1. Klicke auf der Monitor-Karte auf **Verwenden**. Wähle auf der Seite **OpenRGB** das Gerät aus und stelle bei **Monitor** den Monitor ein.
 2. Klicke auf **Starten**.
 
 AmbiBack PC schaltet das Gerät in den Direktmodus von OpenRGB und sendet mit jedem Bild alle LED-Farben. Nach dem Stoppen behält das Gerät die letzten Farben; deine gewohnte Beleuchtung bekommst du zurück, indem du dein Profil in OpenRGB lädst.
@@ -46,7 +46,7 @@ Es sollte immer nur ein Programm die Farben setzen: Beende in OpenRGB Effekte un
 
 ## Einstellungen
 
-Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken auch für OpenRGB:
+In *Experte* wirken alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) auch für OpenRGB:
 
 - **Bilder pro Sekunde**: standardmäßig 30, bis 60. Manche Geräte (z. B. am Mainboard-Bus) sind langsamer; senke den Wert, wenn die Farben hinterherhinken.
 - **Glättung**: standardmäßig 0 (aus). AmbiBack PC blendet die Farben vor dem Senden über.

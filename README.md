@@ -22,8 +22,8 @@ Windows 10 or 11 is required. The files on the releases page are not code-signed
 ## Quick start
 
 1. Install and start AmbiBack PC. When Windows Firewall asks, allow it on **private networks**.
-2. Add your lights: AmbiBack controllers, WLED devices, LIFX lights, Govee lights (with LAN Control on) and OpenRGB devices (with its SDK server started) are found on their own; for Philips Hue click **Hue Bridge**, press the link button on the bridge and click **Connect**; a Nanoleaf is paired once with **Add** and its power button.
-3. Click **Use** on a monitor card, tick the lights for this monitor in the device list and click **Start**.
+2. Add your lights: AmbiBack controllers, WLED devices, LIFX lights, Govee lights (with LAN Control on) and OpenRGB devices (with its SDK server started) are found on their own; for Philips Hue and Nanoleaf click **Add System** and follow the steps.
+3. Click **Use** on a monitor card, tick your lamps on the **Light** page and click **Start**.
 
 Step by step with screenshots: **[Quick start](docs/en/quick-start.md)**.
 
@@ -50,7 +50,8 @@ The [user guide](docs/user-guide.md) covers:
 - Nanoleaf panels (Light Panels, Canvas, Shapes, Elements, Lines) over the Open API: every panel shows the picture at its place in the layout
 - LIFX lights over the LAN protocol, without cloud or account: bulbs in one color, LIFX Z / Beam / Neon zone by zone around the screen
 - Philips Hue through the Entertainment API: encrypted streaming at 25 to 50 fps, automatic bridge discovery, an entertainment area of its own from the lights you choose
-- Brightness, color balance, color boost and smoothing per device
+- Easy mode with one brightness and one look (calm, normal, vivid) for all lamps; Expert mode with color balance, color boost, frame rate and smoothing per device
+- A page of its own for every system, with the steps to set it up
 - Start with Windows and run from the notification area
 - German and English user interface
 

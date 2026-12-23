@@ -18,13 +18,13 @@ Der Controller unterstützt nur 2,4-GHz-WLAN.
 
 ## Geräte suchen
 
-**Geräte suchen** (oder `F5`) schickt eine Suchanfrage ins lokale Netzwerk und fragt die USB-Anschlüsse ab. Gefundene AmbiBack-Controller erscheinen in der Liste. Die Suche läuft auch automatisch beim Start.
+**Geräte suchen** (oder `F5`) schickt eine Suchanfrage ins lokale Netzwerk und fragt die USB-Anschlüsse ab. Gefundene AmbiBack-Controller erscheinen auf der Seite **AmbiBack**. Die Suche läuft auch automatisch beim Start.
 
 Die Antworten kommen auf UDP-Port 1337 an. Wird nichts gefunden, obwohl der Controller eingeschaltet ist, prüfe die [Firewall](troubleshooting.md#windows-firewall).
 
 ## Gerät von Hand hinzufügen
 
-Findet die Suche ein Gerät nicht (zum Beispiel in einem anderen Netzsegment), füge es über **Hinzufügen** hinzu:
+Findet die Suche ein Gerät nicht (zum Beispiel in einem anderen Netzsegment), füge es über **Gerät hinzufügen** in der Toolbar hinzu:
 
 ![Gerät hinzufügen](../images/add_device_de.png)
 
@@ -36,16 +36,16 @@ Tipp: Gib dem Controller im Router eine feste IP-Adresse, dann bleibt der Eintra
 
 ## LED-Anordnung einstellen
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und dann auf die Karte, um sie auszuwählen.
-2. Hake den Controller in der Geräteliste an, um ihn diesem Monitor zuzuordnen.
-3. Wähle den Controller aus. Die Monitor-Karte zeigt jetzt seine Anordnung:
+1. Klicke auf der Monitor-Karte auf **Verwenden**.
+2. Wähle den Controller auf der Seite **AmbiBack** aus.
+3. Stelle bei **Monitor** den Monitor ein. Die Monitor-Karte zeigt jetzt seine Anordnung:
    - Gib die Anzahl der LEDs **Vertikal** (eine Seite) und **Horizontal** (oben oder unten) ein.
    - Wähle mit den Kästchen in den Ecken, wo der Streifen beginnt und in welche Richtung er läuft. Die Pfeile zeigen den Verlauf.
 4. Klicke auf **Starten** und spiele ein [Kalibriervideo](main-window.md#kalibrier--und-demovideos) ab. Erscheinen Farben auf der falschen Seite, ändere die Startecke oder die Richtung.
 
 ## Verbindungsart
 
-Im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät) wählst du, wie die Farben gesendet werden:
+In *Experte* wählst du im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät), wie die Farben gesendet werden:
 
 - **UDP** (Standard) funktioniert in jedem WLAN.
 - **TCP** braucht ein stabiles WLAN.
@@ -53,7 +53,7 @@ Im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät) wählst du, wi
 
 ## Gerät steuern und einstellen
 
-Die Spalte **Firmware** der Geräteliste zeigt, welche Firmware-Version ein Controller meldet.
+In *Experte* zeigt die Spalte **Firmware** auf der Seite *Licht*, welche Firmware-Version ein Controller meldet.
 
 **Details** (Doppelklick auf ein Gerät) öffnet das Gerätefenster mit denselben drei Ansichten wie die AmbiBack-Manager-App für Android:
 

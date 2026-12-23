@@ -10,9 +10,9 @@ AmbiBack PC steuert LIFX-Lampen direkt im Netzwerk über das **LIFX-LAN-Protokol
 
 Richte die Lampe zuerst in der LIFX-App ein, damit sie in deinem WLAN ist.
 
-**Automatisch:** **Geräte suchen** (`F5`) fragt im Netz nach LIFX-Lampen. Jede Lampe, die antwortet, erscheint in der Liste als *LIFX*, mit dem Namen aus der LIFX-App.
+**Automatisch:** **Geräte suchen** (`F5`) fragt im Netz nach LIFX-Lampen. Jede Lampe, die antwortet, erscheint auf der Seite **LIFX**, mit dem Namen aus der LIFX-App.
 
-**Von Hand:** Klicke auf **Hinzufügen**, wähle den Gerätetyp **LIFX** (oder lass *Gerätetyp automatisch erkennen* angehakt) und gib die IP-Adresse der Lampe ein.
+**Von Hand:** Klicke auf der Seite LIFX auf **LIFX hinzufügen…** (**System hinzufügen › LIFX**, wenn es sie noch nicht gibt) und gib die IP-Adresse der Lampe ein.
 
 AmbiBack PC findet eine Lampe an ihrer MAC-Adresse wieder, auch unter einer neuen Adresse.
 
@@ -31,14 +31,14 @@ Für einen Streifen schlägt AmbiBack PC aus der Zahl der Zonen eine Anordnung v
 
 ## Starten und Stoppen
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und hake die LIFX-Lampen in der Geräteliste an.
+1. Klicke auf der Monitor-Karte auf **Verwenden**. Wähle auf der Seite **LIFX** die Lampe aus und stelle bei **Monitor** den Monitor ein.
 2. Klicke auf **Starten**.
 
 AmbiBack PC schaltet die Lampe ein. Stoppt es, bekommt die Lampe wieder die Farbe und den Ein-/Aus-Zustand von vorher.
 
 ## Einstellungen
 
-Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken auch für LIFX:
+In *Experte* wirken alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) auch für LIFX:
 
 - **Bilder pro Sekunde**: 20, das ist auch das Höchste, was LIFX je Lampe erlaubt.
 - **Glättung**: standardmäßig 100 ms. Die Lampe blendet außerdem innerhalb eines Bildes zur neuen Farbe über.

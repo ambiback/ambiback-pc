@@ -82,9 +82,9 @@ PC und Leuchte müssen im selben Netz sein.
 
 ## Govee-Leuchte hinzufügen
 
-**Automatisch:** **Geräte suchen** (`F5`) sucht auch nach Govee-Leuchten mit LAN-Steuerung. Jede Leuchte, die antwortet, erscheint in der Liste als *Govee (LAN)*, benannt nach ihrem Modell (z. B. *Govee H6199*).
+**Automatisch:** **Geräte suchen** (`F5`) sucht auch nach Govee-Leuchten mit LAN-Steuerung. Jede Leuchte, die antwortet, erscheint auf der Seite **Govee**, benannt nach ihrem Modell (z. B. *Govee H6199*).
 
-**Von Hand:** Klicke auf **Hinzufügen**, gib die IP-Adresse der Leuchte ein und wähle den Gerätetyp **Govee (LAN)**, oder lass *Gerätetyp automatisch erkennen* angehakt. Die Adresse findest du in deinem Router.
+**Von Hand:** Klicke auf der Seite Govee auf **Govee hinzufügen…** (**System hinzufügen › Govee**, wenn es sie noch nicht gibt) und gib die IP-Adresse der Leuchte ein. Die Adresse findest du in deinem Router.
 
 Eine Leuchte, die unter einer neuen Adresse wieder gefunden wird, behält ihre Einstellungen (sie wird an ihrer Geräte-ID erkannt).
 
@@ -103,7 +103,7 @@ Die LAN-API meldet nur das Modell, deshalb heißt eine neue Leuchte z. B. *Govee
    Govee schickt den Schlüssel an die E-Mail-Adresse deines Govee-Kontos. Pro Konto gilt ein Schlüssel; ein neuer Antrag ersetzt den alten. Govee gibt den Schlüssel kostenlos und nur für nicht kommerzielle Zwecke aus: für deine eigenen Leuchten passt das.
 
    ![Bestätigung des Antrags in der Govee-Home-App](../images/govee_api_key_sent_de.png)
-2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**.
+2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**. In *Experte* führt auch der Knopf **Govee-API-Schlüssel…** auf der Seite Govee dorthin.
 3. AmbiBack PC übernimmt Namen und Segmente sofort und bei jedem **Geräte suchen** (`F5`) erneut.
 
 ![Govee-Leuchte mit dem Namen aus der Govee-App](../images/govee_cloud_name_de.png)
@@ -117,7 +117,7 @@ Der Schlüssel wird für deinen Windows-Benutzer verschlüsselt gespeichert (DPA
 
 ## Modus wählen
 
-Wähle die Leuchte aus und öffne den Reiter **Gerät**. Dort steht statt der Verbindung die Einstellung *Modus*:
+Wähle die Leuchte auf der Seite Govee aus. *Modus* steht auf dem Reiter **Gerät** (das Bild zeigt *Experte*):
 
 ![Govee-Leuchte mit der Einstellung Modus auf dem Reiter Gerät](../images/govee_device_de.png)
 
@@ -133,15 +133,15 @@ Bleibt die Leuchte im Modus *Segmente* bei ihrer eigenen Szene, hat das Modell v
 
 Im Modus *Segmente* funktioniert die Anordnung wie bei einem [AmbiBack-Controller](ambiback-devices.md#led-anordnung-einstellen):
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und hake die Govee-Leuchte in der Geräteliste an.
-2. Wähle die Leuchte aus. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
+1. Klicke auf der Monitor-Karte auf **Verwenden**. Wähle auf der Seite **Govee** die Leuchte aus und stelle bei **Monitor** den Monitor ein.
+2. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
 3. Klicke auf **Starten**.
 
 Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Farben). Über das LAN meldet Govee nicht, wie viele Segmente eine Leuchte hat. Mit einem [API-Schlüssel](#namen-und-segmente-aus-der-govee-app) übernimmt AmbiBack PC die Zahl aus der Govee-Cloud; sonst stelle die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt, oder zu der Zahl, die die Govee-App für DreamView zeigt. Gesendet werden höchstens 255 Farben.
 
 ## Einstellungen
 
-Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken auch für Govee:
+In *Experte* wirken alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) auch für Govee:
 
 - **Bilder pro Sekunde**: standardmäßig 30. Im Modus *Einzelfarbe* werden ohnehin höchstens 10 Farben pro Sekunde gesendet.
 - **Glättung**: standardmäßig 0 (aus). Höhere Werte blenden die Farben weicher über; AmbiBack PC erledigt das vor dem Senden.

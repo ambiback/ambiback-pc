@@ -21,12 +21,13 @@ namespace AmbiBack
         private DeviceFamily otherFamily;
 
         private Panel pnlSystem;
-        private Label lblSystemTitle, lblSystemInfo, lblAssign;
+        private Label lblSystemTitle, lblSystemInfo, lblSystemSteps, lblAssign;
         private FlowLayoutPanel flSystemActions;
         private ListView lvSystem;
         private ComboBox cbAssign;
 
         private DeviceFamily currentSystem;   // null: the Light page
+        private DeviceFamily setupSystem;     // opened to set it up, before it has a device
         private bool syncingSystem;           // the code changes the sidebar or the list, not the user
 
         #region Building
@@ -81,7 +82,11 @@ namespace AmbiBack
             btnSideAdd.Click += (s, e) =>
             {
                 addMenu.Items.Clear();
-                addMenu.Items.AddRange(BuildAddItems().ToArray());
+                foreach (DeviceFamily f in Families)
+                {
+                    var family = f;
+                    addMenu.Items.Add(new ToolStripMenuItem(FamilyTitle(family), FamilyImage(family), (o, a) => SetUpSystem(family)));
+                }
                 addMenu.Show(btnSideAdd, new Point(0, btnSideAdd.Height));
             };
             Disposed += (s, e) => addMenu.Dispose();
@@ -94,6 +99,7 @@ namespace AmbiBack
 
             lblSystemTitle = new Label { AutoSize = true, Font = Theme.TitleFont, ForeColor = Theme.PrimaryText };
             lblSystemInfo = new Label { AutoSize = true, ForeColor = Theme.SecondaryText };
+            lblSystemSteps = new Label { AutoSize = true, ForeColor = Theme.PrimaryText, Visible = false };
             flSystemActions = new FlowLayoutPanel { AutoSize = true, WrapContents = true, BackColor = Theme.Card };
             lvSystem = new ListView
             {
@@ -119,7 +125,7 @@ namespace AmbiBack
             cbAssign.SelectionChangeCommitted += (s, e) => AssignFromPage();
 
             pnlSystem = new Panel { BackColor = Theme.Card, Visible = false };
-            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, flSystemActions, lvSystem, lblAssign, cbAssign });
+            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, lblSystemSteps, flSystemActions, lvSystem, lblAssign, cbAssign });
             tsConMain.ContentPanel.Controls.Add(pnlSystem);
 
             // The pages place these two themselves
@@ -237,12 +243,24 @@ namespace AmbiBack
         #endregion
 
         #region Pages
+        /// <summary>
+        /// Opens the page of a system from "Add System". Without a device it shows how to set the system up,
+        /// with the same commands in the same place as later.
+        /// </summary>
+        private void SetUpSystem(DeviceFamily family)
+        {
+            setupSystem = family;
+            ShowSystem(family);
+        }
+
         /// <summary>Shows the page of a system, or the Light page for null.</summary>
         private void ShowSystem(DeviceFamily family)
         {
-            if (family != null && DevicesOf(family).Count == 0) family = null;
+            if (family != setupSystem) setupSystem = null;
+            if (family != null && family != setupSystem && DevicesOf(family).Count == 0) family = null;
             bool changed = currentSystem != family;
             currentSystem = family;
+            if (changed) ShowSideSystems();   // a system that was opened to set it up stays in the sidebar while it is open
 
             syncingSystem = true;
             (family == null ? navLight : navSystems[family]).Checked = true;
@@ -253,10 +271,10 @@ namespace AmbiBack
                 BuildSystemColumns();
                 FillSystemActions();
             }
-            foreach (AmbiMonitor mon in GetMonitors()) mon.LampView = family == null;
+            ShowMonitorSetup();
             RefreshSystemPage();
             // A device that was selected before keeps the selection; its monitor becomes the active card
-            if (family != null && changed) SelectOnSystemPage(SelectedDevice);
+            if (family != null && changed && DevicesOf(family).Count > 0) SelectOnSystemPage(SelectedDevice);
             LayoutPage();
         }
 
@@ -303,17 +321,37 @@ namespace AmbiBack
         {
             if (pnlSystem == null) return;
             RefreshLights();
+            bool found = setupSystem != null && DevicesOf(setupSystem).Count > 0;
+            if (found) setupSystem = null;
+            ShowSideSystems();
+            if (currentSystem != null && currentSystem != setupSystem && DevicesOf(currentSystem).Count == 0)
+                ShowSystem(null);   // its last device was deleted
+            else if (found)
+            {
+                RebuildSystemPage();   // the first device is there: its settings take the place of the steps
+                ShowMonitorSetup();
+            }
+            else
+                RefreshSystemPage();
+        }
+
+        /// <summary>The monitor cards show LED counts and screen areas only next to the settings of a device.</summary>
+        private void ShowMonitorSetup()
+        {
+            bool lamps = currentSystem == null || DevicesOf(currentSystem).Count == 0;
+            foreach (AmbiMonitor mon in GetMonitors()) mon.LampView = lamps;
+        }
+
+        /// <summary>The sidebar shows the systems with devices, and the one that is being set up.</summary>
+        private void ShowSideSystems()
+        {
             foreach (var entry in navSystems)
             {
                 int count = DevicesOf(entry.Key).Count;
-                string text = FamilyTitle(entry.Key) + " (" + count + ")";
+                string text = FamilyTitle(entry.Key) + (count > 0 ? " (" + count + ")" : "");
                 if (entry.Value.Text != text) entry.Value.Text = text;
-                entry.Value.Visible = count > 0;
+                entry.Value.Visible = count > 0 || entry.Key == setupSystem;
             }
-            if (currentSystem != null && DevicesOf(currentSystem).Count == 0)
-                ShowSystem(null);   // its last device was deleted
-            else
-                RefreshSystemPage();
         }
 
         private bool refreshingSystem;
@@ -325,6 +363,13 @@ namespace AmbiBack
             try
             {
                 List<CDevice> devices = DevicesOf(currentSystem);
+                if (devices.Count == 0)
+                {
+                    lblSystemTitle.Text = FamilyTitle(currentSystem);
+                    lblSystemInfo.Text = L.T("sys_not_set_up");
+                    lblSystemSteps.Text = L.T("steps_" + GuideName(currentSystem)).Replace("\n", Environment.NewLine + Environment.NewLine);
+                    return;
+                }
                 CDevice selected = SelectedDevice;
                 if (selected == null || !currentSystem.Contains(selected))
                 {
@@ -474,7 +519,25 @@ namespace AmbiBack
             RefreshSystemPage();
         }
 
-        /// <summary>What can be done with the whole system: its bridge, another device, its account.</summary>
+        /// <summary>File name of the guide of a system, also the key of its setup steps.</summary>
+        private static string GuideName(DeviceFamily family)
+        {
+            switch (family.AddType)
+            {
+                case DeviceType.PhilipsHueColorLight: return "philips-hue";
+                case DeviceType.WledDdp: return "wled";
+                case DeviceType.GoveeLan: return "govee";
+                case DeviceType.OpenRgb: return "openrgb";
+                case DeviceType.Nanoleaf: return "nanoleaf";
+                case DeviceType.Lifx: return "lifx";
+                default: return "ambiback-devices";
+            }
+        }
+
+        /// <summary>
+        /// What can be done with the whole system, in the same order on every page: add (Hue: the bridge),
+        /// search while nothing is set up, the account, the guide.
+        /// </summary>
         private void FillSystemActions()
         {
             while (flSystemActions.Controls.Count > 0) flSystemActions.Controls[0].Dispose();
@@ -484,8 +547,13 @@ namespace AmbiBack
                 flSystemActions.Controls.Add(CardButton(L.T("dev_hue_bridge"), Theme.Glyphs.Lightbulb, () => AddDeviceOfType(family.AddType)));
             else
                 flSystemActions.Controls.Add(CardButton(AddText(family), Theme.Glyphs.Add, () => AddDeviceOfType(family.AddType)));
+            // The search does not find a Hue Bridge or an unpaired Nanoleaf
+            if (DevicesOf(family).Count == 0 && family.AddType != DeviceType.PhilipsHueColorLight && family.AddType != DeviceType.Nanoleaf)
+                flSystemActions.Controls.Add(CardButton(L.T("tb_find"), Theme.Glyphs.Search, () => btnEnumDevices_Click(this, EventArgs.Empty)));
             if (family.AddType == DeviceType.GoveeLan && advancedMode)
                 flSystemActions.Controls.Add(CardButton(L.T("sys_govee_key"), Theme.Glyphs.Settings, () => optionsToolStripMenuItem.PerformClick()));
+            flSystemActions.Controls.Add(CardButton(L.T("sys_guide"), Theme.Glyphs.Globe,
+                () => OpenUrl("https://github.com/ambiback/ambiback-pc/blob/main/docs/" + L.Current + "/" + GuideName(family) + ".md")));
         }
 
         private int systemRows = -1;
@@ -496,6 +564,7 @@ namespace AmbiBack
             if (pnlLight == null) return;
             Size area = tsConMain.ContentPanel.ClientSize;
             bool system = currentSystem != null;
+            bool setup = system && DevicesOf(currentSystem).Count == 0;
             // Easy: lamps on and off. The list of all devices also has the hint for an empty list
             bool lamps = !system && !advancedMode && lvLights.Items.Count > 0;
             if (!system)
@@ -517,6 +586,11 @@ namespace AmbiBack
                 flSystemActions.MaximumSize = new Size(w, 0);
                 flSystemActions.Location = new Point(left - Px(3), y);
                 if (flSystemActions.Controls.Count > 0) y = flSystemActions.Bottom + Px(4);
+                if (setup)
+                {
+                    lblSystemSteps.MaximumSize = new Size(w, 0);
+                    lblSystemSteps.Location = new Point(left - Px(3), y + Px(8));
+                }
 
                 systemRows = lvSystem.Items.Count;
                 int row = systemRows > 0 ? Math.Max(Px(20), lvSystem.GetItemRect(0).Height) : Px(34);
@@ -530,7 +604,7 @@ namespace AmbiBack
                 cbAssign.SetBounds(left + label, y, Math.Min(Px(260), w - label), cbAssign.Height);
                 y += cbAssign.Height + Px(12);
 
-                pnlSystem.SetBounds(0, 0, area.Width, y);
+                pnlSystem.SetBounds(0, 0, area.Width, setup ? area.Height : y);
                 tcMain.SetBounds(Px(8), y, area.Width - 2 * Px(8), Math.Max(0, area.Height - y - Px(4)));
             }
             pnlLight.Visible = !system;
@@ -538,7 +612,9 @@ namespace AmbiBack
             LVDevices.Visible = !system && !lamps;
             EnsureDeviceList();
             pnlSystem.Visible = system;
-            tcMain.Visible = system;
+            tcMain.Visible = system && !setup;
+            lblSystemSteps.Visible = setup;
+            lvSystem.Visible = lblAssign.Visible = cbAssign.Visible = system && !setup;
         }
 
         /// <summary>

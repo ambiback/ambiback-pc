@@ -10,14 +10,13 @@ AmbiBack PC computes the color of every LED itself and sends the finished values
 
 ## Add a WLED device
 
-**Found on their own:** **Find Devices** (`F5`) also asks the network for WLED devices (mDNS, `_wled._tcp`). Every WLED that answers appears in the list as *WLED / DDP*, with the name and LED count it reports.
+**Found on their own:** **Find Devices** (`F5`) also asks the network for WLED devices (mDNS, `_wled._tcp`). Every WLED that answers appears on the **WLED** page, with the name and LED count it reports.
 
-**By hand:** click **Add** and enter the IP address or host name (e.g. `wled-tv.local`).
+**By hand:** click **Add System › WLED** on the left (later **Add WLED…** on its page) and enter the IP address or host name (e.g. `wled-tv.local`).
 
 ![Add a WLED device](../images/wled_add_en.png)
 
-- With *Detect the device type automatically* ticked, AmbiBack asks the address for WLED (`/json/info`) and adds it as WLED if it answers.
-- For a DDP receiver that is not WLED, untick it and choose **WLED / DDP** as device type.
+AmbiBack asks the address for WLED (`/json/info`) and takes the name and LED count from it. A DDP receiver that is not WLED is added the same way.
 
 Tip: give the device a fixed IP address in your router. A WLED found again under a new address keeps its settings (it is recognized by its MAC address).
 
@@ -25,8 +24,8 @@ Tip: give the device a fixed IP address in your router. A WLED found again under
 
 The layout works like for an [AmbiBack controller](ambiback-devices.md#set-up-the-led-layout):
 
-1. Click **Use** on the monitor card and tick the WLED device in the device list.
-2. Select the device. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
+1. Click **Use** on the monitor card. On the **WLED** page select the device and choose the monitor under **Monitor**.
+2. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
 3. Click **Start**.
 
 ![WLED device with its LED layout on the monitor card](../images/wled_main_en.png)
@@ -35,7 +34,7 @@ For a WLED found on the network AmbiBack suggests a layout from its LED count, s
 
 ## Settings
 
-All sliders on the [*Colors* and *Device* tabs](settings.md) work for WLED (there is no *Connection* setting, DDP always uses UDP):
+In *Expert* all sliders on the [*Colors* and *Device* tabs](settings.md) work for WLED (there is no *Connection* setting, DDP always uses UDP):
 
 - **Frames per second**: 50 by default, up to 60.
 - **Smoothing**: 0 (off) by default. Higher values fade the colors more softly; AmbiBack PC does this before sending.
@@ -60,7 +59,7 @@ It reports what WLED says about itself, the layout it uses, and the frames per s
 | Problem | Solution |
 | --- | --- |
 | A WLED is not found | Is it on the same network? Some routers block mDNS between Wi-Fi and LAN. **Add** it by IP address. |
-| The strip stays dark or shows its effect | Is the device ticked for the monitor and the monitor started? In WLED check *Config › Sync Interfaces › Realtime*: *Receive UDP realtime* must be on. |
+| The strip stays dark or shows its effect | Is the device linked to the monitor and the monitor started? In WLED check *Config › Sync Interfaces › Realtime*: *Receive UDP realtime* must be on. |
 | Colors on the wrong side | Change the start corner or direction on the monitor card. Check the LED counts per side. |
 | Only part of the strip lights up | The layout has fewer LEDs than the strip. Increase the counts per side, or shorten the LED count in WLED. |
 | The strip flickers | Lower *Frames per second* or raise *Smoothing*. Weak Wi-Fi drops frames; place the controller closer to the router. |

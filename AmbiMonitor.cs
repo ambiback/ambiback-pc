@@ -240,7 +240,8 @@ namespace AmbiBack
                 try
                 {
                     EventDebugOutputCallback myCallBack = new EventDebugOutputCallback(EventDebugOutput);
-                    this.Invoke(myCallBack, new object[] { sender, e, szDebug });
+                    // Not Invoke: a thread that is ending reports from its exit path, and this window may be waiting for its end
+                    this.BeginInvoke(myCallBack, new object[] { sender, e, szDebug });
                 }
                 catch (ThreadInterruptedException ex)
                 {
@@ -268,7 +269,7 @@ namespace AmbiBack
             if (this.InvokeRequired && !CGlobals.appIsStopping)
             {
                 ScreenHelperUpdateStatusCallback myCallBack = new ScreenHelperUpdateStatusCallback(ScreenHelperUpdateStatus);
-                this.Invoke(myCallBack, new object[] { sender, e, szStatus });
+                this.BeginInvoke(myCallBack, new object[] { sender, e, szStatus });   // see EventDebugOutput
             }
             else
             {

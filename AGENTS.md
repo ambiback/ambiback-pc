@@ -23,6 +23,13 @@ AmbiBack PC is a C# .NET Framework WinForms app (`AmbiBack.PC.sln`). It captures
 - `CGlobals.LogEvent(...)` writes events that belong in that log. `CGlobals.DebugOutput(...)` is debug output only; its facility "Error" (exceptions) also reaches the log.
 - Expected failures, such as COM ports that are not controllers, must not be logged as errors.
 
+## Main window
+
+- Sidebar (`frmMain.Systems.cs`): *Light* page (`frmMain.Light.cs`) and one page per system (`DeviceFamily` in `frmMain.Devices.cs`). `LVDevices` is the master list of all devices; the lists of the pages only show parts of it.
+- *Easy* / *Expert* is `advancedMode` (setting `bAdvancedMode`). Expert must show everything; Easy only hides, it never changes a value.
+- Common brightness and look are applied last, in `LightLook`, and never change the settings of a device.
+- Device and capture threads must not wait for the window: their events use `BeginInvoke`. The window waits for these threads when it stops them, so an `Invoke` there deadlocks.
+
 ## AmbiBack device window and web app
 
 - `frmDeviceAmbiBack` has the views of the AmbiBack Manager for Android: *Quick Control* (native, `AmbiBackApi` + `DeviceControls.cs`), *Full Control* (the AmbiBack web app) and *Web Interface* (the controller's own page).

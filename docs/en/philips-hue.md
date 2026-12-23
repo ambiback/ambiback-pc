@@ -12,7 +12,7 @@ The stream always goes to an **entertainment area** of the bridge. AmbiBack crea
 
 ## Step 1: Connect the bridge
 
-Click **Hue Bridge** in the toolbar.
+Click **Add System › Philips Hue** on the left, then **Bridge, Lights and Areas…**. Later you find the button on the **Philips Hue** page.
 
 ![Connect Hue Bridge](../images/hue_connect_en.png)
 
@@ -44,12 +44,12 @@ Make sure the monitor card shows **Use** turned on, then click **Start** on the 
 
 ## The PC group in the device list
 
-After the assistant the device list shows:
+After the assistant the **Philips Hue** page shows:
 
 - **Philips Hue Entertainment "AmbiBack PC <computer name>"**: the group. **Only this device is linked to a monitor and started.** It streams all its lights together.
-- **Philips Hue Colorlight**: the single lights. Their **checkbox means "belongs to the group"**, whichever monitor is selected. Ticking or unticking a light updates the group on the bridge, also while it runs; lights taken out are switched off. When you select a light you can set its sectors on the monitor card and its own color sliders.
+- **Philips Hue Colorlight**: the single lights. **Monitor** there is either *PC group* or *Not assigned*; the checkbox on the *Light* page does the same. Taking a light in or out updates the group on the bridge, also while it runs; lights taken out are switched off. When you select a light you can set its sectors on the monitor card and, in *Expert*, its own color sliders.
 
-Single lights never send by themselves. If no light is ticked, the group shows *No lights in the group*.
+Single lights never send by themselves. If no light belongs to it, the group shows *No lights in the group*.
 
 On **Stop**, **monitor off** and **Exit**, AmbiBack switches the lights off. On start it switches them on again.
 

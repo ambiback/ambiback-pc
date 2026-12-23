@@ -12,7 +12,7 @@ Gestreamt wird immer an einen **Entertainment-Bereich** der Bridge. AmbiBack leg
 
 ## Schritt 1: Bridge verbinden
 
-Klicke in der Toolbar auf **Hue Bridge**.
+Wähle links **System hinzufügen › Philips Hue** und klicke auf **Bridge, Lampen und Bereiche…**. Später findest du den Knopf auf der Seite **Philips Hue**.
 
 ![Hue Bridge verbinden](../images/hue_connect_de.png)
 
@@ -44,12 +44,12 @@ Achte darauf, dass auf der Monitor-Karte **Verwenden** eingeschaltet ist, und kl
 
 ## Die PC-Gruppe in der Geräteliste
 
-Nach dem Assistenten stehen in der Geräteliste:
+Nach dem Assistenten stehen auf der Seite **Philips Hue**:
 
 - **Philips Hue Entertainment „AmbiBack PC <Rechnername>“**: die Gruppe. **Nur sie wird einem Monitor zugeordnet und gestartet.** Sie streamt alle ihre Lampen gemeinsam.
-- **Philips Hue Colorlight**: die einzelnen Lampen. Ihr **Haken bedeutet „gehört zur Gruppe“**, unabhängig vom ausgewählten Monitor. Hakst du eine Lampe an oder ab, passt AmbiBack die Gruppe auf der Bridge an, auch während des Betriebs; herausgenommene Lampen gehen aus. Wählst du eine Lampe aus, kannst du ihre Sektoren auf der Monitor-Karte und eigene Farbregler einstellen.
+- **Philips Hue Colorlight**: die einzelnen Lampen. Bei **Monitor** steht für sie *PC-Gruppe* oder *Nicht zugeordnet*; der Haken auf der Seite *Licht* bewirkt dasselbe. Nimmst du eine Lampe hinein oder heraus, passt AmbiBack die Gruppe auf der Bridge an, auch während des Betriebs; herausgenommene Lampen gehen aus. Wählst du eine Lampe aus, kannst du ihre Sektoren auf der Monitor-Karte und in *Experte* eigene Farbregler einstellen.
 
-Einzelne Lampen senden nie selbst. Hast du keine Lampe angehakt, zeigt die Gruppe *Keine Lampen in der Gruppe*.
+Einzelne Lampen senden nie selbst. Gehört keine Lampe dazu, zeigt die Gruppe *Keine Lampen in der Gruppe*.
 
 Beim **Stoppen**, bei **Monitor aus** und beim **Beenden** der App schaltet AmbiBack die Lampen aus. Beim Start schaltet es sie wieder ein.
 

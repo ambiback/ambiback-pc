@@ -10,9 +10,9 @@ AmbiBack PC drives LIFX lights directly on your network through the **LIFX LAN p
 
 Set up the light in the LIFX app first, so that it is on your Wi-Fi.
 
-**Found on their own:** **Find Devices** (`F5`) asks the network for LIFX lights. Every light that answers appears in the list as *LIFX*, with the name from the LIFX app.
+**Found on their own:** **Find Devices** (`F5`) asks the network for LIFX lights. Every light that answers appears on the **LIFX** page, with the name from the LIFX app.
 
-**By hand:** click **Add**, choose **LIFX** as device type (or leave *Detect the device type automatically* ticked) and enter the IP address of the light.
+**By hand:** click **Add LIFX…** on the LIFX page (**Add System › LIFX** if there is none yet) and enter the IP address of the light.
 
 AmbiBack PC finds a light again by its MAC address, also under a new address.
 
@@ -31,14 +31,14 @@ For a strip AmbiBack PC suggests a layout from its zone count. Lights with a gri
 
 ## Start and stop
 
-1. Click **Use** on the monitor card and tick the LIFX lights in the device list.
+1. Click **Use** on the monitor card. On the **LIFX** page select the light and choose the monitor under **Monitor**.
 2. Click **Start**.
 
 AmbiBack PC switches the light on. When it stops, the light goes back to the color and on/off state it had before.
 
 ## Settings
 
-All sliders on the [*Colors* and *Device* tabs](settings.md) work for LIFX:
+In *Expert* all sliders on the [*Colors* and *Device* tabs](settings.md) work for LIFX:
 
 - **Frames per second**: 20, which is also the most LIFX allows per light.
 - **Smoothing**: 100 ms by default. The light also fades to every new color within one frame.

@@ -20,6 +20,7 @@ namespace AmbiBack
 
         /// <summary>Type chosen in the menu: preselected, and the automatic detection is off.</summary>
         public DeviceType? PresetType;
+        public string PresetName;
 
         public frmAddDevice()
         {
@@ -382,6 +383,7 @@ namespace AmbiBack
                     if (item.ID == (int)PresetType.Value)
                         cbDeviceType.SelectedItem = item;
                 chkAutoDiscover.Checked = false;
+                ApplyPreset();
             }
 
             this.chkAutoDiscover_CheckedChanged(sender, e); 
