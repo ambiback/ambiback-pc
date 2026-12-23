@@ -43,7 +43,28 @@ namespace AmbiBack
         {
             if (!lampView || !AmbiBackRunning || !MonitorEnabled) return;
             var regions = new List<LampRegion>();
-            foreach (CDevice d in m_aDevices) d.AddLampRegions(regions);
+            foreach (CDevice d in m_aDevices)
+            {
+                ScreenSpan span = d.Frame as ScreenSpan;
+                if (span == null)
+                {
+                    d.AddLampRegions(regions);
+                    continue;
+                }
+                // On a picture of several monitors: the part of this one
+                var joined = new List<LampRegion>();
+                d.AddLampRegions(joined);
+                float w = span.Width, h = span.Height;
+                foreach (ScreenPart p in span.Parts)
+                    if (p.Key == ScreenKey)
+                        foreach (LampRegion r in joined)
+                            regions.Add(new LampRegion
+                            {
+                                Area = new RectangleF((r.Area.X * w - p.Area.X) / p.Area.Width, (r.Area.Y * h - p.Area.Y) / p.Area.Height,
+                                    r.Area.Width * w / p.Area.Width, r.Area.Height * h / p.Area.Height),
+                                Color = r.Color,
+                            });
+            }
 
             Rectangle pic = monPreview.Bounds;
             int gap = DialogStyle.Px(this, 5), size = DialogStyle.Px(this, 10);

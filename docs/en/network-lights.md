@@ -52,7 +52,7 @@ Every light is recognized again later by its MAC address, serial number or devic
 
 1. Click **Use** on the card of the monitor the light belongs to. The card shows a live preview.
 2. Select the light on the page of its system (click its name).
-3. Choose the monitor under **Monitor**. The tabs below show the settings of the light.
+3. Choose the monitor under **Monitor**, or [several together](main-window.md#several-monitors-together). The tabs below show the settings of the light.
 
 ## Step 4: Choose the mode
 
@@ -88,7 +88,7 @@ In a strip mode the light runs around the screen. The monitor card shows the lay
 
 For WLED, OpenRGB and LIFX strips AmbiBack PC suggests a layout from the LED count the light reports. For Govee set the counts so that the total matches the segments of your light.
 
-**Nanoleaf** has no strip layout: every panel takes its place from the layout in the Nanoleaf app. In one-color modes the monitor card shows no layout either.
+**Nanoleaf** has no strip layout: every panel takes its place from the layout in the Nanoleaf app. In one-color modes the monitor cards show, in *Expert*, the [screen areas](main-window.md#several-monitors-together) the light follows instead.
 
 ## Step 6: Start and fine-tune
 

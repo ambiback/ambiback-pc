@@ -23,7 +23,7 @@ namespace AmbiBack
         private int pendingToggles;
 
         /// <summary>Monitor a lamp had before it was switched off, by device id; stored with the other settings.</summary>
-        private readonly Dictionary<string, int> lastMonitors = new Dictionary<string, int>();
+        private readonly Dictionary<string, string> lastMonitors = new Dictionary<string, string>();
 
         private class BufferedListView : ListView
         {
@@ -193,19 +193,20 @@ namespace AmbiBack
             }
             if (!on)
             {
-                AmbiMonitor current = MonitorOf(device);
-                if (current != null) lastMonitors[device.GetDeviceID()] = current.ScreenNumber;
-                AssignMonitor(device, null);
+                List<AmbiMonitor> current = MonitorsOf(device);
+                if (current.Count > 0) lastMonitors[device.GetDeviceID()] = string.Join(",", current.ConvertAll(m => m.ScreenKey));
+                AssignMonitors(device, new List<AmbiMonitor>());
                 return;
             }
             List<AmbiMonitor> monitors = GetMonitors();
-            AmbiMonitor target = null;
-            if (lastMonitors.TryGetValue(device.GetDeviceID(), out int screen))
-                target = monitors.Find(m => m.ScreenNumber == screen);
-            target = target ?? selectedAmbiScreen ?? (monitors.Count > 0 ? monitors[0] : null);
-            if (target == null) return;
+            var target = new List<AmbiMonitor>();
+            if (lastMonitors.TryGetValue(device.GetDeviceID(), out string screens))
+                target = monitors.FindAll(m => Array.IndexOf(screens.Split(','), m.ScreenKey.ToString()) >= 0);
+            if (target.Count == 0 && (selectedAmbiScreen != null || monitors.Count > 0))
+                target.Add(selectedAmbiScreen ?? monitors[0]);
+            if (target.Count == 0) return;
             lastMonitors.Remove(device.GetDeviceID());
-            AssignMonitor(device, target);
+            AssignMonitors(device, target);
         }
 
         private void LoadLastMonitors()
@@ -215,8 +216,7 @@ namespace AmbiBack
             foreach (string line in stored)
             {
                 int at = line.LastIndexOf('=');
-                if (at > 0 && int.TryParse(line.Substring(at + 1), out int screen))
-                    lastMonitors[line.Substring(0, at)] = screen;
+                if (at > 0) lastMonitors[line.Substring(0, at)] = line.Substring(at + 1);
             }
         }
 

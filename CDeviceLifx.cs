@@ -80,6 +80,7 @@ namespace AmbiBack
         /// <summary>Modes only for multizone lights; a bulb always shows one color.</summary>
         public override string[] ModeTextKeys { get { return IsMultizone ? new[] { "lifx_mode_zones", "lifx_mode_single" } : null; } }
         public override bool UsesStripLayout { get { return IsMultizone && this.Mode == ModeStrip; } }
+        public override bool OneColor { get { return !UsesStripLayout; } }
 
         public override void InitClass()
         {

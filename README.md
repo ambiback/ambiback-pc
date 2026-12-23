@@ -42,7 +42,7 @@ The [user guide](docs/user-guide.md) covers:
 
 ## Features
 
-- Screen capture through DirectX with live preview, for one or several monitors
+- Screen capture through DirectX with live preview, for one or several monitors; lamps and LED strips can also follow several monitors together
 - AmbiBack controllers over Wi-Fi (UDP or TCP) or USB, found on their own on the local network
 - WLED and other DDP receivers (ESPHome, Hyperion, ESPixelStick …) at up to 60 fps, WLED found over mDNS
 - Govee lights over the Govee LAN API, without cloud or account: segment colors on models with DreamView, one color on any model

@@ -52,7 +52,7 @@ Jede Leuchte wird später an ihrer MAC-Adresse, Seriennummer oder Geräte-ID wie
 
 1. Klicke auf der Karte des Monitors, zu dem die Leuchte gehört, auf **Verwenden**. Die Karte zeigt eine Live-Vorschau.
 2. Wähle die Leuchte auf der Seite ihres Systems aus (Klick auf ihren Namen).
-3. Stelle bei **Monitor** den Monitor ein. Die Reiter darunter zeigen die Einstellungen der Leuchte.
+3. Stelle bei **Monitor** den Monitor ein, oder [mehrere zusammen](main-window.md#mehrere-monitore-zusammen). Die Reiter darunter zeigen die Einstellungen der Leuchte.
 
 ## Schritt 4: Modus wählen
 
@@ -88,7 +88,7 @@ In einem Streifen-Modus läuft die Leuchte um den Bildschirm. Die Monitor-Karte 
 
 Bei WLED, OpenRGB und LIFX-Streifen schlägt AmbiBack PC aus der gemeldeten LED-Zahl eine Anordnung vor. Bei Govee stellst du die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt.
 
-**Nanoleaf** hat keine Streifen-Anordnung: Jedes Panel nimmt seine Stelle aus der Anordnung in der Nanoleaf-App. In Einfarb-Modi zeigt die Monitor-Karte ebenfalls keine Anordnung.
+**Nanoleaf** hat keine Streifen-Anordnung: Jedes Panel nimmt seine Stelle aus der Anordnung in der Nanoleaf-App. In Einfarb-Modi zeigen die Monitor-Karten in *Experte* stattdessen die [Bildbereiche](main-window.md#mehrere-monitore-zusammen), denen die Leuchte folgt.
 
 ## Schritt 6: Starten und feinjustieren
 

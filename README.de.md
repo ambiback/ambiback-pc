@@ -42,7 +42,7 @@ Das [Benutzerhandbuch](docs/benutzerhandbuch.md) enthält:
 
 ## Funktionen
 
-- Bildschirmaufnahme über DirectX mit Live-Vorschau, für einen oder mehrere Monitore
+- Bildschirmaufnahme über DirectX mit Live-Vorschau, für einen oder mehrere Monitore; Lampen und LED-Streifen können auch mehreren Monitoren zusammen folgen
 - AmbiBack-Controller über WLAN (UDP oder TCP) oder USB, automatisch im lokalen Netzwerk gefunden
 - WLED und andere DDP-Empfänger (ESPHome, Hyperion, ESPixelStick …) mit bis zu 60 fps, WLED-Suche per mDNS
 - Govee-Leuchten über die Govee-LAN-API, ohne Cloud und Konto: Segmentfarben bei Modellen mit DreamView, eine Farbe bei jedem Modell

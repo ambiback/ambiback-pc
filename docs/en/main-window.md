@@ -45,7 +45,7 @@ Each system has a page of its own:
 
 - **At the top** are the commands of the system: add a device, find devices, and the guide.
 - **The list** shows the devices of this system with monitor and status (green dot = online, blue dot = connected over USB). Right-click a device for more commands.
-- **Monitor** below the list links the selected device to a monitor, or to none.
+- **Monitor** below the list links the selected device to a monitor, to [several together](#several-monitors-together), or to none.
 - **The tabs** below hold the settings of the device (see [Settings](settings.md)).
 
 **Add System** at the bottom of the sidebar shows the systems you do not use yet. Choose one and AmbiBack shows the steps to set it up:
@@ -64,13 +64,26 @@ There is one card per connected monitor with a live preview and its state (e.g. 
 | **Start** | Starts the ambient light for all devices linked to this monitor. |
 | **Stop** | Stops them. Hue lights are switched off. |
 
-**Linking devices:** open the page of the system, select the device and choose its **Monitor**. In *Expert* you can also click a monitor card (it gets a blue border) and tick its devices on the *Light* page. A device is linked to one monitor; a monitor can feed several devices.
+**Linking devices:** open the page of the system, select the device and choose its **Monitor**. In *Expert* you can also click a monitor card (it gets a blue border) and tick its devices on the *Light* page. A monitor can feed several devices, and a device can follow [several monitors together](#several-monitors-together).
 
 **Choosing screen areas:** select a device on the page of its system. The card of its monitor then shows which parts of the picture it reads:
 
 - **AmbiBack controller:** the number of LEDs *vertical* and *horizontal*, and with the boxes in the corners where the LED strip starts and in which direction it runs (the arrows show the path).
 - **Hue light:** twelve sectors along the screen edge (three each on the right, top, left and bottom). Ticked sectors are averaged, so a light to the left of the monitor gets the left sectors. The easiest way is the [Choose Lights](philips-hue.md#step-2-choose-lights) assistant.
 - **Hue entertainment area:** no sectors; the areas follow the positions of the lights in the area (see [Entertainment areas from the Hue app](philips-hue.md#entertainment-areas-from-the-hue-app)).
+
+### Several monitors together
+
+With more than one monitor, **Monitor** also offers combinations such as *Monitor 1 + 2*:
+
+- **LED strips and Nanoleaf panels** treat the monitors as one large picture, arranged as in the Windows display settings. The strip runs around the outside of all of them; set the LED counts per side for all monitors together.
+- **Lamps with one color** show the average of the edges of both monitors, a Hue light that of its sectors on each monitor.
+
+In *Expert* you choose the screen areas of a lamp with one color (Hue, LIFX, and Govee, Nanoleaf and OpenRGB in a one-color mode) one by one: select the lamp and click the fields on the cards, also on several cards. A lamp can follow the left side of monitor 1 and the right side of monitor 2, for example. It shows the average of all ticked fields.
+
+![A lamp with screen areas on two monitors](../images/multi_monitor_en.png)
+
+The device glows while at least one of its monitors runs. For a lamp only that one counts then; a strip stays dark on the side of the stopped monitor.
 
 When a monitor turns off (power saving), AmbiBack pauses and switches Hue lights off.
 

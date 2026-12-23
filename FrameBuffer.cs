@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
@@ -16,12 +17,34 @@ namespace AmbiBack
         public readonly object Sync = new object();
 
         /// <summary>Pixels, 4 bytes per pixel (B, G, R, A), rows of Width * 4 bytes without padding.</summary>
-        public byte[] Pixels { get; private set; }
-        public int Width { get; private set; }
-        public int Height { get; private set; }
+        public byte[] Pixels { get; protected set; }
+        public int Width { get; protected set; }
+        public int Height { get; protected set; }
 
         /// <summary>Incremented with every new frame; readers can skip work when it did not change.</summary>
-        public long FrameNumber { get; private set; }
+        public long FrameNumber { get; protected set; }
+
+        /// <summary>Number that names the monitor in the settings (<see cref="AmbiMonitor.ScreenKey"/>).</summary>
+        public int Key { get; set; }
+        /// <summary>Place and size of the monitor on the Windows desktop; empty until it is known.</summary>
+        public Rectangle Desktop { get; set; }
+        /// <summary>Whether the light runs on this monitor; null counts as yes.</summary>
+        public Func<bool> Running { get; set; }
+        public bool IsRunning { get { return Running == null || Running(); } }
+
+        /// <summary>The monitors in this picture: one, or several in a <see cref="ScreenSpan"/>.</summary>
+        public virtual IList<ScreenPart> Parts
+        {
+            get { return new[] { new ScreenPart { Key = Key, Area = new Rectangle(0, 0, Width, Height), Active = true } }; }
+        }
+        /// <summary>Incremented when <see cref="Parts"/> change without a change of the size.</summary>
+        public int Layout { get; protected set; }
+        /// <summary>How many monitors are side by side and one above the other: the depth of the scan regions belongs to one.</summary>
+        public float Columns { get; protected set; } = 1;
+        public float Rows { get; protected set; } = 1;
+
+        /// <summary>Brings the picture up to date; a single monitor is written by its capture.</summary>
+        public virtual void Refresh() { }
 
         // UTC ticks since when the capture delivers no frames because of an error; 0 = capturing.
         // A static screen also delivers no new frames, so FrameNumber alone cannot tell the two apart.
@@ -40,7 +63,7 @@ namespace AmbiBack
         /// True when the capture has been interrupted for at least minMs. The frame in the buffer is
         /// stale then: devices should not keep showing it (e.g. the colors of the logon screen).
         /// </summary>
-        public bool IsCaptureInterrupted(int minMs = 3000)
+        public virtual bool IsCaptureInterrupted(int minMs = 3000)
         {
             long since = Interlocked.Read(ref captureLostSince);
             return since != 0 && (DateTime.UtcNow.Ticks - since) >= minMs * TimeSpan.TicksPerMillisecond;

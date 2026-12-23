@@ -79,6 +79,7 @@ namespace AmbiBack
         protected override byte DefaultFramesPerSecond { get { return 30; } }
         public override string[] ModeTextKeys { get { return new[] { "openrgb_mode_strip", "openrgb_mode_single" }; } }
         public override bool UsesStripLayout { get { return this.Mode == ModeStrip; } }
+        public override bool OneColor { get { return !UsesStripLayout; } }
 
         protected override void WriteStripXml(XmlWriter writer)
         {

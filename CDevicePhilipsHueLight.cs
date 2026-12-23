@@ -121,6 +121,7 @@ namespace AmbiBack
                 this.WriteXmlElement(writer, "FrameDelay", this.FrameDelay);
                 this.WriteXmlElement(writer, "ValueGainPercent", this.ValueGainPercent);
                 this.WriteXmlElement(writer, "InGroup", this.InGroup);
+                this.WriteAreas(writer);
             }
             catch (Exception ex)
             {
@@ -154,6 +155,7 @@ namespace AmbiBack
                     this.ValueGainPercent = 100;
                 if (reader.IsStartElement("InGroup"))
                     this.InGroup = this.ReadXmlElementAsBool(reader, "InGroup");
+                this.ReadAreas(reader);
 
                 // Settings from the HTTP times (5 to 10 fps) are too slow for streaming
                 if (this.FramesPerSecond < 15 || this.FramesPerSecond > this.MaxFramesPerSecond)
@@ -196,6 +198,7 @@ namespace AmbiBack
             this.HueModelID = myDevCopyFrom.HueModelID;
             this.ScreenSectors = myDevCopyFrom.ScreenSectors;
             this.InGroup = myDevCopyFrom.InGroup;
+            this.Areas = myDevCopyFrom.Areas;
 
             this.FramesPerSecond = myDevCopyFrom.FramesPerSecond;
             this.InnerSizePercent = myDevCopyFrom.InnerSizePercent;
@@ -242,17 +245,18 @@ namespace AmbiBack
         {
         }
 
-        /// <summary>Screen rectangles of the selected sectors for a frame of this size.</summary>
-        public List<Rectangle> SelectedSectorRectangles(int width, int height)
+        /// <summary>
+        /// The areas of this lamp on the picture of the group: its own choice for each monitor, otherwise its sectors
+        /// on the whole picture.
+        /// </summary>
+        public ScreenAreas AreasOn(IList<ScreenPart> parts)
         {
-            var all = new Rectangle[(this.PixelHori * 2) + (this.PixelVert * 2)];
-            this.CalcRectangles(0, 0, width, height, 0, all);
-            var result = new List<Rectangle>();
-            for (int i = 0; ScreenSectors != null && i < all.Length && i < ScreenSectors.Length; i++)
-                if (ScreenSectors[i] == 1)
-                    result.Add(all[i]);
-            return result;
+            ScreenAreas own = this.Areas;
+            return own.IsOn(parts) ? own : ScreenAreas.FromJoined(ScreenAreas.ToMask(ScreenSectors), parts);
         }
+
+        /// <summary>The sectors that give the position of the lamp in the area on the bridge.</summary>
+        public byte[] PositionSectors { get { return Areas.Union == 0 ? ScreenSectors : ScreenAreas.ToSectors(Areas.Union); } }
         #endregion
 
         #region public functions

@@ -21,6 +21,7 @@ Unterstützte Leuchten:
 
 Mehrere Monitore:
 • Jeder Monitor mit Live-Vorschau und eigenen Leuchten
+• Ein LED-Streifen um mehrere Monitore, eine Lampe mit Bildbereichen von mehreren
 • Für jede Leuchte einstellbar, welchen Bildbereich sie zeigt
 • Pausiert, wenn der Monitor ausgeht, und schaltet Hue-Lampen aus
 
@@ -36,7 +37,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ stellst du Helligkeit und Wirkung (ruhig, normal, lebhaft) für alle Lampen zusammen ein und schaltest einzelne Lampen an oder aus. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Deine Geräte und Einstellungen bleiben erhalten.
+**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ stellst du Helligkeit und Wirkung (ruhig, normal, lebhaft) für alle Lampen zusammen ein und schaltest einzelne Lampen an oder aus. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. Neu ist auch: Lampen und LED-Streifen können mehreren Monitoren zusammen folgen. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Deine Geräte und Einstellungen bleiben erhalten.
 
 ## English
 
@@ -59,6 +60,7 @@ Supported lights:
 
 Several monitors:
 • Each monitor with a live preview and its own lights
+• One LED strip around several monitors, one lamp with areas of several
 • Choose for each light which part of the picture it shows
 • Pauses when the monitor turns off, and switches Hue lights off
 
@@ -74,4 +76,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** The interface has a new structure. On the Light page you set brightness and look (calm, normal, vivid) for all lamps together and switch single lamps on or off. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Easy shows what you need, Expert shows every setting. Your devices and settings stay.
+**What's new in this version:** The interface has a new structure. On the Light page you set brightness and look (calm, normal, vivid) for all lamps together and switch single lamps on or off. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Also new: lamps and LED strips can follow several monitors together. Easy shows what you need, Expert shows every setting. Your devices and settings stay.

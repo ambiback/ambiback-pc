@@ -468,7 +468,9 @@ namespace AmbiBack
             int count = Math.Min(layout.Channels.Count, HueStreamMessage.MaxChannels);
 
             // Rebuild the rectangles now and then: the sectors can be changed while streaming
-            if (!bInitDone || pcRangeStart == null || pcRangeStart.Length != count || pcRectsAge.ElapsedMilliseconds > 500)
+            this.Frame?.Refresh();
+            if (!bInitDone || pcRangeStart == null || pcRangeStart.Length != count || pcRectsAge.ElapsedMilliseconds > 500
+                || this.Frame != scanFrame || this.Frame.Layout != iScanLayout)
             {
                 if (!WaitForFrame())
                     return 0;
@@ -527,12 +529,15 @@ namespace AmbiBack
             HuePcGroup.Layout layout = pcLayout;
             int count = layout == null ? 0 : Math.Min(layout.Channels.Count, HueStreamMessage.MaxChannels);
             var rects = new List<Rectangle>();
+            FrameBuffer frame = this.Frame;
+            IList<ScreenPart> parts = frame.Parts;
             pcRangeStart = new int[count];
             pcRangeCount = new int[count];
             for (int i = 0; i < count; i++)
             {
-                List<Rectangle> sectors = layout.Channels[i].Value.SelectedSectorRectangles(width, height);
-                if (sectors.Count == 0)
+                ScreenAreas areas = layout.Channels[i].Value.AreasOn(parts);
+                List<Rectangle> sectors = areas.Rectangles(parts, layout.Channels[i].Value.InnerSizePercent);
+                if (areas.Union == 0)
                 {
                     EntertainmentChannel ch = layout.Area.Channels.Find(c => c.ID == layout.Channels[i].Key) ?? new EntertainmentChannel();
                     sectors.Add(ScanRectangle(ch, width, height, this.InnerSizePercent));
@@ -559,6 +564,8 @@ namespace AmbiBack
             }
             this.iScanAreaWidth = width;
             this.iScanAreaHeight = height;
+            scanFrame = frame;
+            iScanLayout = frame.Layout;
             lColorsFrameNumber = -1;    // calculate the new rectangles on the next call
             pcRectsAge.Restart();
         }

@@ -21,7 +21,7 @@ namespace AmbiBack
         private DeviceFamily otherFamily;
 
         private Panel pnlSystem;
-        private Label lblSystemTitle, lblSystemInfo, lblSystemSteps, lblAssign;
+        private Label lblSystemTitle, lblSystemInfo, lblSystemSteps, lblAssign, lblAssignHint;
         private FlowLayoutPanel flSystemActions;
         private ListView lvSystem;
         private ComboBox cbAssign;
@@ -122,10 +122,11 @@ namespace AmbiBack
             lvSystem.DoubleClick += (s, e) => OpenDeviceSettings(SelectedDevice);
             lblAssign = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
             cbAssign = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            lblAssignHint = new Label { AutoSize = true, ForeColor = Theme.SecondaryText, Visible = false };
             cbAssign.SelectionChangeCommitted += (s, e) => AssignFromPage();
 
             pnlSystem = new Panel { BackColor = Theme.Card, Visible = false };
-            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, lblSystemSteps, flSystemActions, lvSystem, lblAssign, cbAssign });
+            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, lblSystemSteps, flSystemActions, lvSystem, lblAssign, cbAssign, lblAssignHint });
             tsConMain.ContentPanel.Controls.Add(pnlSystem);
 
             // The pages place these two themselves
@@ -300,7 +301,7 @@ namespace AmbiBack
         {
             if (device == null) return;
             AmbiMonitor mon = MonitorOf(device);
-            if (mon != null && mon != selectedAmbiScreen)
+            if (mon != null && (selectedAmbiScreen == null || !selectedAmbiScreen.GetDevices().Contains(device)))
                 AmbiScreen_Click(mon, EventArgs.Empty);
             SelectDevice(device);
         }
@@ -467,22 +468,29 @@ namespace AmbiBack
             return null;
         }
 
-        /// <summary>What a light follows, in words: a monitor, the PC group (single Hue lights) or nothing.</summary>
+        /// <summary>What a light follows, in words: monitors, the PC group (a Hue light whose group has no monitor yet) or nothing.</summary>
         private string FollowsText(CDevice device)
         {
-            if (device is CDevicePhilipsHueLight lamp)
-                return L.T(lamp.InGroup ? "follows_group" : "follows_none");
-            AmbiMonitor mon = MonitorOf(device);
-            return mon != null ? mon.Title : L.T("follows_none");
+            if (!LightIsOn(device)) return L.T("follows_none");
+            List<AmbiMonitor> monitors = FollowedMonitors(device);
+            return monitors.Count > 0 ? MonitorText(monitors) : L.T("follows_group");
         }
+
+        // What the entries of the monitor box stand for
+        private readonly List<List<AmbiMonitor>> assignChoices = new List<List<AmbiMonitor>>();
 
         private void FillAssign(CDevice device)
         {
-            var texts = new List<string>();
-            if (device is CDevicePhilipsHueLight)
-                texts.Add(L.T("follows_group"));
-            else
-                foreach (AmbiMonitor mon in GetMonitors()) texts.Add(mon.Title);
+            assignChoices.Clear();
+            assignChoices.AddRange(MonitorChoices());
+            List<string> texts = assignChoices.ConvertAll(MonitorText);
+            string follows = device != null ? FollowsText(device) : null;
+            if (device != null && LightIsOn(device) && !texts.Contains(follows))
+            {
+                assignChoices.Add(FollowedMonitors(device));   // three of four monitors, or the PC group without one
+                texts.Add(follows);
+            }
+            assignChoices.Add(new List<AmbiMonitor>());
             texts.Add(L.T("follows_none"));
 
             bool same = cbAssign.Items.Count == texts.Count;
@@ -493,29 +501,28 @@ namespace AmbiBack
                 cbAssign.Items.Clear();
                 cbAssign.Items.AddRange(texts.ToArray());
             }
-            int index = device != null ? texts.IndexOf(FollowsText(device)) : -1;
+            int index = follows != null ? texts.IndexOf(follows) : -1;
             if (cbAssign.SelectedIndex != index) cbAssign.SelectedIndex = index;
             cbAssign.Enabled = device != null;
+
+            string hint = HasAreas(device) ? L.T("assign_hint_areas")
+                : device != null && FollowedMonitors(device).Count > 1 && device is ILedStripLayout strip && strip.UsesStripLayout ? L.T("assign_hint_strip") : "";
+            if (lblAssignHint.Text != hint)
+            {
+                lblAssignHint.Text = hint;
+                LayoutPage();
+            }
         }
 
         private void AssignFromPage()
         {
             CDevice device = SelectedDevice;
             if (device == null || cbAssign.SelectedIndex < 0) return;
-            if (device is CDevicePhilipsHueLight)
-            {
-                // The checkbox in the list of all devices is the membership in the PC group
-                ListViewItem item = ListItemOf(device);
-                if (item != null) item.Checked = cbAssign.SelectedIndex == 0;
-            }
-            else
-            {
-                var monitors = GetMonitors();
-                AmbiMonitor mon = cbAssign.SelectedIndex < monitors.Count ? monitors[cbAssign.SelectedIndex] : null;
-                AssignMonitor(device, mon);
-                if (mon != null && mon != selectedAmbiScreen)
-                    AmbiScreen_Click(mon, EventArgs.Empty);
-            }
+            if (cbAssign.Text == FollowsText(device)) return;
+            List<AmbiMonitor> monitors = assignChoices[cbAssign.SelectedIndex];
+            AssignMonitors(device, monitors);
+            if (monitors.Count > 0 && !monitors.Contains(selectedAmbiScreen))
+                AmbiScreen_Click(monitors[0], EventArgs.Empty);
             RefreshSystemPage();
         }
 
@@ -603,6 +610,12 @@ namespace AmbiBack
                 lblAssign.SetBounds(left - Px(3), y, label, cbAssign.Height);
                 cbAssign.SetBounds(left + label, y, Math.Min(Px(260), w - label), cbAssign.Height);
                 y += cbAssign.Height + Px(12);
+                if (lblAssignHint.Text.Length > 0 && !setup)
+                {
+                    lblAssignHint.MaximumSize = new Size(w - label, 0);
+                    lblAssignHint.Location = new Point(left + label - Px(3), y - Px(6));
+                    y = lblAssignHint.Bottom + Px(8);
+                }
 
                 pnlSystem.SetBounds(0, 0, area.Width, setup ? area.Height : y);
                 tcMain.SetBounds(Px(8), y, area.Width - 2 * Px(8), Math.Max(0, area.Height - y - Px(4)));
@@ -614,6 +627,7 @@ namespace AmbiBack
             pnlSystem.Visible = system;
             tcMain.Visible = system && !setup;
             lblSystemSteps.Visible = setup;
+            lblAssignHint.Visible = system && !setup && lblAssignHint.Text.Length > 0;
             lvSystem.Visible = lblAssign.Visible = cbAssign.Visible = system && !setup;
         }
 

@@ -35,7 +35,7 @@ Der Assistent erscheint nach dem Verbinden und jederzeit über **Lampen auswähl
 
 1. **Lampen anhaken**, die mit dem Bildschirm leuchten sollen (höchstens 10, eine Grenze der Bridge).
 2. **Platz wählen**, an dem jede Lampe steht: *Links*, *Rechts*, *Oben*, *Unten* oder eine Ecke. *Automatisch* verteilt die Lampen links und rechts, dann oben und unten. Daraus ergeben sich die Bildbereiche, die jede Lampe auswertet.
-3. **Monitor wählen**, mit dem die Lampen leuchten.
+3. **Monitor wählen**, mit dem die Lampen leuchten, oder mehrere zusammen (z. B. *Monitor 1 + 2*). Dann gelten die Plätze für die Monitore als ein großes Bild: *Links* ist der linke Rand des linken Monitors.
 4. **Übernehmen**: AmbiBack legt den Bereich „AmbiBack PC <Rechnername>“ an oder passt ihn an und ordnet ihn dem Monitor zu. Läuft der Monitor schon, leuchten die Lampen sofort.
 
 ## Schritt 3: Starten
@@ -47,7 +47,7 @@ Achte darauf, dass auf der Monitor-Karte **Verwenden** eingeschaltet ist, und kl
 Nach dem Assistenten stehen auf der Seite **Philips Hue**:
 
 - **Philips Hue Entertainment „AmbiBack PC <Rechnername>“**: die Gruppe. **Nur sie wird einem Monitor zugeordnet und gestartet.** Sie streamt alle ihre Lampen gemeinsam.
-- **Philips Hue Colorlight**: die einzelnen Lampen. Bei **Monitor** steht für sie *PC-Gruppe* oder *Nicht zugeordnet*; der Haken auf der Seite *Licht* bewirkt dasselbe. Nimmst du eine Lampe hinein oder heraus, passt AmbiBack die Gruppe auf der Bridge an, auch während des Betriebs; herausgenommene Lampen gehen aus. Wählst du eine Lampe aus, kannst du ihre Sektoren auf der Monitor-Karte und in *Experte* eigene Farbregler einstellen.
+- **Philips Hue Colorlight**: die einzelnen Lampen. Bei **Monitor** wählst du für jede Lampe, welchem Monitor oder welchen Monitoren sie folgt, oder *Nicht zugeordnet*; die Gruppe wird automatisch allen Monitoren zugeordnet, die ihre Lampen brauchen. Der Haken auf der Seite *Licht* nimmt eine Lampe hinein oder heraus. Nimmst du eine Lampe hinein oder heraus, passt AmbiBack die Gruppe auf der Bridge an, auch während des Betriebs; herausgenommene Lampen gehen aus. Wählst du eine Lampe aus, kannst du ihre Sektoren auf der Monitor-Karte und in *Experte* eigene Farbregler einstellen.
 
 Einzelne Lampen senden nie selbst. Gehört keine Lampe dazu, zeigt die Gruppe *Keine Lampen in der Gruppe*.
 

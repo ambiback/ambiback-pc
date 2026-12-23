@@ -67,7 +67,7 @@ Other firewalls or security suites (e.g. from an antivirus) need the same except
 Yes, it captures the whole screen through DirectX. Content with copy protection (some streaming apps in a browser) can appear black to screen capture; the lights then stay dark for that window.
 
 **Can I use several monitors?**
-Yes. Each monitor has its own card; turn on **Use** and link the devices to it.
+Yes. Each monitor has its own card; turn on **Use** and link the devices to it. A lamp or LED strip can also follow [several monitors together](main-window.md#several-monitors-together).
 
 **Can I use AmbiBack controllers and Hue at the same time?**
 Yes. Link each to the monitor it belongs to and click **Start All**.

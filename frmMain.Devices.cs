@@ -242,21 +242,6 @@ namespace AmbiBack
             btnDelete_Click(this, EventArgs.Empty);
         }
 
-        /// <summary>A device streams for one monitor: assign it there, or take it from every monitor.</summary>
-        private void AssignMonitor(CDevice device, AmbiMonitor monitor)
-        {
-            if (monitor != null)
-                AssignDeviceToMonitor(device, monitor);
-            else
-            {
-                DetachDeviceFromMonitors(device);
-                foreach (ListViewItem item in LVDevices.Items)
-                    if (item.Tag == device && item.Checked)
-                        item.Checked = false;
-            }
-            UpdateDeviceSummary();
-        }
-
         /// <summary>LED strips that know their LED count: spread the LEDs over the screen edges again.</summary>
         private static bool CanSuggestLayout(CDevice device)
         {
@@ -369,22 +354,20 @@ namespace AmbiBack
                 items.Add(new ToolStripMenuItem(action.Text, Glyph(action.Glyph), (s, e) => action.Run()));
             }
 
-            // Single Hue lights stream through the PC group (checkbox in the list), not through a monitor
-            var monitors = GetMonitors();
-            if (!(device is CDevicePhilipsHueLight) && monitors.Count > 0)
+            List<List<AmbiMonitor>> choices = MonitorChoices();
+            if (choices.Count > 0)
             {
                 var monitorMenu = new ToolStripMenuItem(L.T("dev_monitor"));
                 monitorMenu.DropDown.Renderer = new FlatToolStripRenderer();
-                bool any = false;
-                foreach (AmbiMonitor mon in monitors)
+                string current = FollowsText(device);
+                foreach (List<AmbiMonitor> choice in choices)
                 {
-                    var m = mon;
-                    bool on = m.GetDevices().Contains(device);
-                    any |= on;
-                    monitorMenu.DropDownItems.Add(new ToolStripMenuItem(m.Title, null, (s, e) => AssignMonitor(device, m)) { Checked = on });
+                    var c = choice;
+                    string text = MonitorText(c);
+                    monitorMenu.DropDownItems.Add(new ToolStripMenuItem(text, null, (s, e) => AssignMonitors(device, c)) { Checked = text == current });
                 }
                 monitorMenu.DropDownItems.Add(new ToolStripSeparator());
-                monitorMenu.DropDownItems.Add(new ToolStripMenuItem(L.T("dev_monitor_none"), null, (s, e) => AssignMonitor(device, null)) { Checked = !any });
+                monitorMenu.DropDownItems.Add(new ToolStripMenuItem(L.T("dev_monitor_none"), null, (s, e) => AssignMonitors(device, new List<AmbiMonitor>())) { Checked = !LightIsOn(device) });
                 items.Add(new ToolStripSeparator());
                 items.Add(monitorMenu);
             }

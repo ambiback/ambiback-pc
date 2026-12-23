@@ -377,9 +377,12 @@ namespace AmbiBack
         private ListViewItem AddDeviceToListView(CDevice myDevice)
         {
             listUpdating++;
+            bool newGroup = myDevice is CDeviceHueEntertainment area && area.PcGroup && !LVDevices.Items.ContainsKey(myDevice.GetDeviceID());
             try
             {
-                return AddDeviceToListViewCore(myDevice);
+                ListViewItem item = AddDeviceToListViewCore(myDevice);
+                if (newGroup) HueGroupAdded();
+                return item;
             }
             finally
             {
@@ -841,9 +844,12 @@ namespace AmbiBack
                 foreach (Control myControl in panScreens.Controls)
                 {
                     AmbiMonitor myAmbiScreen = (AmbiMonitor)myControl;
-                    if (szAmbiScreens.Count > myAmbiScreen.ScreenNumber && szAmbiScreens[myAmbiScreen.ScreenNumber] != null)
+                    // By graphics card and number: the monitors of all cards are saved one after the other
+                    string szScreen = "Device=" + myAmbiScreen.Device + "\nScreenNumber=" + myAmbiScreen.ScreenNumber + "\n";
+                    string szStored = szAmbiScreens.Cast<string>().FirstOrDefault(s => s != null && s.StartsWith(szScreen));
+                    if (szStored != null)
                     {
-                        string[] szSettings = szAmbiScreens[myAmbiScreen.ScreenNumber].Split('\n');
+                        string[] szSettings = szStored.Split('\n');
                         foreach (string szSettingLine in szSettings)
                         {
                             string[] szConfigSetting = szSettingLine.Split('=');
@@ -2069,6 +2075,7 @@ namespace AmbiBack
                 {
                     hueLight.InGroup = e.Item.Checked;
                     AmbiBack.PhilipsHue.HuePcGroup.MembershipChanged();
+                    HueMembersChanged();
                 }
                 return;
             }
@@ -2077,26 +2084,14 @@ namespace AmbiBack
             {
                 CDevice selectedDevice = (CDevice)e.Item.Tag;
 
-                if (e.Item.Checked && !selectedAmbiScreen.GetDevices().Contains(e.Item.Tag))
+                // The checkboxes belong to the selected monitor; checked for several monitors, a device follows them together
+                List<AmbiMonitor> monitors = MonitorsOf(selectedDevice);
+                if (e.Item.Checked != monitors.Contains(selectedAmbiScreen))
                 {
-                    // Add device to AmbiScreen
-                    selectedAmbiScreen.AddDevice((CDevice)e.Item.Tag);
-
-                    // Start thread if AmbiScreen running
-                    if (selectedAmbiScreen.MonitorEnabled && selectedAmbiScreen.AmbiBackRunning)
-                        selectedDevice.StartThread();
+                    if (e.Item.Checked) monitors.Add(selectedAmbiScreen);
+                    else monitors.Remove(selectedAmbiScreen);
+                    AssignMonitors(selectedDevice, monitors);
                 }
-                if (!e.Item.Checked && selectedAmbiScreen.GetDevices().Contains(e.Item.Tag))
-                {
-                    // Remove device from to AmbiScreen
-                    selectedAmbiScreen.RemoveDevice((CDevice)e.Item.Tag);
-
-                    // Start thread if AmbiScreen running
-                    if (selectedAmbiScreen.MonitorEnabled && selectedAmbiScreen.AmbiBackRunning)
-                        selectedDevice.AbortThread();
-
-                }
-
             }
         }
 

@@ -186,7 +186,7 @@ namespace AmbiBack.PhilipsHue
                         pending.Add("more than " + MaxLights + " lights, \"" + device.GetDeviceName() + "\" skipped");
                         continue;
                     }
-                    chosen.Add(new KeyValuePair<StreamingLight, EntertainmentChannel>(light, PositionFromSectors(device.ScreenSectors)));
+                    chosen.Add(new KeyValuePair<StreamingLight, EntertainmentChannel>(light, PositionFromSectors(device.PositionSectors)));
                     deviceByService[light.ServiceID] = device;
                 }
                 if (chosen.Count == 0)
