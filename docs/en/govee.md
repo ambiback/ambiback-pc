@@ -6,6 +6,40 @@
 
 AmbiBack PC can drive Govee Wi-Fi lights (LED strips, light bars, TV backlights, floor lamps) over the **Govee LAN API**, directly on your network, without the Govee cloud and without an account. Only if you want the names from the Govee app (see below), AmbiBack PC asks the Govee cloud for them with your API key.
 
+## Suitable models
+
+The best lights for AmbiBack PC are those that show several colors at once in [*Segments*](#choose-the-mode) mode. These models are on Govee's [list of devices with LAN Control](https://app-h5.govee.com/user-manual/wlan-guide) and are marked in [Govee's product data](https://github.com/fu-raz/signalrgb-govee-direct-connect) (as of September 2025) for the protocol behind the *Segments* mode:
+
+> **Only the H619A has been tested so far.** For the other models this data suggests that the *Segments* mode works, but nobody has checked it.
+
+| Picture | Model | Light | Amazon.de |
+| --- | --- | --- | --- |
+| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 5 m" width="120"> | H619A | RGBIC Pro LED strip, 5 m | [View](https://www.amazon.de/dp/B09BN2PSR8?tag=ambiback-21) |
+| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 10 m" width="120"> | H619C | RGBIC Pro LED strip, 10 m | [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
+| <img src="../images/govee_model_h619.jpg" alt="RGBIC Pro LED strip, 2 × 10 m" width="120"> | H619E | RGBIC Pro LED strip, 2 × 10 m | [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| <img src="../images/govee_model_h61f5.jpg" alt="Strip Light 2 Pro, 5 m" width="120"> | H61F5 | Strip Light 2 Pro, 5 m | [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
+| <img src="../images/govee_model_h61b.jpg" alt="RGBIC LED strip with cover, 3 m" width="120"> | H61B3 | RGBIC LED strip with cover, 3 m | [View](https://www.amazon.de/dp/B0D5R7KDM1?tag=ambiback-21) |
+| <img src="../images/govee_model_h61b.jpg" alt="RGBIC LED strip with cover, 10 m" width="120"> | H61B6 | RGBIC LED strip with cover, 10 m | [View](https://www.amazon.de/dp/B0D5R5638S?tag=ambiback-21) |
+| <img src="../images/govee_model_h61d.jpg" alt="Neon Rope Light 2, 3 m" width="120"> | H61D3 | Neon Rope Light 2, 3 m | [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
+| <img src="../images/govee_model_h61d.jpg" alt="Neon Rope Light 2, 5 m" width="120"> | H61D5 | Neon Rope Light 2, 5 m | [View](https://www.amazon.de/dp/B0CQRBC3Y2?tag=ambiback-21) |
+| <img src="../images/govee_model_h61c3.jpg" alt="RGBIC neon rope light for desks, 3 m" width="120"> | H61C3 | RGBIC neon rope light for desks, 3 m | [View](https://www.amazon.de/dp/B0BXW6P739?tag=ambiback-21) |
+| <img src="../images/govee_model_h6047.jpg" alt="RGBIC gaming light bars with smart controller" width="120"> | H6047 | RGBIC gaming light bars with smart controller | [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
+| <img src="../images/govee_model_h60b0.jpg" alt="Uplighter floor lamp" width="120"> | H60B0 | Uplighter floor lamp | [View](https://www.amazon.de/dp/B0F1CS4VC2?tag=ambiback-21) |
+| <img src="../images/govee_model_h6022.jpg" alt="Table Lamp 2" width="120"> | H6022 | Table Lamp 2 | [View](https://www.amazon.de/dp/B0D87LPS7T?tag=ambiback-21) |
+| <img src="../images/govee_model_h6020.jpg" alt="Table Lamp 2 Pro x Sound by JBL" width="120"> | H6020 | Table Lamp 2 Pro x Sound by JBL | [View](https://www.amazon.de/dp/B0F3DC8393?tag=ambiback-21) |
+| <img src="../images/govee_model_h60a4.jpg" alt="Square ceiling light, 30 cm" width="120"> | H60A4 | Square ceiling light, 30 cm | [View](https://www.amazon.de/dp/B0DZ6MYTZX?tag=ambiback-21) |
+| <img src="../images/govee_model_h7025.jpg" alt="Outdoor clear bulb string lights, 15 m" width="120"> | H7025 | Outdoor clear bulb string lights, 15 m | [View](https://www.amazon.de/dp/B0DXVLVF4F?tag=ambiback-21) |
+| <img src="../images/govee_model_h7093.jpg" alt="Outdoor Spotlights 2, 2-pack" width="120"> | H7093 | Outdoor Spotlights 2, 2-pack | [View](https://www.amazon.de/dp/B0DXZW298N?tag=ambiback-21) |
+| <img src="../images/govee_model_h7094.jpg" alt="Outdoor Spotlights 2, 4-pack" width="120"> | H7094 | Outdoor Spotlights 2, 4-pack | [View](https://www.amazon.de/dp/B0DXZWNF4J?tag=ambiback-21) |
+| <img src="../images/govee_model_h7057.jpg" alt="Outdoor Flood Lights 2, 4-pack" width="120"> | H7057 | Outdoor Flood Lights 2, 4-pack | [View](https://www.amazon.de/dp/B0DG2RFDH7?tag=ambiback-21) |
+| <img src="../images/govee_model_h7076.jpg" alt="Outdoor UpDown wall light" width="120"> | H7076 | Outdoor UpDown wall light | [View](https://www.amazon.de/dp/B0F8B32Q5F?tag=ambiback-21) |
+
+Compare the model number in the product details before you buy: lights with almost the same name can differ. The list is not complete; other models with LAN Control work at least in *Single color* mode.
+
+*The pictures were generated with AI from Govee's product photos and show the type of light; details and length can differ.*
+
+*The Amazon links are affiliate links. As an Amazon Associate I earn from qualifying purchases.*
+
 ## Before you start: switch on LAN Control
 
 The LAN API is off by default. Without it AmbiBack PC cannot find or control the light.
