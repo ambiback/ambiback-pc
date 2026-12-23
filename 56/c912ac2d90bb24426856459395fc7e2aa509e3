@@ -1,0 +1,96 @@
+docs/de/main-window.md
+  s_aa049a65763d2d::t_e287ec2473677b 7,14-15,17,20,22,24,26-30,32,34-36,38-53,59,67,69
+docs/en/lifx.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,34,41
+docs/en/main-window.md
+  s_aa049a65763d2d::t_e287ec2473677b 7,14-15,17,20,22,24,26-30,32,34-36,38-53,59,67,69
+docs/de/openrgb.md
+  s_aa049a65763d2d::t_e287ec2473677b 19,21,27,40,49
+docs/store/listing.md
+  s_aa049a65763d2d::t_e287ec2473677b 27-31,39,65-69,77
+docs/store/README.md
+  s_aa049a65763d2d::t_e287ec2473677b 53
+frmAddDevice.cs
+  s_aa049a65763d2d::t_e84c8b443b9eed 23,386
+docs/de/nanoleaf.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,19,23,37,44
+  s_aa049a65763d2d::t_ae20cd9f067051 69
+docs/en/ambiback-devices.md
+  s_aa049a65763d2d::t_e287ec2473677b 21,27,39-41,48,56
+docs/en/wled.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,19,27-28,37,62
+docs/de/network-lights.md
+  s_aa049a65763d2d::t_e287ec2473677b 38,40,42,44-47,54-55,97
+docs/de/ambiback-devices.md
+  s_aa049a65763d2d::t_e287ec2473677b 21,27,39-41,48,56
+frmMain.Devices.cs
+  s_aa049a65763d2d::t_e84c8b443b9eed 133,135,148-153
+  s_aa049a65763d2d::t_d5aaffd362e6a2 220-224
+docs/en/troubleshooting.md
+  s_aa049a65763d2d::t_e287ec2473677b 57
+FormStyles.cs
+  s_aa049a65763d2d::t_e84c8b443b9eed 98-113
+Properties/AssemblyInfo.cs
+  s_aa049a65763d2d::t_824d42640c5520 36-37
+README.md
+  s_aa049a65763d2d::t_e287ec2473677b 25-26,53-54
+docs/de/settings.md
+  s_aa049a65763d2d::t_e287ec2473677b 7,11-12,23-24,35
+Localization.cs
+  s_aa049a65763d2d::t_824d42640c5520 118,569
+  s_aa049a65763d2d::t_e84c8b443b9eed 115-117,119-123,147,282-286,566-568,570,572-574,597,727-731
+  s_aa049a65763d2d::t_fdb89496f97d6d 571
+docs/en/network-lights.md
+  s_aa049a65763d2d::t_e287ec2473677b 38,40,42,44-47,54-55,97
+docs/en/settings.md
+  s_aa049a65763d2d::t_e287ec2473677b 7,11-12,23-24,35
+docs/de/lifx.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,34,41
+docs/en/philips-hue.md
+  s_aa049a65763d2d::t_e287ec2473677b 15,47,50,52
+docs/en/govee.md
+  s_aa049a65763d2d::t_e287ec2473677b 80,82,91,105,121-122,129
+AGENTS.md
+  s_aa049a65763d2d::t_e287ec2473677b 26-32
+docs/en/nanoleaf.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,19,23,37,44,69
+frmMain.Systems.cs
+  s_aa049a65763d2d::t_e84c8b443b9eed 24,30,85-89,102,128,246-255,259-260,263,277,324-329,331,334-335,343-347,351,353,366-372,522-540,550-552,555-556,567,589-593,607,615-617
+  s_aa049a65763d2d::t_fdb89496f97d6d 274,330,332-333,336-342
+docs/de/govee.md
+  s_aa049a65763d2d::t_e287ec2473677b 85,87,106,120,136-137,144
+docs/de/wled.md
+  s_aa049a65763d2d::t_e287ec2473677b 13,15,19,27-28,37,62
+docs/de/quick-start.md
+  s_aa049a65763d2d::t_e287ec2473677b 19,21-25,30-32,40-42
+README.de.md
+  s_aa049a65763d2d::t_e287ec2473677b 25-26,53-54
+docs/en/quick-start.md
+  s_aa049a65763d2d::t_e287ec2473677b 19,21-25,30-32,40-42
+docs/en/openrgb.md
+  s_aa049a65763d2d::t_e287ec2473677b 19,21,27,40,49
+docs/de/philips-hue.md
+  s_aa049a65763d2d::t_e287ec2473677b 15,47,50,52
+AmbiMonitor.cs
+  s_aa049a65763d2d::t_7e187b162f99ee 243-244,272
+docs/de/troubleshooting.md
+  s_aa049a65763d2d::t_0c71473035795c 57
+frmMain.cs
+  s_aa049a65763d2d::t_0dadf2d5d1167a 128,145-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56c912ac2d90bb24426856459395fc7e2aa509e3",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "unknown"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
