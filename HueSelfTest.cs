@@ -94,6 +94,7 @@ namespace AmbiBack.PhilipsHue
                 Test("Monitors: areas of a lamp", TestScreenAreas),
                 Test("Monitors: a stopped monitor is black", TestScreenSpan),
                 Test("Monitors: chosen areas in the settings", TestScreenAreasXml),
+                Test("Monitors: colors at the common edge", TestLampRegionsOnPart),
             };
 
             int failed = 0;
@@ -672,6 +673,25 @@ namespace AmbiBack.PhilipsHue
             True(columns == 2 && rows == 2, "corner");
             a = ScreenSpan.Arrange(new[] { Rectangle.Empty, Rectangle.Empty }, out columns, out rows);
             Equal(new Rectangle(480, 0, 480, 270), a[1]);
+        }
+
+        /// <summary>A lamp at the edge between two monitors is only drawn on the monitor it follows.</summary>
+        private static void TestLampRegionsOnPart()
+        {
+            // 960 x 270 picture of two monitors side by side, a lamp on the right edge of the first one
+            var joined = new List<LampRegion> { new LampRegion { Area = new RectangleF(0.45f, 0, 0.05f, 1), Color = Color.Lime } };
+            List<LampRegion> first = AmbiMonitor.OnPart(joined, new RectangleF(0, 0, 480, 270), 960, 270);
+            List<LampRegion> second = AmbiMonitor.OnPart(joined, new RectangleF(480, 0, 480, 270), 960, 270);
+            Equal(1, first.Count);
+            Equal(0, second.Count);
+            Equal(Color.Lime, AmbiMonitor.ColorAt(first, 0.97f, 0.5f));
+
+            // A region over both monitors is drawn on both, up to their edge
+            joined[0] = new LampRegion { Area = new RectangleF(0.4f, 0, 0.2f, 0.1f), Color = Color.Red };
+            Equal(1, AmbiMonitor.OnPart(joined, new RectangleF(0, 0, 480, 270), 960, 270).Count);
+            second = AmbiMonitor.OnPart(joined, new RectangleF(480, 0, 480, 270), 960, 270);
+            Equal(Color.Red, AmbiMonitor.ColorAt(second, 0.03f, 0.03f));
+            Equal(0f, second[0].Area.X);
         }
 
         private static void TestScreenAreas()

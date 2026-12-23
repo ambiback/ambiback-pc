@@ -57,13 +57,7 @@ namespace AmbiBack
                 float w = span.Width, h = span.Height;
                 foreach (ScreenPart p in span.Parts)
                     if (p.Key == ScreenKey)
-                        foreach (LampRegion r in joined)
-                            regions.Add(new LampRegion
-                            {
-                                Area = new RectangleF((r.Area.X * w - p.Area.X) / p.Area.Width, (r.Area.Y * h - p.Area.Y) / p.Area.Height,
-                                    r.Area.Width * w / p.Area.Width, r.Area.Height * h / p.Area.Height),
-                                Color = r.Color,
-                            });
+                        regions.AddRange(OnPart(joined, p.Area, w, h));
             }
 
             Rectangle pic = monPreview.Bounds;
@@ -82,6 +76,24 @@ namespace AmbiBack
                 DrawLamp(g, new Rectangle(pic.Left - gap - size, y0 + 1, size, y1 - y0 - 2), ColorAt(regions, 0.03f, y));
                 DrawLamp(g, new Rectangle(pic.Right + gap, y0 + 1, size, y1 - y0 - 2), ColorAt(regions, 0.97f, y));
             }
+        }
+
+        /// <summary>
+        /// The regions of a joined picture (w x h) on one of its monitors. Regions that only touch this monitor
+        /// at the common edge belong to its neighbor and are left out.
+        /// </summary>
+        internal static List<LampRegion> OnPart(List<LampRegion> joined, RectangleF part, float w, float h)
+        {
+            var result = new List<LampRegion>();
+            foreach (LampRegion r in joined)
+            {
+                var area = new RectangleF((r.Area.X * w - part.X) / part.Width, (r.Area.Y * h - part.Y) / part.Height,
+                    r.Area.Width * w / part.Width, r.Area.Height * h / part.Height);
+                RectangleF seen = RectangleF.Intersect(area, new RectangleF(0, 0, 1, 1));
+                if (seen.Width > 0.005f && seen.Height > 0.005f)
+                    result.Add(new LampRegion { Area = seen, Color = r.Color });
+            }
+            return result;
         }
 
         private static void DrawLamp(Graphics g, Rectangle r, Color c)
