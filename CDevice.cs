@@ -34,6 +34,9 @@ namespace AmbiBack
         // Latest frame of the monitor this device is linked to (set by AmbiMonitor)
         public FrameBuffer Frame = null;
 
+        /// <summary>The screen areas chosen for a lamp with one color; none: its usual areas.</summary>
+        public ScreenAreas Areas { get; set; } = ScreenAreas.None;
+
         /// <summary>
         /// True while the monitor capture has been interrupted for a few seconds (lock or logon screen,
         /// DXGI errors). The frame is stale then; streaming devices stop as with the monitor off, so the
@@ -47,6 +50,8 @@ namespace AmbiBack
         // Bitmap size the scan rectangles were calculated for; they are recalculated when it changes
         protected int iScanAreaWidth = 0;
         protected int iScanAreaHeight = 0;
+        protected FrameBuffer scanFrame = null;
+        protected int iScanLayout = 0;
 
         public bool GetAbortThread() { return bAbortThread; }
         public void SetAbortThread(bool bNew) { bAbortThread = bNew; }
@@ -90,6 +95,29 @@ namespace AmbiBack
         public string InternalDeviceID { get; set; } = null;
         public string InternalNetworkMAC { get; set; } = null;
         public bool DebugSupport { get; set; } = false; 
+
+        /// <summary>Common brightness and look, applied as the last step before sending; also keeps the shown colors.</summary>
+        public LightLook Look { get; } = new LightLook();
+
+        /// <summary>
+        /// Screen regions with the colors the lamps show, for the picture on the Light page. The device thread can
+        /// replace the arrays meanwhile, so only what fits together is used.
+        /// </summary>
+        public virtual void AddLampRegions(List<LampRegion> regions)
+        {
+            Rectangle[] areas = rectScanPixels;
+            int[] shown = Look.Shown;
+            if (areas == null) return;
+            for (int i = 0; i < areas.Length && i < shown.Length; i++)
+                AddLampRegion(regions, areas[i], shown[i]);
+        }
+
+        protected void AddLampRegion(List<LampRegion> regions, Rectangle area, int argb)
+        {
+            float w = iScanAreaWidth, h = iScanAreaHeight;
+            if (w <= 0 || h <= 0) return;
+            regions.Add(new LampRegion { Area = new RectangleF(area.X / w, area.Y / h, area.Width / w, area.Height / h), Color = Color.FromArgb(argb) });
+        }
 
         // Color Control Properties
         public byte ColorRedPercent { get; set; } = 100;
@@ -436,12 +464,17 @@ namespace AmbiBack
             FrameBuffer f = this.Frame;
             if (f == null || colors == null || aLeft == null)
                 return false;
+            f.Refresh();
             lock (f.Sync)
             {
-                if (f.Pixels == null || f.FrameNumber == lColorsFrameNumber)
+                // The device can change to another monitor or to several while it runs
+                bool other = f != scanFrame || f.Layout != iScanLayout;
+                if (f.Pixels == null || (f.FrameNumber == lColorsFrameNumber && !other))
                     return false;
-                if (f.Width != iScanAreaWidth || f.Height != iScanAreaHeight)
+                if (f.Width != iScanAreaWidth || f.Height != iScanAreaHeight || other)
                     updateScanAreas(f.Width, f.Height);
+                scanFrame = f;
+                iScanLayout = f.Layout;
 
                 int w = f.Width, h = f.Height, stride = w * 4;
                 int n = Math.Min(PixelTotal, Math.Min(colors.Length, aLeft.Length));
@@ -499,11 +532,18 @@ namespace AmbiBack
             }
             return;
         }
+        /// <summary>How far a scan region reaches into the picture. With several monitors the percentage belongs to one of them.</summary>
+        protected int ScanDepth(int size, bool horizontal)
+        {
+            FrameBuffer f = this.Frame;
+            float monitors = f == null ? 1 : horizontal ? f.Columns : f.Rows;
+            return monitors <= 1 ? (size * this.InnerSizePercent) / 100 : Math.Max(1, (int)(size * this.InnerSizePercent / 100 / monitors));
+        }
         public int CalcRightRectangles(byte PixelVert, byte PixelHori, int iLeftOffset, int iTopOffset, int iScanWidth, int iScanHeight, int iIntoImagePx, FlowDirection myDirection, System.Drawing.Rectangle[] rectPixels, int iOffset)
         {
             int iNewOffset = iOffset;
 
-            int iPixelWidth = iIntoImagePx == 0 ? (iScanWidth * this.InnerSizePercent) / 100 : iIntoImagePx;   /* Use % width */
+            int iPixelWidth = iIntoImagePx == 0 ? ScanDepth(iScanWidth, true) : iIntoImagePx;   /* Use % width */
             int iPixelHeight = iScanHeight / PixelVert;
             int iLeft = iLeftOffset + iScanWidth - iPixelWidth;
             int iTop = 0;
@@ -537,7 +577,7 @@ namespace AmbiBack
             int iNewOffset = iOffset;
 
             int iPixelWidth = iScanWidth / PixelHori;
-            int iPixelHeight = iIntoImagePx == 0 ? (iScanHeight * this.InnerSizePercent) / 100 : iIntoImagePx; /* Use % width */
+            int iPixelHeight = iIntoImagePx == 0 ? ScanDepth(iScanHeight, false) : iIntoImagePx; /* Use % width */
             int iLeft = 0;
             int iTop = iTopOffset;
 
@@ -569,7 +609,7 @@ namespace AmbiBack
         {
             int iNewOffset = iOffset;
 
-            int iPixelWidth = iIntoImagePx == 0 ? (iScanWidth * this.InnerSizePercent) / 100 : iIntoImagePx; /* Use % width! */
+            int iPixelWidth = iIntoImagePx == 0 ? ScanDepth(iScanWidth, true) : iIntoImagePx; /* Use % width! */
             int iPixelHeight = iScanHeight / PixelVert;
             int iLeft = iLeftOffset;
             int iTop = 0;
@@ -603,7 +643,7 @@ namespace AmbiBack
             int iNewOffset = iOffset;
 
             int iPixelWidth = iScanWidth / PixelHori;
-            int iPixelHeight = iIntoImagePx == 0 ? (iScanHeight * this.InnerSizePercent) / 100 : iIntoImagePx; /* Use % width */
+            int iPixelHeight = iIntoImagePx == 0 ? ScanDepth(iScanHeight, false) : iIntoImagePx; /* Use % width */
             int iLeft = 0;
             int iTop = iTopOffset + iScanHeight - iPixelHeight;
 
@@ -865,6 +905,18 @@ namespace AmbiBack
             {
                 CGlobals.HandleException("ReadXml", ex);
             }
+        }
+
+        /// <summary>Last element of a device, only when areas are chosen: older versions do not know it.</summary>
+        protected void WriteAreas(XmlWriter writer)
+        {
+            if (!this.Areas.IsEmpty)
+                writer.WriteElementString("ScreenAreas", this.Areas.ToString());
+        }
+
+        protected void ReadAreas(XmlReader reader)
+        {
+            this.Areas = reader.IsStartElement("ScreenAreas") ? ScreenAreas.Parse(reader.ReadElementContentAsString()) : ScreenAreas.None;
         }
 
         public void WriteXmlElement(XmlWriter writer, string szName, bool bValue)

@@ -16,15 +16,15 @@ OpenRGB must keep running while AmbiBack PC uses its devices.
 
 ## Add OpenRGB devices
 
-**Found on their own:** **Find Devices** (`F5`) asks the OpenRGB SDK server on this PC. Every OpenRGB device appears in the list as *OpenRGB*, with the name OpenRGB gives it.
+**Found on their own:** **Find Devices** (`F5`) asks the OpenRGB SDK server on this PC. Every OpenRGB device appears on the **OpenRGB** page, with the name OpenRGB gives it.
 
-**By hand:** click **Add**, choose **OpenRGB** as device type and enter the address of the PC that runs OpenRGB (`localhost` for this PC). All devices of that OpenRGB are added. For an OpenRGB on another PC, its SDK server must listen on a network interface (see [Problems](#problems)).
+**By hand:** click **Add OpenRGB…** on the OpenRGB page (**Add System › OpenRGB** if there is none yet) and enter the address of the PC that runs OpenRGB (`localhost` for this PC). All devices of that OpenRGB are added. For an OpenRGB on another PC, its SDK server must listen on a network interface (see [Problems](#problems)).
 
 AmbiBack PC finds a device again by its name and location, even if OpenRGB lists the devices in another order.
 
 ## Choose the mode
 
-Select the device and open the **Device** tab. The *Mode* setting replaces the connection setting there:
+Select the device on the OpenRGB page. *Mode* is on the **Device** tab (the picture shows *Expert*):
 
 ![OpenRGB device with the Mode setting on the Device tab](../images/openrgb_device_en.png)
 
@@ -37,7 +37,7 @@ For a device found by OpenRGB, AmbiBack PC suggests a layout from its LED count,
 
 ## Start and stop
 
-1. Click **Use** on the monitor card and tick the OpenRGB devices in the device list.
+1. Click **Use** on the monitor card. On the **OpenRGB** page select the device and choose the monitor under **Monitor**.
 2. Click **Start**.
 
 AmbiBack PC switches the device to OpenRGB's direct mode and sends all LED colors with every frame. After stopping, the device keeps the last colors; to get your usual lighting back, load your profile in OpenRGB.
@@ -46,7 +46,7 @@ Only one program should set the colors at a time: stop effects and other tools i
 
 ## Settings
 
-All sliders on the [*Colors* and *Device* tabs](settings.md) work for OpenRGB:
+In *Expert* all sliders on the [*Colors* and *Device* tabs](settings.md) work for OpenRGB:
 
 - **Frames per second**: 30 by default, up to 60. Some devices (e.g. on the motherboard bus) are slower; lower the value if colors lag behind.
 - **Smoothing**: 0 (off) by default. AmbiBack PC fades the colors before sending.

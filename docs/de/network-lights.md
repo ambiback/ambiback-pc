@@ -35,24 +35,24 @@ PC und Leuchten müssen im selben Netz sein. Fragt die Windows-Firewall beim ers
 
 ## Schritt 2: Leuchte finden oder hinzufügen
 
-**Automatisch:** AmbiBack PC sucht beim Start; mit **Geräte suchen** (`F5`) suchst du erneut. WLED-, Govee-, OpenRGB- (auf diesem PC) und LIFX-Leuchten erscheinen von selbst in der Geräteliste, mit ihren Namen. Ein grüner Punkt bedeutet online.
+Klicke links auf **System hinzufügen** und wähle die Art der Leuchte. Ihre Seite öffnet sich und zeigt die Schritte.
 
-**Von Hand:** Wird eine Leuchte nicht gefunden, klicke auf **Hinzufügen** und gib ihre IP-Adresse ein. Die Adresse findest du in deinem Router oder in der App der Leuchte.
+**Automatisch:** AmbiBack PC sucht beim Start; mit **Geräte suchen** (`F5`) suchst du erneut. WLED-, Govee-, OpenRGB- (auf diesem PC) und LIFX-Leuchten erscheinen von selbst auf der Seite ihres Systems, mit ihren Namen. Ein grüner Punkt bedeutet online.
 
-![Der Dialog Gerät hinzufügen](../images/wled_add_de.png)
+**Von Hand:** Wird eine Leuchte nicht gefunden, klicke auf der Seite auf **WLED hinzufügen…** (oder Govee, LIFX …) und gib ihre IP-Adresse ein. Die Adresse findest du in deinem Router oder in der App der Leuchte.
 
-- Lass *Gerätetyp automatisch erkennen* angehakt: AmbiBack PC probiert unter dieser Adresse WLED, Govee, OpenRGB und LIFX.
-- Oder nimm den Haken heraus und wähle den Typ selbst. Für einen DDP-Empfänger, der kein WLED ist, wähle **WLED / DDP**; für OpenRGB auf einem anderen PC **OpenRGB** (alle seine Geräte werden hinzugefügt).
-- **Nanoleaf** fügst du immer so hinzu: wähle **Nanoleaf**, gib seine Adresse ein (oder lass das Feld leer, dann nimmt AmbiBack PC das erste gefundene Nanoleaf), klicke auf **OK**, halte den Ein-/Aus-Knopf 5–7 Sekunden gedrückt, bis die Lichter blinken, und klicke innerhalb von 30 Sekunden noch einmal auf **OK**.
+![Leuchte über ihre Adresse hinzufügen](../images/wled_add_de.png)
+
+- Für einen DDP-Empfänger, der kein WLED ist, wähle ebenfalls **WLED hinzufügen…**; für OpenRGB auf einem anderen PC **OpenRGB hinzufügen…** (alle seine Geräte werden hinzugefügt).
+- **Nanoleaf** fügst du immer so hinzu: wähle **Nanoleaf hinzufügen…**, gib seine Adresse ein (oder lass das Feld leer, dann nimmt AmbiBack PC das erste gefundene Nanoleaf), klicke auf **Hinzufügen**, halte den Ein-/Aus-Knopf 5–7 Sekunden gedrückt, bis die Lichter blinken, und klicke innerhalb von 30 Sekunden auf **OK**.
 
 Jede Leuchte wird später an ihrer MAC-Adresse, Seriennummer oder Geräte-ID wiedererkannt, auch wenn der Router ihr eine neue Adresse gibt. Ihre Einstellungen bleiben.
 
 ## Schritt 3: Leuchte mit einem Monitor verbinden
 
 1. Klicke auf der Karte des Monitors, zu dem die Leuchte gehört, auf **Verwenden**. Die Karte zeigt eine Live-Vorschau.
-2. Klicke auf die Karte, um sie auszuwählen (blauer Rahmen).
-3. Hake die Leuchte in der Geräteliste an.
-4. Wähle die Leuchte aus (Klick auf ihren Namen). Die Reiter unter der Liste zeigen jetzt ihre Einstellungen.
+2. Wähle die Leuchte auf der Seite ihres Systems aus (Klick auf ihren Namen).
+3. Stelle bei **Monitor** den Monitor ein, oder [mehrere zusammen](main-window.md#mehrere-monitore-zusammen). Die Reiter darunter zeigen die Einstellungen der Leuchte.
 
 ## Schritt 4: Modus wählen
 
@@ -88,13 +88,13 @@ In einem Streifen-Modus läuft die Leuchte um den Bildschirm. Die Monitor-Karte 
 
 Bei WLED, OpenRGB und LIFX-Streifen schlägt AmbiBack PC aus der gemeldeten LED-Zahl eine Anordnung vor. Bei Govee stellst du die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt.
 
-**Nanoleaf** hat keine Streifen-Anordnung: Jedes Panel nimmt seine Stelle aus der Anordnung in der Nanoleaf-App. In Einfarb-Modi zeigt die Monitor-Karte ebenfalls keine Anordnung.
+**Nanoleaf** hat keine Streifen-Anordnung: Jedes Panel nimmt seine Stelle aus der Anordnung in der Nanoleaf-App. In Einfarb-Modi zeigen die Monitor-Karten in *Experte* stattdessen die [Bildbereiche](main-window.md#mehrere-monitore-zusammen), denen die Leuchte folgt.
 
 ## Schritt 6: Starten und feinjustieren
 
 Klicke auf der Monitor-Karte auf **Starten** oder in der Toolbar auf **Alle starten**. Die Leuchte folgt jetzt dem Bild.
 
-Feinjustieren auf den Reitern [„Farben“ und „Gerät“](settings.md):
+Helligkeit und Wirkung für alle Lampen stehen auf der [Seite „Licht“](main-window.md#die-seite-licht). Eine einzelne Leuchte justierst du in *Experte* auf ihren Reitern [„Farben“ und „Gerät“](settings.md) nach:
 
 | Leuchte | Bilder pro Sekunde | Glättung |
 | --- | --- | --- |

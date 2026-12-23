@@ -21,18 +21,23 @@ Unterstützte Leuchten:
 
 Mehrere Monitore:
 • Jeder Monitor mit Live-Vorschau und eigenen Leuchten
+• Ein LED-Streifen um mehrere Monitore, eine Lampe mit Bildbereichen von mehreren
 • Für jede Leuchte einstellbar, welchen Bildbereich sie zeigt
 • Pausiert, wenn der Monitor ausgeht, und schaltet Hue-Lampen aus
 
+Einfach oder ausführlich:
+• Eine Helligkeit und eine Wirkung (ruhig, normal, lebhaft) für alle Lampen
+• Eine eigene Seite für jedes System, mit den Schritten zum Einrichten
+• Expertenmodus mit Farbkorrektur, Glättung und Bildrate je Leuchte
+
 Außerdem:
-• Farbkorrektur, Helligkeit, Glättung und Bildrate je Leuchte
 • Kalibrier- und Demovideos zum Einrichten
 • Startet auf Wunsch mit Windows und läuft im Infobereich
 • Deutsch und Englisch, keine Werbung, kein Konto, keine Telemetrie
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Govee: Mit einem kostenlosen Govee-API-Schlüssel übernimmt AmbiBack PC die Namen aus der Govee-Home-App und die Zahl der Segmente von LED-Streifen. Während des Streamens leuchten Govee-Leuchten mit voller Helligkeit, nach dem Stoppen sind Helligkeit, Farbe und an/aus wieder wie vorher. Erweitert zeigt die neue Live-Seite und weitere Einstellungen eines Handys mit AmbiBack Cam (Bildrand, Verstärkung, Schwarzwert-Messung, Lampen).
+**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ stellst du Helligkeit und Wirkung (ruhig, normal, lebhaft) für alle Lampen zusammen ein und schaltest einzelne Lampen an oder aus. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. Neu ist auch: Lampen und LED-Streifen können mehreren Monitoren zusammen folgen. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Deine Geräte und Einstellungen bleiben erhalten.
 
 ## English
 
@@ -55,15 +60,20 @@ Supported lights:
 
 Several monitors:
 • Each monitor with a live preview and its own lights
+• One LED strip around several monitors, one lamp with areas of several
 • Choose for each light which part of the picture it shows
 • Pauses when the monitor turns off, and switches Hue lights off
 
+Simple or detailed:
+• One brightness and one look (calm, normal, vivid) for all lamps
+• A page of its own for every system, with the steps to set it up
+• Expert mode with color correction, smoothing and frame rate per light
+
 Also:
-• Color correction, brightness, smoothing and frame rate per light
 • Calibration and demo videos for the setup
 • Starts with Windows if you like and runs in the notification area
 • English and German, no ads, no account, no telemetry
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** Govee: with a free Govee API key AmbiBack PC takes the names from the Govee Home app and the number of segments of LED strips. While streaming Govee lights run at full brightness; after the stop brightness, color and on/off are back as before. Full Control shows the new Live page and more settings of a phone with AmbiBack Cam (picture edge, boost, black level measurement, lamps).
+**What's new in this version:** The interface has a new structure. On the Light page you set brightness and look (calm, normal, vivid) for all lamps together and switch single lamps on or off. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Also new: lamps and LED strips can follow several monitors together. Easy shows what you need, Expert shows every setting. Your devices and settings stay.

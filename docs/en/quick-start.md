@@ -16,17 +16,20 @@ On the first start, allow AmbiBack on **private networks** when Windows Firewall
 
 ## 3. Add your lights
 
-Do the part that fits your lights:
+Click **Add System** on the left and choose your lights. AmbiBack shows the steps:
 
-- **AmbiBack controller (LED strip):** it appears in the device list after the search (green dot = online). If not, click **Add** and enter its IP address. A new controller without Wi-Fi: connect it over USB and use **Connect to Wi-Fi…**. Details: [AmbiBack devices](ambiback-devices.md).
-- **Philips Hue:** click **Hue Bridge**, press the link button on the bridge, click **Connect** within 30 seconds, then tick your lights and their places in **Choose Lights** and click **Apply**. Details: [Philips Hue](philips-hue.md).
-- **WLED, Govee, OpenRGB, Nanoleaf or LIFX:** prepare the light (e.g. LAN Control for Govee, the SDK server for OpenRGB), then it is found on its own or added with **Add**; a Nanoleaf is paired with its power button. Details: [Network lights step by step](network-lights.md).
+![Setting up a system](../images/system_setup_en.png)
+
+- **AmbiBack controller (LED strip):** it appears on its own after the search, on the page **AmbiBack** (green dot = online). If not, click **Add AmbiBack…** and enter its IP address. A new controller without Wi-Fi: connect it over USB, right-click it and choose **Connect to Wi-Fi…**. Details: [AmbiBack devices](ambiback-devices.md).
+- **Philips Hue:** click **Bridge, Lights and Areas…**, press the link button on the bridge, click **Connect** within 30 seconds, then tick your lights and their places in **Choose Lights** and click **Apply**. Details: [Philips Hue](philips-hue.md).
+- **WLED, Govee, OpenRGB, Nanoleaf or LIFX:** prepare the light (e.g. LAN Control for Govee, the SDK server for OpenRGB), then it is found on its own or added by its address; a Nanoleaf is paired with its power button. Details: [Network lights step by step](network-lights.md).
 
 ## 4. Link lights and monitor
 
 1. Click **Use** on the card of the monitor the lights belong to. The card gets a live preview.
-2. Click the card to select it (blue border).
-3. In the device list, tick the devices that belong to this monitor. For Hue, tick the group **Philips Hue Entertainment "AmbiBack PC <computer name>"**; the Choose Lights assistant has already done this.
+2. Open the page of the system on the left, select the light and choose its **Monitor**. For Hue the *Choose Lights* assistant has already done this.
+
+With one monitor it is even quicker: tick the lamps on the **Light** page.
 
 ## 5. Start
 
@@ -34,8 +37,9 @@ Click **Start** on the monitor card, or **Start All** in the toolbar. The lights
 
 ## 6. Fine-tune
 
-- For an LED strip, select the controller and set the number of LEDs and where the strip starts on the monitor card ([Monitors and screen areas](main-window.md#monitors-and-screen-areas)).
-- Adjust brightness and color with the sliders ([Settings](settings.md)).
+- Set the brightness and the look (*Calm*, *Normal*, *Vivid*) for all lamps on the [Light page](main-window.md#light-page).
+- For an LED strip, open its system, select it and set the number of LEDs and where the strip starts on the monitor card ([Monitors and screen areas](main-window.md#monitors-and-screen-areas)).
+- Need more control? Switch to **Expert** for colors, frame rate and smoothing of each lamp ([Settings](settings.md)).
 - In [Options](settings.md#options), set whether AmbiBack starts with Windows and hides in the notification area.
 
 Something not working? See [Troubleshooting](troubleshooting.md).

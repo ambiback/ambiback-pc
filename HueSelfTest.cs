@@ -55,6 +55,8 @@ namespace AmbiBack.PhilipsHue
                 Test("mDNS query for _hue._tcp.local", TestMdnsQuery),
                 Test("Light assistant: automatic places", TestAutoPlaces),
                 Test("Hue color pipeline: value gain and minimum brightness", TestLightSettings),
+                Test("Light: 100 % and Normal keep every color", TestLookNeutral),
+                Test("Light: brightness, vivid and calm look", TestLookModes),
                 Test("WLED: DDP packet layout", TestDdpPacket),
                 Test("WLED: DDP split of long strips", TestDdpSplit),
                 Test("WLED: /json/info parsing", TestWledInfo),
@@ -88,6 +90,11 @@ namespace AmbiBack.PhilipsHue
                 Test("LIFX: device XML round trip", TestLifxXml),
                 Test("mDNS query for _wled._tcp.local", () => Equal("000000000001000000000000" + "055f776c6564" + "045f746370" + "056c6f63616c" + "00" + "000c8001",
                     TlsPrf.ToHex(HueDiscovery.BuildMdnsQuery("_wled")))),
+                Test("Monitors: joined picture", TestScreenArrange),
+                Test("Monitors: areas of a lamp", TestScreenAreas),
+                Test("Monitors: a stopped monitor is black", TestScreenSpan),
+                Test("Monitors: chosen areas in the settings", TestScreenAreasXml),
+                Test("Monitors: colors at the common edge", TestLampRegionsOnPart),
             };
 
             int failed = 0;
@@ -515,6 +522,75 @@ namespace AmbiBack.PhilipsHue
             Equal(Color.FromArgb(40, 15, 0).ToArgb(), CDeviceHueEntertainment.ApplyLightSettings(Color.FromArgb(80, 60, 0), 100, 0, 100, 50, 100, 50).ToArgb());
         }
 
+        private static void TestLookNeutral()
+        {
+            WithLook(100, LightLookMode.Normal, () =>
+            {
+                var look = new LightLook();
+                for (int v = 0; v < 256; v++)
+                {
+                    look.Begin(1);
+                    look.Apply(0, Color.FromArgb(v, 255 - v, v / 2), out float r, out float g, out float b);
+                    Equal(v + "," + (255 - v) + "," + v / 2, LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                    Equal(v * 257, (int)(ushort)(r * 257 + 0.5f));   // 16 bit for Hue
+                }
+            });
+        }
+
+        private static void TestLookModes()
+        {
+            float r, g, b;
+            WithLook(50, LightLookMode.Normal, () =>
+            {
+                var look = new LightLook();
+                look.Begin(1, 0);
+                look.Apply(0, Color.FromArgb(200, 100, 0), out r, out g, out b);
+                Equal("100,50,0", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                Equal(Color.FromArgb(200, 100, 0).ToArgb(), look.Samples()[0]);   // shown without the dimming
+            });
+            WithLook(100, LightLookMode.Vivid, () =>
+            {
+                var look = new LightLook();
+                look.Begin(2, 0);
+                look.Apply(0, Color.FromArgb(200, 100, 20), out r, out g, out b);
+                Equal("200,60,0", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+                look.Apply(1, Color.FromArgb(90, 90, 90), out r, out g, out b);               // gray stays gray
+                Equal("90,90,90", LightLook.ToByte(r) + "," + LightLook.ToByte(g) + "," + LightLook.ToByte(b));
+            });
+            WithLook(100, LightLookMode.Calm, () =>
+            {
+                var look = new LightLook();
+                look.Begin(1, 0);
+                look.Apply(0, Color.Black, out r, out g, out b);
+                look.Begin(1, 33);
+                look.Apply(0, Color.White, out r, out g, out b);
+                True(r > 0 && r < 30, "the first step is small");                      // one frame: only a small step
+                for (int i = 0; i < 150; i++)
+                {
+                    look.Begin(1, 33);
+                    look.Apply(0, Color.White, out r, out g, out b);
+                }
+                Equal(255, (int)LightLook.ToByte(r));       // ... but it arrives
+            });
+        }
+
+        private static void WithLook(int brightness, LightLookMode mode, Action body)
+        {
+            int oldBrightness = LightLook.Brightness;
+            LightLookMode oldMode = LightLook.Mode;
+            try
+            {
+                LightLook.Brightness = brightness;
+                LightLook.Mode = mode;
+                body();
+            }
+            finally
+            {
+                LightLook.Brightness = oldBrightness;
+                LightLook.Mode = oldMode;
+            }
+        }
+
         private static void TestAutoPlaces()
         {
             Equal("3", string.Join(",", frmHueLamps.AutoPlaces(1)));          // top
@@ -577,6 +653,142 @@ namespace AmbiBack.PhilipsHue
                 output("FAIL  " + ex.GetType().Name + ": " + ex.Message);
                 return false;
             }
+        }
+
+        private static void TestScreenArrange()
+        {
+            float columns, rows;
+            // 4K right of Full HD, moved down: the same height, no gap
+            Rectangle[] a = ScreenSpan.Arrange(new[] { new Rectangle(1920, 300, 3840, 2160), new Rectangle(0, 0, 1920, 1080) }, out columns, out rows);
+            Equal(new Rectangle(960, 0, 960, 540), a[0]);
+            Equal(new Rectangle(0, 0, 960, 540), a[1]);
+            True(columns == 2 && rows == 1, "side by side");
+            a = ScreenSpan.Arrange(new[] { new Rectangle(0, 0, 1920, 1080), new Rectangle(200, -1080, 1920, 1080) }, out columns, out rows);
+            Equal(new Rectangle(0, 270, 480, 270), a[0]);
+            Equal(new Rectangle(0, 0, 480, 270), a[1]);
+            True(columns == 1 && rows == 2, "one above the other");
+            // Two beside each other and one above: as in Windows
+            a = ScreenSpan.Arrange(new[] { new Rectangle(0, 0, 1920, 1080), new Rectangle(1920, 0, 1920, 1080), new Rectangle(0, -1080, 1920, 1080) }, out columns, out rows);
+            Equal(new Rectangle(480, 270, 480, 270), a[1]);
+            True(columns == 2 && rows == 2, "corner");
+            a = ScreenSpan.Arrange(new[] { Rectangle.Empty, Rectangle.Empty }, out columns, out rows);
+            Equal(new Rectangle(480, 0, 480, 270), a[1]);
+        }
+
+        /// <summary>A lamp at the edge between two monitors is only drawn on the monitor it follows.</summary>
+        private static void TestLampRegionsOnPart()
+        {
+            // 960 x 270 picture of two monitors side by side, a lamp on the right edge of the first one
+            var joined = new List<LampRegion> { new LampRegion { Area = new RectangleF(0.45f, 0, 0.05f, 1), Color = Color.Lime } };
+            List<LampRegion> first = AmbiMonitor.OnPart(joined, new RectangleF(0, 0, 480, 270), 960, 270);
+            List<LampRegion> second = AmbiMonitor.OnPart(joined, new RectangleF(480, 0, 480, 270), 960, 270);
+            Equal(1, first.Count);
+            Equal(0, second.Count);
+            Equal(Color.Lime, AmbiMonitor.ColorAt(first, 0.97f, 0.5f));
+
+            // A region over both monitors is drawn on both, up to their edge
+            joined[0] = new LampRegion { Area = new RectangleF(0.4f, 0, 0.2f, 0.1f), Color = Color.Red };
+            Equal(1, AmbiMonitor.OnPart(joined, new RectangleF(0, 0, 480, 270), 960, 270).Count);
+            second = AmbiMonitor.OnPart(joined, new RectangleF(480, 0, 480, 270), 960, 270);
+            Equal(Color.Red, AmbiMonitor.ColorAt(second, 0.03f, 0.03f));
+            Equal(0f, second[0].Area.X);
+        }
+
+        private static void TestScreenAreas()
+        {
+            // The same rectangles as before for a single monitor
+            var lamp = new CDevicePhilipsHueLight();
+            var all = new Rectangle[12];
+            lamp.CalcRectangles(0, 0, 480, 271, 0, all);
+            for (int i = 0; i < 12; i++)
+                Equal(all[i], ScreenAreas.SectorRectangle(new Rectangle(0, 0, 480, 271), i, lamp.InnerSizePercent));
+
+            var two = new[]
+            {
+                new ScreenPart { Key = 0, Area = new Rectangle(0, 0, 480, 270), Active = true },
+                new ScreenPart { Key = 1, Area = new Rectangle(480, 0, 480, 270), Active = true },
+            };
+            Equal("1:7", ScreenAreas.FromJoined(0x007, two).ToString());                       // right
+            Equal("0:448", ScreenAreas.FromJoined(0x1C0, two).ToString());                     // left
+            Equal("0:8;1:32", ScreenAreas.FromJoined(0x010, two).ToString());                  // top middle: where they meet
+            Equal("0:" + 0xFF8 + ";1:" + 0xE3F, ScreenAreas.FromJoined(0xFFF, two).ToString()); // the whole edge
+            Equal("1:16", ScreenAreas.FromJoined(0x010, new[] { two[1] }).ToString());
+
+            ScreenAreas areas = ScreenAreas.Of(0, 1 << 6).With(1, 2, true);
+            Equal("0:64;1:4", areas.ToString());
+            Equal(2, areas.Rectangles(two, 15).Count);
+            two[0].Active = false;
+            Equal(new Rectangle(960 - 72, 0, 72, 90), areas.Rectangles(two, 15)[0]);
+            Equal(1, areas.Rectangles(two, 15).Count);
+            Equal("0:64", areas.With(1, 2, false).ToString());
+            Equal("0:0", areas.With(1, 2, false).With(0, 6, false).ToString());
+            Equal("1:4", ScreenAreas.Of(0, 0).With(1, 2, true).ToString());
+            Equal("0:64;1:4", ScreenAreas.Parse("0:64;1:4;x;2:").ToString());
+            True(ScreenAreas.Parse("").IsEmpty && ScreenAreas.Parse(null).IsEmpty, "empty");
+        }
+
+        private static FrameBuffer TestScreen(int key, int left, Color color, Func<bool> running)
+        {
+            var f = new FrameBuffer { Key = key, Desktop = new Rectangle(left, 0, 1920, 1080), Running = running };
+            using (var bmp = new Bitmap(480, 270, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+            {
+                using (Graphics g = Graphics.FromImage(bmp)) g.Clear(color);
+                f.Update(bmp);
+            }
+            return f;
+        }
+
+        private static void TestScreenSpan()
+        {
+            bool second = true;
+            var span = new ScreenSpan(new[] { TestScreen(0, 1920, Color.Red, null), TestScreen(1, 0, Color.Blue, () => second) });
+            Func<int, string> at = x => span.Pixels[x * 4 + 2] + "," + span.Pixels[x * 4 + 1] + "," + span.Pixels[x * 4];
+            Equal(960, span.Width);
+            Equal("0,0,255", at(10));
+            Equal("255,0,0", at(900));
+            long frame = span.FrameNumber;
+            int layout = span.Layout;
+            span.Refresh();
+            Equal(frame, span.FrameNumber);
+
+            // A strip goes around both, its regions are as deep as on one monitor
+            var strip = new CDeviceWled("t", IPAddress.Loopback) { Frame = span };
+            strip.SetPixelHori(4);
+            strip.SetPixelVert(2);
+            var r = new Rectangle[12];
+            strip.CalcStripRectangles((byte)DsFlexSetups.Left_Clock_bottom_left_up, 2, 4, 12, 0, 0, span.Width, span.Height, 0, r);
+            Equal(new Rectangle(0, 135, 72, 135), r[0]);
+            Equal(new Rectangle(0, 0, 240, 40), r[2]);
+
+            second = false;
+            span.Refresh();
+            Equal("0,0,0", at(10));
+            Equal("255,0,0", at(900));
+            True(span.Layout != layout && span.FrameNumber != frame && !span.IsCaptureInterrupted(), "change is reported");
+            second = true;
+            span.Refresh();
+            Equal("0,0,255", at(10));
+        }
+
+        private static void TestScreenAreasXml()
+        {
+            var serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDeviceLifx));
+            var lamp = new CDeviceLifx("Lamp", IPAddress.Loopback) { Areas = ScreenAreas.Parse("0:64;1:4") };
+            var writer = new System.IO.StringWriter();
+            serializer.Serialize(writer, lamp);
+            Equal("0:64;1:4", ((CDeviceLifx)serializer.Deserialize(new System.IO.StringReader(writer.ToString()))).Areas.ToString());
+            // Without a choice the file is the same as before; an unknown last element does no harm
+            string text = writer.ToString().Replace("ScreenAreas", "FutureSetting");
+            var copy = (CDeviceLifx)serializer.Deserialize(new System.IO.StringReader(text));
+            True(copy.Areas.IsEmpty && copy.GetDeviceName() == "Lamp", "unknown element");
+
+            serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDevicePhilipsHueLight));
+            var hue = new CDevicePhilipsHueLight(DeviceType.PhilipsHueColorLight, "Hue") { InGroup = true, Areas = ScreenAreas.Of(1, 7) };
+            writer = new System.IO.StringWriter();
+            serializer.Serialize(writer, hue);
+            var hueCopy = (CDevicePhilipsHueLight)serializer.Deserialize(new System.IO.StringReader(writer.ToString()));
+            True(hueCopy.InGroup, "member");
+            Equal("1:7", hueCopy.Areas.ToString());
         }
 
         private static void TestDeviceXml()

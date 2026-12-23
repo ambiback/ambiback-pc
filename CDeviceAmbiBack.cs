@@ -864,13 +864,14 @@ namespace AmbiBack
                 bData[i++] = 0x00;                   // Set to Checksum later!
 
                 // add pixels to array! (white, red, green, blue)
+                Look.Begin(this.PixelTotalPort1);
                 for (byte bPixelCurrent = 0; bPixelCurrent < this.PixelTotalPort1; bPixelCurrent++)
                 {
-                    Color c = brPixels[bPixelCurrent];
+                    Look.Apply(bPixelCurrent, brPixels[bPixelCurrent], out float fRed, out float fGreen, out float fBlue);
                     bData[i++] = 0x00;
-                    bData[i++] = c.R;
-                    bData[i++] = c.G;
-                    bData[i++] = c.B;
+                    bData[i++] = LightLook.ToByte(fRed);
+                    bData[i++] = LightLook.ToByte(fGreen);
+                    bData[i++] = LightLook.ToByte(fBlue);
                 }
 
                 bData[iCrcBytePos] = CGlobals.crc_8(bData, bData.Length, iCrOoffset);

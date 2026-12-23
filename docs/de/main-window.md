@@ -4,37 +4,59 @@
 
 ![Hauptfenster von AmbiBack PC](../images/main_de.png)
 
-Das Fenster hat vier Bereiche.
+Links wählst du, was du einstellen willst: **Licht** für alles gemeinsam oder eines deiner **Systeme** (AmbiBack, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf, LIFX). In der Mitte stehen die Monitore, rechts die Einstellungen zu deiner Auswahl.
 
 ## Toolbar
 
 | Element | Bedeutung |
 | --- | --- |
 | Statuspunkt und Text | Grün: AmbiBack läuft, mit Anzahl der aktiven Monitore. Grau: gestoppt. |
-| **Hue Bridge** | Verbindet die Philips Hue Bridge (siehe [Philips Hue](philips-hue.md)). |
+| **Geräte suchen** | Durchsucht das Netzwerk und die USB-Anschlüsse (`F5`). |
+| **Gerät hinzufügen** | Fügt ein Gerät über seine Adresse hinzu. Der Pfeil daneben zeigt die Systeme. |
 | **Optionen** | Autostart, Sprache, Protokoll (siehe [Optionen](settings.md#optionen)). |
-| **Einfach / Erweitert** | Einfach zeigt nur das Nötige. Erweitert zeigt zusätzlich den Reiter *Debug* und die Listenansichten. |
+| **Einfach / Experte** | Wie viel AmbiBack zeigt, siehe [Einfach und Experte](#einfach-und-experte). |
 | **Alle starten / Alle stoppen** | Startet oder stoppt das Umgebungslicht auf allen verwendeten Monitoren. |
 
-Alle Toolbar-Befehle gibt es auch im Menü: *Datei* (Alle starten/stoppen, Optionen, Beenden), *Geräte* (Suchen, Hinzufügen, Details, WLAN, Offline entfernen, Löschen), *Extras* (Hue Bridge, Kalibrier- und Demovideos), *Ansicht* und *Hilfe*.
+Weitere Befehle stehen im Menü: *Datei*, *Geräte* (unter anderem Details, WLAN, Offline entfernen und Löschen), *Extras* (Hue Bridge, Kalibrier- und Demovideos), *Ansicht* und *Hilfe*.
 
-## Monitor-Karten (links)
+## Einfach und Experte
 
-Eine Karte pro angeschlossenem Monitor mit Live-Vorschau und Status (z. B. „Erfasst 30 Bilder/s“). Siehe [Monitore und Bildbereiche](#monitore-und-bildbereiche) weiter unten.
+Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei geht keine Einstellung verloren, und ausgeblendete Einstellungen wirken weiter.
 
-## Geräteliste (rechts oben)
+| | Einfach | Experte |
+| --- | --- | --- |
+| Seite „Licht“ | Helligkeit, Wirkung, Lampen an und aus mit den Farben, die sie zeigen | zusätzlich Typ, Firmware und Adresse; die Haken ordnen Geräte dem ausgewählten Monitor zu |
+| Seite eines Systems | Monitor, Name, Modus, LED-Anordnung | zusätzlich Adresse, Farben, Bildbereich, Bildrate, Glättung und Verbindung |
+| Reiter „Debug“ | – | bei Controllern mit Debug-Unterstützung |
 
-Alle gefundenen Lichtquellen mit Typ, Name, Adresse und Status (grüner Punkt = online, blauer Punkt = per USB verbunden). Der **Haken** vor einem Gerät ordnet es dem links ausgewählten Monitor zu. Bei Hue-Lampen hat der Haken eine eigene Bedeutung, siehe [Die PC-Gruppe in der Geräteliste](philips-hue.md#die-pc-gruppe-in-der-geräteliste).
+## Die Seite „Licht“
 
-## Einstellungen (rechts unten)
+- **Helligkeit** gilt für alle Lampen zusammen. 100 % ist die Helligkeit, die für jede Lampe eingestellt ist.
+- **Wirkung:** *Ruhig* wechselt die Farben langsam und weich, *Normal* folgt direkt dem Bildschirm, *Lebhaft* macht die Farben kräftiger als auf dem Bildschirm.
+- **Lampen:** Der Haken schaltet eine Lampe ein oder aus. Schaltest du sie wieder ein, kehrt sie zu ihrem letzten Monitor zurück; eine Lampe ohne Monitor kommt zum ausgewählten. Das kleine Farbfeld zeigt, was die Lampe gerade zeigt.
 
-Regler für das in der Liste ausgewählte Gerät (siehe [Einstellungen](settings.md)).
+Die Einstellungen einer einzelnen Lampe gelten weiterhin; Helligkeit und Wirkung kommen obendrauf.
+
+## Die Seiten der Systeme
+
+Jedes System hat eine eigene Seite:
+
+![Die Seite eines Systems](../images/system_page_de.png)
+
+- **Oben** stehen die Befehle des Systems: Gerät hinzufügen, Geräte suchen und die Anleitung.
+- **Die Liste** zeigt die Geräte dieses Systems mit Monitor und Status (grüner Punkt = online, blauer Punkt = per USB verbunden). Ein Rechtsklick auf ein Gerät zeigt weitere Befehle.
+- **Monitor** unter der Liste ordnet das ausgewählte Gerät einem Monitor, [mehreren zusammen](#mehrere-monitore-zusammen) oder keinem zu.
+- **Die Reiter** darunter enthalten die Einstellungen des Geräts (siehe [Einstellungen](settings.md)).
+
+**System hinzufügen** unten in der Seitenleiste zeigt die Systeme, die du noch nicht nutzt. Wähle eines, und AmbiBack zeigt die Schritte zum Einrichten:
+
+![Ein System einrichten](../images/system_setup_de.png)
 
 Die **Statusleiste** unten zeigt, wie viele Geräte online sind und auf wie vielen Monitoren AmbiBack läuft.
 
 ## Monitore und Bildbereiche
 
-Jede Monitor-Karte hat drei Schalter:
+Für jeden angeschlossenen Monitor gibt es eine Karte mit Live-Vorschau und Status (z. B. „Erfasst 30 Bilder/s“). Jede Karte hat drei Schalter:
 
 | Schalter | Bedeutung |
 | --- | --- |
@@ -42,13 +64,26 @@ Jede Monitor-Karte hat drei Schalter:
 | **Starten** | Startet das Umgebungslicht für alle Geräte, die diesem Monitor zugeordnet sind. |
 | **Stoppen** | Stoppt sie wieder. Hue-Lampen gehen dabei aus. |
 
-**Geräte zuordnen:** Klicke eine Monitor-Karte an (sie bekommt einen blauen Rahmen) und setze in der Geräteliste den Haken bei den Geräten, die zu diesem Monitor gehören. Ein Gerät hängt an einem Monitor, ein Monitor kann mehrere Geräte bedienen.
+**Geräte zuordnen:** Öffne die Seite des Systems, wähle das Gerät aus und stelle seinen **Monitor** ein. In *Experte* kannst du auch eine Monitor-Karte anklicken (sie bekommt einen blauen Rahmen) und auf der Seite *Licht* ihre Geräte anhaken. Ein Monitor kann mehrere Geräte bedienen, ein Gerät auch [mehreren Monitoren zusammen](#mehrere-monitore-zusammen) folgen.
 
-**Bildbereiche festlegen:** Wähle ein Gerät in der Liste aus. Die ausgewählte Monitor-Karte zeigt dann, welche Bildbereiche es auswertet:
+**Bildbereiche festlegen:** Wähle ein Gerät auf der Seite seines Systems aus. Die Karte seines Monitors zeigt dann, welche Bildbereiche es auswertet:
 
 - **AmbiBack-Controller:** Anzahl der LEDs *Vertikal* und *Horizontal* sowie über die Kästchen in den Ecken, wo der LED-Streifen beginnt und in welche Richtung er läuft (die Pfeile zeigen den Verlauf).
 - **Hue-Lampe:** zwölf Sektoren am Bildrand (je drei rechts, oben, links und unten). Angehakte Sektoren werden gemittelt. Eine Lampe links neben dem Monitor bekommt also die linken Sektoren. Am einfachsten setzt du sie über den Assistenten [Lampen auswählen](philips-hue.md#schritt-2-lampen-auswählen).
 - **Hue-Entertainment-Bereich:** keine Sektoren; die Bereiche ergeben sich aus den Positionen der Lampen im Bereich (siehe [Entertainment-Bereiche aus der Hue-App](philips-hue.md#entertainment-bereiche-aus-der-hue-app)).
+
+### Mehrere Monitore zusammen
+
+Bei mehreren Monitoren bietet **Monitor** auch Kombinationen an, z. B. *Monitor 1 + 2*:
+
+- **LED-Streifen und Nanoleaf-Panels** behandeln die Monitore wie ein großes Bild, angeordnet wie in den Windows-Anzeigeeinstellungen. Der Streifen läuft außen um alle herum; stelle die LED-Zahlen je Seite für alle Monitore zusammen ein.
+- **Lampen mit einer Farbe** zeigen den Mittelwert des Bildrands beider Monitore, eine Hue-Lampe den ihrer Sektoren auf jedem Monitor.
+
+In *Experte* wählst du für eine Lampe mit einer Farbe (Hue, LIFX, Govee, Nanoleaf und OpenRGB im Einfarb-Modus) die Bildbereiche einzeln: Wähle die Lampe aus und klicke auf den Karten die Felder an, auch auf mehreren Karten. So folgt eine Lampe zum Beispiel der linken Seite von Monitor 1 und der rechten Seite von Monitor 2. Die Lampe zeigt den Mittelwert aller angehakten Felder.
+
+![Eine Lampe mit Bildbereichen auf zwei Monitoren](../images/multi_monitor_de.png)
+
+Das Gerät leuchtet, solange mindestens einer seiner Monitore läuft. Bei einer Lampe zählt dann nur dieser; ein Streifen bleibt auf der Seite des gestoppten Monitors dunkel.
 
 Ist ein Monitor aus (Energiesparmodus), pausiert AmbiBack automatisch und schaltet Hue-Lampen aus.
 

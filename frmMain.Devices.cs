@@ -130,9 +130,9 @@ namespace AmbiBack
             return items;
         }
 
-        private static string AddText(DeviceFamily f)
+        private string AddText(DeviceFamily f)
         {
-            return f.AddType == DeviceType.PhilipsHueColorLight ? L.T("add_hue") : L.F("add_of_type", f.Title);
+            return f.AddType == DeviceType.PhilipsHueColorLight ? L.T("add_hue") : L.F("add_of_type", FamilyTitle(f));
         }
 
         /// <summary>Hue: the bridge dialog; every other type: the address dialog with that type chosen.</summary>
@@ -145,7 +145,12 @@ namespace AmbiBack
             }
             try
             {
-                using (var form = new frmAddDevice { m_ParentForm = this, PresetType = type })
+                using (var form = new frmAddDevice
+                {
+                    m_ParentForm = this,
+                    PresetType = type,
+                    PresetName = type.HasValue ? FamilyTitle(Array.Find(Families, f => f.AddType == type)) : null,
+                })
                     form.ShowDialog(this);
             }
             catch (Exception ex)
@@ -163,6 +168,7 @@ namespace AmbiBack
 
         private void SelectDevice(CDevice device)
         {
+            EnsureDeviceList();
             foreach (ListViewItem item in LVDevices.Items)
             {
                 if (item.Tag != device) continue;
@@ -185,8 +191,8 @@ namespace AmbiBack
                 connectHueBridgeToolStripMenuItem_Click(this, EventArgs.Empty);
             else if (device is CDeviceLedStrip)
             {
-                if (tcMain.TabPages.Contains(tabAdvanced))
-                    tcMain.SelectedTab = tabAdvanced;
+                ShowSystem(FamilyOf(device));
+                tcMain.SelectedTab = tabAdvanced;
             }
             else
                 viewDetailsToolStripMenuItem_Click(this, EventArgs.Empty);
@@ -211,7 +217,11 @@ namespace AmbiBack
         private void OpenWeb(CDevice device)
         {
             string url = WebUrl(device);
-            if (url == null) return;
+            if (url != null) OpenUrl(url);
+        }
+
+        private static void OpenUrl(string url)
+        {
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
             catch (Exception ex) { CGlobals.DebugOutput(ex); }
         }
@@ -220,8 +230,8 @@ namespace AmbiBack
         {
             SelectDevice(device);
             if (!txtDeviceName.Enabled) return;
-            if (tcMain.TabPages.Contains(tabAdvanced))
-                tcMain.SelectedTab = tabAdvanced;
+            ShowSystem(FamilyOf(device));
+            tcMain.SelectedTab = tabAdvanced;
             txtDeviceName.Focus();
             txtDeviceName.SelectAll();
         }
@@ -230,21 +240,6 @@ namespace AmbiBack
         {
             SelectDevice(device);
             btnDelete_Click(this, EventArgs.Empty);
-        }
-
-        /// <summary>A device streams for one monitor: assign it there, or take it from every monitor.</summary>
-        private void AssignMonitor(CDevice device, AmbiMonitor monitor)
-        {
-            if (monitor != null)
-                AssignDeviceToMonitor(device, monitor);
-            else
-            {
-                DetachDeviceFromMonitors(device);
-                foreach (ListViewItem item in LVDevices.Items)
-                    if (item.Tag == device && item.Checked)
-                        item.Checked = false;
-            }
-            UpdateDeviceSummary();
         }
 
         /// <summary>LED strips that know their LED count: spread the LEDs over the screen edges again.</summary>
@@ -359,22 +354,20 @@ namespace AmbiBack
                 items.Add(new ToolStripMenuItem(action.Text, Glyph(action.Glyph), (s, e) => action.Run()));
             }
 
-            // Single Hue lights stream through the PC group (checkbox in the list), not through a monitor
-            var monitors = GetMonitors();
-            if (!(device is CDevicePhilipsHueLight) && monitors.Count > 0)
+            List<List<AmbiMonitor>> choices = MonitorChoices();
+            if (choices.Count > 0)
             {
                 var monitorMenu = new ToolStripMenuItem(L.T("dev_monitor"));
                 monitorMenu.DropDown.Renderer = new FlatToolStripRenderer();
-                bool any = false;
-                foreach (AmbiMonitor mon in monitors)
+                string current = FollowsText(device);
+                foreach (List<AmbiMonitor> choice in choices)
                 {
-                    var m = mon;
-                    bool on = m.GetDevices().Contains(device);
-                    any |= on;
-                    monitorMenu.DropDownItems.Add(new ToolStripMenuItem(m.Title, null, (s, e) => AssignMonitor(device, m)) { Checked = on });
+                    var c = choice;
+                    string text = MonitorText(c);
+                    monitorMenu.DropDownItems.Add(new ToolStripMenuItem(text, null, (s, e) => AssignMonitors(device, c)) { Checked = text == current });
                 }
                 monitorMenu.DropDownItems.Add(new ToolStripSeparator());
-                monitorMenu.DropDownItems.Add(new ToolStripMenuItem(L.T("dev_monitor_none"), null, (s, e) => AssignMonitor(device, null)) { Checked = !any });
+                monitorMenu.DropDownItems.Add(new ToolStripMenuItem(L.T("dev_monitor_none"), null, (s, e) => AssignMonitors(device, new List<AmbiMonitor>())) { Checked = !LightIsOn(device) });
                 items.Add(new ToolStripSeparator());
                 items.Add(monitorMenu);
             }
@@ -431,11 +424,12 @@ namespace AmbiBack
         private void ContextMenuDevices_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
             // Opened with the mouse: the device under it; with the keyboard: the selected one
-            Point pt = LVDevices.PointToClient(Cursor.Position);
+            ListView list = currentSystem != null ? lvSystem : lvLights.Visible ? lvLights : LVDevices;
+            Point pt = list.PointToClient(Cursor.Position);
             CDevice device = SelectedDevice;
-            if (LVDevices.ClientRectangle.Contains(pt))
+            if (list.ClientRectangle.Contains(pt))
             {
-                ListViewItem hit = LVDevices.GetItemAt(pt.X, pt.Y);
+                ListViewItem hit = list.GetItemAt(pt.X, pt.Y);
                 if (hit != null && !hit.Selected)
                     hit.Selected = true;
                 device = hit?.Tag as CDevice;
@@ -536,7 +530,7 @@ namespace AmbiBack
                 btnEnumDevices_Click(this, EventArgs.Empty);
                 return true;
             }
-            if (LVDevices.Focused && SelectedDevice != null)
+            if ((LVDevices.Focused || lvSystem.Focused || lvLights.Focused) && SelectedDevice != null)
             {
                 switch (keyData)
                 {
@@ -572,11 +566,10 @@ namespace AmbiBack
         private void PlaceDeviceCard()
         {
             if (pnlDeviceCard == null) return;
-            int top = Math.Max(cbConnectionType.Bottom, lblConnectionType.Bottom);
-            if (cbStripMode != null && cbStripMode.Visible) top = Math.Max(top, cbStripMode.Bottom);
+            LayoutDeviceTab();
             int left = lblConnectionType.Left, right = cbConnectionType.Right;
             LayoutDeviceCard();
-            pnlDeviceCard.SetBounds(left, top + Px(16), Math.Max(Px(100), right - left), pnlDeviceCard.Height);
+            pnlDeviceCard.SetBounds(left, deviceRowsBottom + Px(10), Math.Max(Px(100), right - left), pnlDeviceCard.Height);
             pnlDeviceCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         }
 
@@ -604,8 +597,7 @@ namespace AmbiBack
                 return;
             }
 
-            DeviceFamily family = Array.Find(Families, f => f.Contains(device));
-            lblCardTitle.Text = family != null ? family.Title : CGlobals.DEVICETYPESDISPLAYNAME[(int)device.GetDeviceType()];
+            lblCardTitle.Text = CGlobals.DEVICETYPESDISPLAYNAME[(int)device.GetDeviceType()];
             lblCardInfo.Text = CardInfo(device);
             cardQuery++;
             if (device is CDeviceGovee govee)
@@ -629,7 +621,7 @@ namespace AmbiBack
         private string CardInfo(CDevice device)
         {
             var parts = new List<string>();
-            if (device is CDeviceAmbiBack ab && !string.IsNullOrEmpty(ab.FirmwareVersion))
+            if (device is CDeviceAmbiBack ab && advancedMode && !string.IsNullOrEmpty(ab.FirmwareVersion))
                 parts.Add(L.F("card_firmware", ab.FirmwareVersion));
             if (device is CDeviceHueEntertainment area)
             {
@@ -648,7 +640,7 @@ namespace AmbiBack
             if (device.IsSerial())
                 parts.Add(L.F("st_usb", device.szSerialPort));
             string address = Address(device);
-            if (address != null && !(device is CDevicePhilipsHueLight)) parts.Add(address);
+            if (advancedMode && address != null && !(device is CDevicePhilipsHueLight)) parts.Add(address);
             return string.Join(" · ", parts);
         }
 
@@ -657,8 +649,8 @@ namespace AmbiBack
         {
             IPAddress ip = govee.GetIPAddress();
             if (ip == null) return;
-            string info = lblCardInfo.Text;
-            lblCardInfo.Text = info + Environment.NewLine + L.T("govee_state_wait");
+            string info = lblCardInfo.Text.Length > 0 ? lblCardInfo.Text + Environment.NewLine : "";
+            lblCardInfo.Text = info + L.T("govee_state_wait");
             int query = cardQuery;
             System.Threading.Tasks.Task.Run(() => CDeviceGovee.QueryStatus(ip)).ContinueWith(t =>
             {
@@ -668,7 +660,7 @@ namespace AmbiBack
                     BeginInvoke((Action)(() =>
                     {
                         if (query != cardQuery || lblCardInfo.IsDisposed) return;
-                        lblCardInfo.Text = info + Environment.NewLine + state;
+                        lblCardInfo.Text = info + state;
                         PlaceDeviceCard();
                     }));
                 }

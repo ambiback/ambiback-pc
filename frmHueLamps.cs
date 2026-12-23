@@ -38,7 +38,7 @@ namespace AmbiBack
         private readonly Button cmdOK = new Button();
         private readonly Button cmdCancel = new Button();
         private readonly List<Row> rows = new List<Row>();
-        private readonly List<AmbiMonitor> monitors;
+        private readonly List<List<AmbiMonitor>> choices;   // each monitor, then several together
 
         private class Row
         {
@@ -50,7 +50,10 @@ namespace AmbiBack
         public frmHueLamps(frmMain main)
         {
             mainForm = main;
-            monitors = main != null ? main.GetMonitors() : new List<AmbiMonitor>();
+            choices = main != null ? main.MonitorChoices() : new List<List<AmbiMonitor>>();
+            List<AmbiMonitor> now = main != null ? main.MonitorsOf(HuePcGroup.FindDevice()) : new List<AmbiMonitor>();
+            if (now.Count > 0 && !choices.Exists(c => Same(c, now)))
+                choices.Add(now);
 
             Theme.ApplyForm(this);
             Text = L.T("hue_lamps_title");
@@ -85,8 +88,8 @@ namespace AmbiBack
             cbMonitor.Location = new Point(pad + DialogStyle.Px(this, 170), monitorTop);
             cbMonitor.Width = ClientSize.Width - cbMonitor.Left - pad;
             cbMonitor.Items.Add(L.T("hue_lamps_no_monitor"));
-            foreach (AmbiMonitor m in monitors)
-                cbMonitor.Items.Add(m.Title);
+            foreach (List<AmbiMonitor> choice in choices)
+                cbMonitor.Items.Add(frmMain.MonitorText(choice));
             Controls.Add(cbMonitor);
 
             pnlLamps.Location = new Point(pad, lblIntro.Bottom + DialogStyle.Px(this, 6));
@@ -140,6 +143,12 @@ namespace AmbiBack
                 foreach (string key in PlaceKeys)
                     row.Place.Items.Add(L.T("hue_pos_" + key));
                 row.Place.SelectedIndex = PlaceFromSectors(lamp.ScreenSectors, lamp.InGroup);
+                if (!lamp.Areas.IsEmpty)
+                {
+                    // Chosen on the monitor cards, or on another monitor than the group: stays unless a place is chosen
+                    row.Place.Items.Add(L.T("hue_pos_own"));
+                    row.Place.SelectedIndex = PlaceKeys.Length;
+                }
                 row.Place.Enabled = row.Check.Checked;
                 row.Check.CheckedChanged += (s, e) =>
                 {
@@ -178,15 +187,18 @@ namespace AmbiBack
         private void SelectMonitor()
         {
             CDeviceHueEntertainment group = HuePcGroup.FindDevice();
-            int index = -1;
-            for (int i = 0; i < monitors.Count && group != null; i++)
-                if (monitors[i].GetDevices().Contains(group))
-                    index = i;
+            List<AmbiMonitor> now = mainForm != null ? mainForm.MonitorsOf(group) : new List<AmbiMonitor>();
+            int index = choices.FindIndex(c => Same(c, now));
             if (index < 0 && mainForm?.selectedAmbiScreen != null)
-                index = monitors.IndexOf(mainForm.selectedAmbiScreen);
-            if (index < 0 && monitors.Count > 0)
+                index = choices.FindIndex(c => c.Count == 1 && c[0] == mainForm.selectedAmbiScreen);
+            if (index < 0 && choices.Count > 0)
                 index = 0;
             cbMonitor.SelectedIndex = index + 1;
+        }
+
+        private static bool Same(List<AmbiMonitor> a, List<AmbiMonitor> b)
+        {
+            return a.Count == b.Count && a.TrueForAll(b.Contains);
         }
 
         private void UpdateState()
@@ -227,10 +239,12 @@ namespace AmbiBack
             // and put back when the group cannot be set up (the dialog stays open and can be canceled)
             var oldInGroup = new bool[rows.Count];
             var oldSectors = new byte[rows.Count][];
+            var oldAreas = new ScreenAreas[rows.Count];
             for (int i = 0; i < rows.Count; i++)
             {
                 oldInGroup[i] = rows[i].Lamp.InGroup;
                 oldSectors[i] = rows[i].Lamp.ScreenSectors;
+                oldAreas[i] = rows[i].Lamp.Areas;
             }
             var chosen = new List<Row>();
             foreach (Row r in rows)
@@ -243,6 +257,9 @@ namespace AmbiBack
             int[] auto = AutoPlaces(autoRows.Count);
             foreach (Row r in chosen)
             {
+                if (r.Place.SelectedIndex >= PlaceKeys.Length)
+                    continue;   // keeps its own areas
+                r.Lamp.Areas = ScreenAreas.None;
                 int place = r.Place.SelectedIndex == 0 ? auto[autoRows.IndexOf(r)] : r.Place.SelectedIndex;
                 var sectors = new byte[r.Lamp.ScreenSectors?.Length ?? 12];
                 foreach (int i in PlaceSectors[place])
@@ -267,8 +284,8 @@ namespace AmbiBack
                 HuePcGroup.MembershipChanged();   // a running group picks the change up by itself
 
                 int monitor = cbMonitor.SelectedIndex - 1;
-                if (group != null && monitor >= 0 && monitor < monitors.Count)
-                    mainForm?.AssignDeviceToMonitor(group, monitors[monitor]);
+                if (group != null && monitor >= 0 && monitor < choices.Count)
+                    mainForm?.AssignHueGroup(group, choices[monitor]);
                 mainForm?.RefreshHueLampChecks();
                 DialogResult = DialogResult.OK;
                 Close();
@@ -283,6 +300,7 @@ namespace AmbiBack
                     {
                         rows[i].Lamp.InGroup = oldInGroup[i];
                         rows[i].Lamp.ScreenSectors = oldSectors[i];
+                        rows[i].Lamp.Areas = oldAreas[i];
                     }
                 lblStatus.ForeColor = Theme.Destructive;
                 lblStatus.Text = HueClipV2.IsAreaLimitError(ex) ? L.T("hue_area_limit") : L.F("hue_area_err", ex.Message);

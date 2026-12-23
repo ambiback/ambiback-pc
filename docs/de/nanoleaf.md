@@ -10,17 +10,17 @@ AmbiBack PC steuert Nanoleaf-Panels (Light Panels, Canvas, Shapes, Elements, Lin
 
 Ein Nanoleaf nimmt nur Befehle von Programmen an, die einmal mit ihm gekoppelt wurden:
 
-1. Klicke auf **Hinzufügen**, nimm den Haken bei *Gerätetyp automatisch erkennen* heraus und wähle den Gerätetyp **Nanoleaf**.
+1. Wähle links **System hinzufügen › Nanoleaf** und klicke auf **Nanoleaf hinzufügen…**.
 2. Gib die IP-Adresse des Nanoleaf ein oder lass das Feld leer: Dann nimmt AmbiBack PC das erste Nanoleaf im Netz, das noch nicht in der Liste steht.
-3. Klicke auf **OK**. AmbiBack PC bittet dich, den **Ein-/Aus-Knopf** am Nanoleaf-Controller 5–7 Sekunden gedrückt zu halten, bis die Lichter blinken. Klicke dann innerhalb von 30 Sekunden auf **OK**.
+3. Klicke auf **Hinzufügen**. AmbiBack PC bittet dich, den **Ein-/Aus-Knopf** am Nanoleaf-Controller 5–7 Sekunden gedrückt zu halten, bis die Lichter blinken. Klicke dann innerhalb von 30 Sekunden auf **OK**.
 
 War das Nanoleaf nicht im Kopplungsmodus, sagt AmbiBack PC das; halte den Knopf noch einmal und versuche es erneut.
 
-Das Nanoleaf erscheint mit seinem Namen in der Liste. Den Schlüssel aus der Kopplung speichert AmbiBack PC geschützt für deinen Windows-Benutzer (DPAPI). **Geräte suchen** (`F5`) findet ein gekoppeltes Nanoleaf wieder, auch unter einer neuen Adresse (es wird an seiner Seriennummer erkannt). Gib ihm trotzdem eine feste IP-Adresse im Router.
+Das Nanoleaf erscheint mit seinem Namen auf der Seite **Nanoleaf**. Den Schlüssel aus der Kopplung speichert AmbiBack PC geschützt für deinen Windows-Benutzer (DPAPI). **Geräte suchen** (`F5`) findet ein gekoppeltes Nanoleaf wieder, auch unter einer neuen Adresse (es wird an seiner Seriennummer erkannt). Gib ihm trotzdem eine feste IP-Adresse im Router.
 
 ## Modus wählen
 
-Wähle das Nanoleaf aus und öffne den Reiter **Gerät**. Dort steht statt der Verbindung die Einstellung *Modus*:
+Wähle das Nanoleaf auf seiner Seite aus. *Modus* steht auf dem Reiter **Gerät** (das Bild zeigt *Experte*):
 
 ![Nanoleaf mit der Einstellung Modus auf dem Reiter Gerät](../images/nanoleaf_device_de.png)
 
@@ -34,14 +34,14 @@ Die Monitor-Karte zeigt für ein Nanoleaf keine Streifen-Anordnung: Die Lage kom
 
 ## Starten und Stoppen
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und hake das Nanoleaf in der Geräteliste an.
+1. Klicke auf der Monitor-Karte auf **Verwenden**. Wähle auf der Seite **Nanoleaf** das Nanoleaf aus und stelle bei **Monitor** den Monitor ein.
 2. Klicke auf **Starten**.
 
 AmbiBack PC schaltet das Nanoleaf ein und auf externe Steuerung. Stoppt es, wird der Effekt wieder gewählt, der vorher lief. Wählst du in der Nanoleaf-App einen anderen Effekt, während AmbiBack PC läuft, übernimmt AmbiBack PC innerhalb von 15 Sekunden wieder.
 
 ## Einstellungen
 
-Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken auch für Nanoleaf:
+In *Experte* wirken alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) auch für Nanoleaf:
 
 - **Bilder pro Sekunde**: standardmäßig 20, bis 30.
 - **Glättung**: standardmäßig 100 ms, damit die Panels ruhig wechseln. 0 zeigt jede Änderung sofort.
@@ -66,4 +66,4 @@ Ohne Schlüssel wartet es bis zu 30 Sekunden auf den Ein-/Aus-Knopf und gibt den
 | Das Nanoleaf wird nicht gefunden | Ist es im selben Netz? Gib beim Hinzufügen seine IP-Adresse ein. Manche Router sperren mDNS zwischen WLAN und LAN. |
 | Ein gekoppeltes Nanoleaf bleibt offline | Klicke auf **Geräte suchen**. Wurde es zurückgesetzt, lösche es aus der Liste und kopple es neu. |
 | Die Panels zeigen die falsche Bildseite | Prüfe Anordnung und Drehung in der Nanoleaf-App; AmbiBack PC übernimmt sie so, wie sie sind. |
-| Die Panels bleiben bei ihrem Effekt | Ist das Nanoleaf für den Monitor angehakt und der Monitor gestartet? Ältere Light Panels (Aurora) brauchen für die externe Steuerung Firmware 3.1 oder neuer. |
+| Die Panels bleiben bei ihrem Effekt | Ist das Nanoleaf dem Monitor zugeordnet und der Monitor gestartet? Ältere Light Panels (Aurora) brauchen für die externe Steuerung Firmware 3.1 oder neuer. |

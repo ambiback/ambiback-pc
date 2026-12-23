@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Net;
@@ -166,6 +167,7 @@ namespace AmbiBack
                 writer.WriteElementString("ReceiverInfo", this.ReceiverInfo ?? "");
                 writer.WriteElementString("InternalNetworkMAC", this.InternalNetworkMAC ?? "");
                 this.WriteStripXml(writer);
+                this.WriteAreas(writer);
             }
             catch (Exception ex)
             {
@@ -196,6 +198,7 @@ namespace AmbiBack
                 string mac = reader.ReadElementContentAsString("InternalNetworkMAC", "");
                 this.InternalNetworkMAC = mac.Length > 0 ? mac : null;
                 this.ReadStripXml(reader);
+                this.ReadAreas(reader);
             }
             catch (Exception ex)
             {
@@ -210,6 +213,12 @@ namespace AmbiBack
                 this.CheckInternalValues();
             }
         }
+
+        /// <summary>
+        /// The whole device shows one color, the mean of its regions. Then single screen areas can be chosen
+        /// (<see cref="CDevice.Areas"/>) instead of the edge of the picture.
+        /// </summary>
+        public virtual bool OneColor { get { return false; } }
 
         /// <summary>Settings of the subclass, written after the common ones.</summary>
         protected virtual void WriteStripXml(XmlWriter writer) { }
@@ -283,10 +292,13 @@ namespace AmbiBack
                             }
 
                             // No frame from the capture yet (monitor waking, capture restarting): try again
+                            if (this.bInitDone && (this.Frame != initFrame || this.OneColor != initOneColor || this.Areas != initAreas))
+                                this.bInitDone = false;
                             if (!this.bInitDone && !InitHelpers())
                                 continue;
 
-                            this.CalcColorsFromFrame(this.brPixels.Length, this.brPixels, this.UpdateScanAreas);
+                            if (this.CalcColorsFromFrame(this.brPixels.Length, this.brPixels, this.UpdateScanAreas) && mergeRegions)
+                                MergeRegions();
                             int bytes = BuildColors();
                             if (!EnsureConnected())
                             {
@@ -534,6 +546,13 @@ namespace AmbiBack
             streaming = false;
         }
 
+        // What the regions were calculated for
+        private FrameBuffer initFrame;
+        private bool initOneColor;
+        private ScreenAreas initAreas;
+        // One color from chosen areas or from several monitors: only the regions with a picture count
+        private bool mergeRegions;
+
         /// <summary>Allocates the buffers once the capture delivers a frame; false when there is none after 30 s (the caller retries).</summary>
         private bool InitHelpers()
         {
@@ -549,13 +568,21 @@ namespace AmbiBack
                 return false;
             }
 
+            FrameBuffer frame = this.Frame;
+            initFrame = frame;
+            initOneColor = this.OneColor;
+            initAreas = this.Areas;
             int width, height;
-            lock (this.Frame.Sync)
+            lock (frame.Sync)
             {
-                width = this.Frame.Width;
-                height = this.Frame.Height;
+                width = frame.Width;
+                height = frame.Height;
             }
+            int monitors = frame.Parts.Count;
+            mergeRegions = initOneColor && (monitors > 1 || !initAreas.IsEmpty);
             int n = Math.Max(0, this.ColorCount);
+            if (mergeRegions)
+                n = Math.Max(n, ScreenAreas.Sectors * monitors);
             brPixels = new Color[n];
             rectScanPixels = new Rectangle[n];
             rgb = new byte[n * 3];
@@ -568,7 +595,10 @@ namespace AmbiBack
 
         private void UpdateScanAreas(int width, int height)
         {
-            CalcScanRegions(width, height, rectScanPixels);
+            if (mergeRegions)
+                CalcMergedRegions(width, height);
+            else
+                CalcScanRegions(width, height, rectScanPixels);
             // CalcCorners takes a byte count, the strip can be longer
             int n = rectScanPixels.Length;
             aLeft = new int[n];
@@ -584,6 +614,43 @@ namespace AmbiBack
             }
             this.iScanAreaWidth = width;
             this.iScanAreaHeight = height;
+        }
+
+        /// <summary>The chosen areas, or the edge as usual; without what lies on a monitor that is off.</summary>
+        private void CalcMergedRegions(int width, int height)
+        {
+            IList<ScreenPart> parts = initFrame.Parts;
+            Array.Clear(rectScanPixels, 0, rectScanPixels.Length);
+            if (initAreas.IsOn(parts))
+            {
+                List<Rectangle> areas = initAreas.Rectangles(parts, this.InnerSizePercent);
+                areas.CopyTo(0, rectScanPixels, 0, Math.Min(areas.Count, rectScanPixels.Length));
+                return;
+            }
+            var regions = new Rectangle[Math.Max(0, this.ColorCount)];
+            CalcScanRegions(width, height, regions);
+            for (int i = 0; i < regions.Length && i < rectScanPixels.Length; i++)
+            {
+                var middle = new Point(regions[i].Left + regions[i].Width / 2, regions[i].Top + regions[i].Height / 2);
+                foreach (ScreenPart p in parts)
+                    if (p.Active && p.Area.Contains(middle)) rectScanPixels[i] = regions[i];
+            }
+        }
+
+        /// <summary>Gives every LED the mean of the regions in use; black without one.</summary>
+        private void MergeRegions()
+        {
+            int r = 0, g = 0, b = 0, n = 0;
+            for (int i = 0; i < brPixels.Length; i++)
+            {
+                if (rectScanPixels[i].Width <= 0 || rectScanPixels[i].Height <= 0) continue;
+                r += brPixels[i].R;
+                g += brPixels[i].G;
+                b += brPixels[i].B;
+                n++;
+            }
+            Color mean = n > 0 ? Color.FromArgb(255, r / n, g / n, b / n) : Color.FromArgb(255, 0, 0, 0);
+            for (int i = 0; i < brPixels.Length; i++) brPixels[i] = mean;
         }
 
         /// <summary>Final RGB bytes of all LEDs (sliders and smoothing applied); returns the byte count.</summary>
@@ -602,18 +669,20 @@ namespace AmbiBack
                 smoothed = new float[n * 3];
                 alpha = 1f;
             }
+            Look.Begin(n);
             for (int i = 0; i < n; i++)
             {
                 // Value gain and color boost were applied with the screen colors (CDevice.AdjustColor)
                 Color c = CDeviceHueEntertainment.ApplyLightSettings(brPixels[i], 100, this.MinimumLuminosityPercent,
                     this.ColorRedPercent, this.ColorGreenPercent, this.ColorBluePercent, this.MaxBrightnessPercent);
+                Look.Apply(i, c, out float r, out float g, out float b);
                 int o = i * 3;
-                smoothed[o] += (c.R - smoothed[o]) * alpha;
-                smoothed[o + 1] += (c.G - smoothed[o + 1]) * alpha;
-                smoothed[o + 2] += (c.B - smoothed[o + 2]) * alpha;
-                rgb[o] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o] + 0.5f)));
-                rgb[o + 1] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o + 1] + 0.5f)));
-                rgb[o + 2] = (byte)Math.Max(0, Math.Min(255, (int)(smoothed[o + 2] + 0.5f)));
+                smoothed[o] += (r - smoothed[o]) * alpha;
+                smoothed[o + 1] += (g - smoothed[o + 1]) * alpha;
+                smoothed[o + 2] += (b - smoothed[o + 2]) * alpha;
+                rgb[o] = LightLook.ToByte(smoothed[o]);
+                rgb[o + 1] = LightLook.ToByte(smoothed[o + 1]);
+                rgb[o + 2] = LightLook.ToByte(smoothed[o + 2]);
             }
             return n * 3;
         }

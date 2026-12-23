@@ -10,14 +10,13 @@ AmbiBack PC berechnet die Farbe jeder LED selbst und sendet die fertigen Werte. 
 
 ## WLED-Gerät hinzufügen
 
-**Automatisch:** **Geräte suchen** (`F5`) fragt im Netz auch nach WLED-Geräten (mDNS, `_wled._tcp`). Jedes WLED, das antwortet, erscheint in der Liste als *WLED / DDP*, mit dem Namen und der LED-Anzahl, die es meldet.
+**Automatisch:** **Geräte suchen** (`F5`) fragt im Netz auch nach WLED-Geräten (mDNS, `_wled._tcp`). Jedes WLED, das antwortet, erscheint auf der Seite **WLED**, mit dem Namen und der LED-Anzahl, die es meldet.
 
-**Von Hand:** Klicke auf **Hinzufügen** und gib die IP-Adresse oder den Hostnamen ein (z. B. `wled-tv.local`).
+**Von Hand:** Wähle links **System hinzufügen › WLED** (später **WLED hinzufügen…** auf der Seite) und gib die IP-Adresse oder den Hostnamen ein (z. B. `wled-tv.local`).
 
 ![WLED-Gerät hinzufügen](../images/wled_add_de.png)
 
-- Ist *Gerätetyp automatisch erkennen* angehakt, fragt AmbiBack die Adresse nach WLED (`/json/info`) und fügt sie als WLED hinzu, wenn sie antwortet.
-- Für einen DDP-Empfänger, der kein WLED ist, nimm den Haken heraus und wähle den Gerätetyp **WLED / DDP**.
+AmbiBack fragt die Adresse nach WLED (`/json/info`) und übernimmt Namen und LED-Anzahl. Einen DDP-Empfänger, der kein WLED ist, fügst du genauso hinzu.
 
 Tipp: Gib dem Gerät im Router eine feste IP-Adresse. Ein WLED, das unter einer neuen Adresse wieder gefunden wird, behält seine Einstellungen (es wird an seiner MAC-Adresse erkannt).
 
@@ -25,8 +24,8 @@ Tipp: Gib dem Gerät im Router eine feste IP-Adresse. Ein WLED, das unter einer 
 
 Die Anordnung funktioniert wie bei einem [AmbiBack-Controller](ambiback-devices.md#led-anordnung-einstellen):
 
-1. Klicke auf der Monitor-Karte auf **Verwenden** und hake das WLED-Gerät in der Geräteliste an.
-2. Wähle das Gerät aus. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
+1. Klicke auf der Monitor-Karte auf **Verwenden**. Wähle auf der Seite **WLED** das Gerät aus und stelle bei **Monitor** den Monitor ein.
+2. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
 3. Klicke auf **Starten**.
 
 ![WLED-Gerät mit seiner LED-Anordnung auf der Monitor-Karte](../images/wled_main_de.png)
@@ -35,7 +34,7 @@ Für ein im Netz gefundenes WLED schlägt AmbiBack aus der LED-Anzahl eine Anord
 
 ## Einstellungen
 
-Alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) wirken auch für WLED (die Einstellung *Verbindung* gibt es hier nicht, DDP nutzt immer UDP):
+In *Experte* wirken alle Regler auf den Reitern [„Farben“ und „Gerät“](settings.md) auch für WLED (die Einstellung *Verbindung* gibt es hier nicht, DDP nutzt immer UDP):
 
 - **Bilder pro Sekunde**: standardmäßig 50, bis 60.
 - **Glättung**: standardmäßig 0 (aus). Höhere Werte blenden die Farben weicher über; AmbiBack PC erledigt das vor dem Senden.
@@ -60,7 +59,7 @@ Es zeigt, was WLED über sich meldet, welche Anordnung verwendet wird und wie vi
 | Problem | Lösung |
 | --- | --- |
 | Ein WLED wird nicht gefunden | Ist es im selben Netz? Manche Router sperren mDNS zwischen WLAN und LAN. **Hinzufügen** mit IP-Adresse. |
-| Der Streifen bleibt dunkel oder zeigt seinen Effekt | Ist das Gerät für den Monitor angehakt und der Monitor gestartet? Prüfe in WLED unter *Config › Sync Interfaces › Realtime*, dass *Receive UDP realtime* eingeschaltet ist. |
+| Der Streifen bleibt dunkel oder zeigt seinen Effekt | Ist das Gerät dem Monitor zugeordnet und der Monitor gestartet? Prüfe in WLED unter *Config › Sync Interfaces › Realtime*, dass *Receive UDP realtime* eingeschaltet ist. |
 | Farben auf der falschen Seite | Ändere Startecke oder Richtung auf der Monitor-Karte. Prüfe die LED-Zahlen je Seite. |
 | Nur ein Teil des Streifens leuchtet | Die Anordnung hat weniger LEDs als der Streifen. Erhöhe die Zahlen je Seite oder kürze die LED-Anzahl in WLED. |
 | Der Streifen flackert | Senke *Bilder pro Sekunde* oder erhöhe *Glättung*. Schwaches WLAN verliert Bilder; stelle den Controller näher an den Router. |

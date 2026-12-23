@@ -4,9 +4,11 @@
 
 ## Device settings
 
-The sliders at the bottom right apply to the device selected in the list and take effect right away.
+Open the page of a system on the left and select a device. Its settings are below the list and take effect right away. *Easy* shows the name and, where there is one, the mode; everything else is in *Expert*. Brightness and look for all lamps are on the [Light page](main-window.md#light-page).
 
 ### Colors tab
+
+Only in *Expert*.
 
 | Slider | Effect |
 | --- | --- |
@@ -18,6 +20,8 @@ The sliders at the bottom right apply to the device selected in the list and tak
 
 ### Device tab
 
+Connection, frames per second, smoothing and inner picture area only in *Expert*.
+
 | Setting | Effect |
 | --- | --- |
 | Device name | Name of the device, where the device supports renaming. |
@@ -28,7 +32,7 @@ The sliders at the bottom right apply to the device selected in the list and tak
 
 ### Debug tab
 
-In *Advanced* mode, controllers with debug support also get the **Debug** tab (syslog output, device info, restart).
+In *Expert*, controllers with debug support also get the **Debug** tab (syslog output, device info, restart).
 
 ## Options
 

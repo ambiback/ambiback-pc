@@ -77,9 +77,9 @@ The PC and the light must be on the same network.
 
 ## Add a Govee light
 
-**Found on their own:** **Find Devices** (`F5`) also looks for Govee lights with LAN Control. Every light that answers appears in the list as *Govee (LAN)*, named after its model (e.g. *Govee H6199*).
+**Found on their own:** **Find Devices** (`F5`) also looks for Govee lights with LAN Control. Every light that answers appears on the **Govee** page, named after its model (e.g. *Govee H6199*).
 
-**By hand:** click **Add**, enter the IP address of the light and choose **Govee (LAN)** as device type, or leave *Detect the device type automatically* ticked. You find the address in your router.
+**By hand:** click **Add Govee…** on the Govee page (**Add System › Govee** if there is none yet) and enter the IP address of the light. You find the address in your router.
 
 A light found again under a new address keeps its settings (it is recognized by its device ID).
 
@@ -88,7 +88,7 @@ A light found again under a new address keeps its settings (it is recognized by 
 The LAN API reports only the model, so a new light is called e.g. *Govee H619A*. With a **Govee API key** AmbiBack PC also takes the **name you gave the light in the Govee Home app** and, for strips, the **number of segments**. Optional: without a key nothing is sent to Govee.
 
 1. **Apply for a key:** in the Govee Home app open your profile (bottom right), tap the gear icon at the top (**Settings**) and choose **Apply for API Key**. Enter a **name** and a **reason** (e.g. "AmbiBack PC: names of my lights"), tick the **terms of service** and tap **Submit**. Govee sends the key to the e-mail address of your Govee account. Each account has one valid key; applying again replaces the old one. Govee gives the key for free and only for non-commercial use: using it for your own lights is fine. The pictures of the steps are in the [German guide](../de/govee.md#namen-und-segmente-aus-der-govee-app).
-2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**.
+2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**. In *Expert* the button **Govee API Key…** on the Govee page leads there as well.
 3. AmbiBack PC takes the names and segments at once, and again on every **Find Devices** (`F5`).
 
 ![Govee light with the name from the Govee app](../images/govee_cloud_name_en.png)
@@ -102,7 +102,7 @@ The key is stored encrypted for your Windows user (DPAPI). The request goes to `
 
 ## Choose the mode
 
-Select the light and open the **Device** tab. The *Mode* setting replaces the connection setting there:
+Select the light on the Govee page. *Mode* is on the **Device** tab (the picture shows *Expert*):
 
 ![Govee light with the Mode setting on the Device tab](../images/govee_device_en.png)
 
@@ -118,15 +118,15 @@ If the light stays on its own scene in *Segments* mode, the model probably has n
 
 In *Segments* mode the layout works like for an [AmbiBack controller](ambiback-devices.md#set-up-the-led-layout):
 
-1. Click **Use** on the monitor card and tick the Govee light in the device list.
-2. Select the light. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
+1. Click **Use** on the monitor card. On the **Govee** page select the light and choose the monitor under **Monitor**.
+2. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
 3. Click **Start**.
 
 A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). Over the LAN Govee does not report how many segments a light has. With an [API key](#names-and-segments-from-the-govee-app) AmbiBack PC takes the number from the Govee cloud; otherwise set the counts so that the total matches the segments of your light, or the number the Govee app shows for DreamView. At most 255 colors are sent.
 
 ## Settings
 
-All sliders on the [*Colors* and *Device* tabs](settings.md) work for Govee:
+In *Expert* all sliders on the [*Colors* and *Device* tabs](settings.md) work for Govee:
 
 - **Frames per second**: 30 by default. In *Single color* mode at most 10 colors per second are sent anyway.
 - **Smoothing**: 0 (off) by default. Higher values fade the colors more softly; AmbiBack PC does this before sending.

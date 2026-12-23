@@ -286,8 +286,9 @@ namespace AmbiBack
                                 for (int i = 0; i < count; i++)
                                     channelIds[i] = channels[i].ID;
                             }
+                            Look.Begin(count);
                             for (int i = 0; i < count; i++)
-                                ToRgb16(brPixels[i], rgb16, i * 3);
+                                ToRgb16(brPixels[i], rgb16, i);
                         }
                         session.Send(channelIds, rgb16, count);
                         framesSent++;
@@ -467,7 +468,9 @@ namespace AmbiBack
             int count = Math.Min(layout.Channels.Count, HueStreamMessage.MaxChannels);
 
             // Rebuild the rectangles now and then: the sectors can be changed while streaming
-            if (!bInitDone || pcRangeStart == null || pcRangeStart.Length != count || pcRectsAge.ElapsedMilliseconds > 500)
+            this.Frame?.Refresh();
+            if (!bInitDone || pcRangeStart == null || pcRangeStart.Length != count || pcRectsAge.ElapsedMilliseconds > 500
+                || this.Frame != scanFrame || this.Frame.Layout != iScanLayout)
             {
                 if (!WaitForFrame())
                     return 0;
@@ -483,6 +486,7 @@ namespace AmbiBack
 
             this.CalcColorsFromFrame(rectScanPixels.Length, brPixels, BuildPcGroupRectangles);
 
+            Look.Begin(count);
             for (int i = 0; i < count; i++)
             {
                 CDevicePhilipsHueLight light = layout.Channels[i].Value;
@@ -498,9 +502,26 @@ namespace AmbiBack
                 // The sliders of the light first (incl. its value gain), then those of the group
                 c = ApplyLightSettings(c, light.ValueGainPercent, light.MinimumLuminosityPercent, light.ColorRedPercent,
                     light.ColorGreenPercent, light.ColorBluePercent, light.MaxBrightnessPercent);
-                ToRgb16(c, rgb16, i * 3);
+                ToRgb16(c, rgb16, i);
+                light.Look.Show(Look.Shown[i]);
             }
             return count;
+        }
+
+        /// <summary>In the PC group a light can have several regions; each shows the color of its light.</summary>
+        public override void AddLampRegions(List<LampRegion> regions)
+        {
+            if (!PcGroup)
+            {
+                base.AddLampRegions(regions);
+                return;
+            }
+            Rectangle[] areas = rectScanPixels;
+            int[] shown = Look.Shown, start = pcRangeStart, count = pcRangeCount;
+            if (areas == null || start == null || count == null) return;
+            for (int i = 0; i < shown.Length && i < start.Length && i < count.Length; i++)
+                for (int k = start[i]; k < start[i] + count[i] && k < areas.Length; k++)
+                    AddLampRegion(regions, areas[k], shown[i]);
         }
 
         private void BuildPcGroupRectangles(int width, int height)
@@ -508,12 +529,15 @@ namespace AmbiBack
             HuePcGroup.Layout layout = pcLayout;
             int count = layout == null ? 0 : Math.Min(layout.Channels.Count, HueStreamMessage.MaxChannels);
             var rects = new List<Rectangle>();
+            FrameBuffer frame = this.Frame;
+            IList<ScreenPart> parts = frame.Parts;
             pcRangeStart = new int[count];
             pcRangeCount = new int[count];
             for (int i = 0; i < count; i++)
             {
-                List<Rectangle> sectors = layout.Channels[i].Value.SelectedSectorRectangles(width, height);
-                if (sectors.Count == 0)
+                ScreenAreas areas = layout.Channels[i].Value.AreasOn(parts);
+                List<Rectangle> sectors = areas.Rectangles(parts, layout.Channels[i].Value.InnerSizePercent);
+                if (areas.Union == 0)
                 {
                     EntertainmentChannel ch = layout.Area.Channels.Find(c => c.ID == layout.Channels[i].Key) ?? new EntertainmentChannel();
                     sectors.Add(ScanRectangle(ch, width, height, this.InnerSizePercent));
@@ -540,6 +564,8 @@ namespace AmbiBack
             }
             this.iScanAreaWidth = width;
             this.iScanAreaHeight = height;
+            scanFrame = frame;
+            iScanLayout = frame.Layout;
             lColorsFrameNumber = -1;    // calculate the new rectangles on the next call
             pcRectsAge.Restart();
         }
@@ -557,15 +583,16 @@ namespace AmbiBack
         #endregion
 
         #region Pixel processing
-        /// <summary>Applies the color and brightness sliders and widens 8 bit to 16 bit.</summary>
-        private void ToRgb16(Color c, ushort[] target, int offset)
+        /// <summary>Applies the sliders, then the common brightness and look, and widens 8 bit to 16 bit.</summary>
+        private void ToRgb16(Color c, ushort[] target, int channel)
         {
             // Value gain and color boost were applied with the screen colors (CDevice.AdjustColor)
             Color o = ApplyLightSettings(c, 100, this.MinimumLuminosityPercent, this.ColorRedPercent,
                 this.ColorGreenPercent, this.ColorBluePercent, this.MaxBrightnessPercent);
-            target[offset] = (ushort)(o.R * 257);
-            target[offset + 1] = (ushort)(o.G * 257);
-            target[offset + 2] = (ushort)(o.B * 257);
+            Look.Apply(channel, o, out float r, out float g, out float b);
+            target[channel * 3] = (ushort)(r * 257 + 0.5f);
+            target[channel * 3 + 1] = (ushort)(g * 257 + 0.5f);
+            target[channel * 3 + 2] = (ushort)(b * 257 + 0.5f);
         }
 
         /// <summary>

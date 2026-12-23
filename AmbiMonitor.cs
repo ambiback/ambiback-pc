@@ -45,10 +45,40 @@ namespace AmbiBack
         private long lScreenLastUpdate = 0; // Ticks in Milliseconds since last Screen Update
 
 
+        #region Pictures for the devices
+        // All monitors, and the joined pictures that devices use; guarded by bmpLock
+        private static readonly List<AmbiMonitor> all = new List<AmbiMonitor>();
+        private static readonly Dictionary<string, ScreenSpan> spans = new Dictionary<string, ScreenSpan>();
+
+        /// <summary>The picture of these monitors: that of the one, or the joined picture of several.</summary>
+        internal static FrameBuffer FrameOf(List<AmbiMonitor> monitors)
+        {
+            if (monitors.Count == 0) return null;
+            if (monitors.Count == 1) return monitors[0].frameBuffer;
+            var sorted = monitors.OrderBy(m => m.ScreenKey).ToList();
+            string key = string.Join("+", sorted.Select(m => m.ScreenKey));
+            lock (CGlobals.bmpLock)
+            {
+                if (!spans.TryGetValue(key, out ScreenSpan span))
+                    spans[key] = span = new ScreenSpan(sorted.Select(m => m.frameBuffer));
+                return span;
+            }
+        }
+
+        /// <summary>Gives a device the picture of the monitors it is assigned to; it keeps the last one without any.</summary>
+        private static void SetFrame(CDevice device)
+        {
+            FrameBuffer frame = FrameOf(all.FindAll(m => m.m_aDevices.Contains(device)));
+            if (frame != null) device.Frame = frame;
+        }
+        #endregion
+
         #region get/Set functions
         // Properties
         public int Device { get; set; }
         public int ScreenNumber { get; set; }
+        /// <summary>Names this monitor in the settings. The number of the monitor alone is not unique with two graphics cards.</summary>
+        public int ScreenKey { get { return Device * 100 + ScreenNumber; } }
         public bool MonitorEnabled {
             get { return _MonitorEnabled; }
             set {
@@ -75,7 +105,10 @@ namespace AmbiBack
             {
                 // The capture thread enumerates m_aDevices under bmpLock
                 lock (CGlobals.bmpLock)
-                    m_aDevices.Add(newDevice);
+                {
+                    if (!m_aDevices.Contains(newDevice)) m_aDevices.Add(newDevice);
+                    SetFrame(newDevice);
+                }
 
                 // Bind necessary events to Selected Device
                 // (unsubscribe first so adding the same device twice never stacks handlers)
@@ -90,7 +123,10 @@ namespace AmbiBack
             {
                 // The capture thread enumerates m_aDevices under bmpLock
                 lock (CGlobals.bmpLock)
+                {
                     m_aDevices.Remove(newDevice);
+                    SetFrame(newDevice);
+                }
 
                 // Counterpart of AddDevice, otherwise toggling a device stacks handlers
                 newDevice.DebugOutput -= new EventDebugOutput(this.EventDebugOutput);
@@ -118,17 +154,14 @@ namespace AmbiBack
             if (selectedDevice == null) {
                 bNumControlls = false;
                 bDirectionControls = false;
-                bSectorControls = false;
             } else if (selectedDevice is ILedStripLayout stripDevice && !stripDevice.UsesStripLayout) {
                 // One-color modes and Nanoleaf panels (regions from the panel positions): no strip layout
                 bNumControlls = false;
                 bDirectionControls = false;
-                bSectorControls = false;
             } else if (selectedDevice is ILedStripLayout nodeMcuManagerDevice) {
                 // AmbiBack controllers and network strips: LEDs per side, start corner and direction
                 bNumControlls = true;
                 bDirectionControls = true;
-                bSectorControls = false;
 
                 // Get properties from Device
                 cbLedsHori.Text = nodeMcuManagerDevice.PixelHori.ToString();
@@ -137,31 +170,10 @@ namespace AmbiBack
                 // Scan regions come from the light positions of the entertainment area
                 bNumControlls = false;
                 bDirectionControls = false;
-                bSectorControls = false;
             } else if (selectedDevice.GetDeviceType() == DeviceType.PhilipsHueColorLight)
             {
                 bNumControlls = false;
                 bDirectionControls = false; 
-                bSectorControls = true;
-
-                // Get properties from Device
-                CDevicePhilipsHueLight philipsHueLight = (CDevicePhilipsHueLight)selectedDevice;
-
-                if (philipsHueLight.ScreenSectors.Length == 12)
-                {
-                    this.rbSector0.Checked = (philipsHueLight.ScreenSectors[0] == 1) ? true : false;
-                    this.rbSector1.Checked = (philipsHueLight.ScreenSectors[1] == 1) ? true : false;
-                    this.rbSector2.Checked = (philipsHueLight.ScreenSectors[2] == 1) ? true : false;
-                    this.rbSector3.Checked = (philipsHueLight.ScreenSectors[3] == 1) ? true : false;
-                    this.rbSector4.Checked = (philipsHueLight.ScreenSectors[4] == 1) ? true : false;
-                    this.rbSector5.Checked = (philipsHueLight.ScreenSectors[5] == 1) ? true : false;
-                    this.rbSector6.Checked = (philipsHueLight.ScreenSectors[6] == 1) ? true : false;
-                    this.rbSector7.Checked = (philipsHueLight.ScreenSectors[7] == 1) ? true : false;
-                    this.rbSector8.Checked = (philipsHueLight.ScreenSectors[8] == 1) ? true : false;
-                    this.rbSector9.Checked = (philipsHueLight.ScreenSectors[9] == 1) ? true : false;
-                    this.rbSector10.Checked = (philipsHueLight.ScreenSectors[10] == 1) ? true : false;
-                    this.rbSector11.Checked = (philipsHueLight.ScreenSectors[11] == 1) ? true : false;
-                }
             }
             
             // Set visible controls
@@ -172,29 +184,48 @@ namespace AmbiBack
 
             // Set direction buttons after _SettingsLoading
             this.SetDirectionButtons();
+
+            // The screen areas of a lamp are shown on the cards of all monitors
+            CGlobals.mainForm?.ShowAreas();
+        }
+
+        /// <summary>The 12 areas at the edge with the ones the selected lamp follows here; null hides them.</summary>
+        internal void ShowAreas(int? mask)
+        {
+            this._SettingsLoading = true;
+            CheckBox[] boxes = { rbSector0, rbSector1, rbSector2, rbSector3, rbSector4, rbSector5, rbSector6, rbSector7, rbSector8, rbSector9, rbSector10, rbSector11 };
+            for (int i = 0; i < boxes.Length; i++)
+                boxes[i].Checked = mask.HasValue && (mask.Value & 1 << i) != 0;
+            this._SettingsLoading = false;
+            bSectorControls = mask.HasValue;
+            this.SetControlsVisibility();
+            this.Invalidate();
         }
         public void SetControlsVisibility()
         {
-            lblLedsHori.Visible = bNumControlls;
-            cbLedsHori.Visible = bNumControlls;
-            lblLedsVert.Visible = bNumControlls;
-            cbLedsVert.Visible = bNumControlls;
+            // The areas of the selected lamp take the place of the layout of this monitor's last strip
+            bool bStrip = !lampView && !bSectorControls;
+            lblLedsHori.Visible = bNumControlls && bStrip;
+            cbLedsHori.Visible = bNumControlls && bStrip;
+            lblLedsVert.Visible = bNumControlls && bStrip;
+            cbLedsVert.Visible = bNumControlls && bStrip;
 
             // Set Sector Controls
-            if (bSectorControls)
+            bool bSectors = bSectorControls && !lampView;
+            if (bSectors)
             {
                 tblSectors.Top = monPreview.Top;
                 tblSectors.Left = monPreview.Left;
                 tblSectors.Height = monPreview.Height;
                 tblSectors.Width = monPreview.Width;
             }
-            tblSectors.Visible = bSectorControls;
+            tblSectors.Visible = bSectors;
 
             // Set direction controls
-            chkTopLeft.Visible = bDirectionControls;
-            chkTopRight.Visible = bDirectionControls;
-            chkBottomLeft.Visible = bDirectionControls;
-            chkBottomRight.Visible = bDirectionControls;
+            chkTopLeft.Visible = bDirectionControls && bStrip;
+            chkTopRight.Visible = bDirectionControls && bStrip;
+            chkBottomLeft.Visible = bDirectionControls && bStrip;
+            chkBottomRight.Visible = bDirectionControls && bStrip;
         }
         public void SetControlsEnabledDisabled(bool bEnabled)
         {
@@ -203,8 +234,6 @@ namespace AmbiBack
             cbLedsHori.Enabled = bEnabled;
             lblLedsVert.Enabled = bEnabled;
             cbLedsVert.Enabled = bEnabled;
-
-            tblSectors.Enabled = bEnabled;
 
             chkTopLeft.Enabled = bEnabled;
             chkTopRight.Enabled = bEnabled;
@@ -239,7 +268,8 @@ namespace AmbiBack
                 try
                 {
                     EventDebugOutputCallback myCallBack = new EventDebugOutputCallback(EventDebugOutput);
-                    this.Invoke(myCallBack, new object[] { sender, e, szDebug });
+                    // Not Invoke: a thread that is ending reports from its exit path, and this window may be waiting for its end
+                    this.BeginInvoke(myCallBack, new object[] { sender, e, szDebug });
                 }
                 catch (ThreadInterruptedException ex)
                 {
@@ -267,7 +297,7 @@ namespace AmbiBack
             if (this.InvokeRequired && !CGlobals.appIsStopping)
             {
                 ScreenHelperUpdateStatusCallback myCallBack = new ScreenHelperUpdateStatusCallback(ScreenHelperUpdateStatus);
-                this.Invoke(myCallBack, new object[] { sender, e, szStatus });
+                this.BeginInvoke(myCallBack, new object[] { sender, e, szStatus });   // see EventDebugOutput
             }
             else
             {
@@ -291,13 +321,8 @@ namespace AmbiBack
                     if (myScreen.GetNumOutput() == ScreenNumber)
                     {
                         // One copy per frame into the monitor's buffer; the devices read it from there
+                        this.frameBuffer.Desktop = myScreen.Desktop;
                         this.frameBuffer.Update(bmpScreenshot);
-                        lock (CGlobals.bmpLock)
-                        {
-                            // m_aDevices is changed on the UI thread under bmpLock
-                            foreach (CDevice myDevice in m_aDevices)
-                                myDevice.Frame = this.frameBuffer;
-                        }
 
                         // Only update the preview every 100ms
                         long lCurrentTimeTicks = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
@@ -363,10 +388,23 @@ namespace AmbiBack
             // Create Arraylist for connected devices
             m_aDevices = new ArrayList();
             
+            frameBuffer.Key = ScreenKey;
+            frameBuffer.Running = () => _MonitorEnabled && _AmbiBackRunning;
+            lock (CGlobals.bmpLock)
+            {
+                all.Add(this);
+                spans.Clear();
+            }
+            Disposed += (s, e) => { lock (CGlobals.bmpLock) all.Remove(this); };
+
             // Set new LastUpdate
             lScreenLastUpdate = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
 
             InitializeComponent();
+            // Here, not on Load: a monitor whose capture could not be set up still shows its areas
+            CheckBox[] sectors = { rbSector0, rbSector1, rbSector2, rbSector3, rbSector4, rbSector5, rbSector6, rbSector7, rbSector8, rbSector9, rbSector10, rbSector11 };
+            for (int i = 0; i < sectors.Length; i++)
+                sectors[i].Tag = i;
             ApplyStyle();
         }
 
@@ -570,6 +608,7 @@ namespace AmbiBack
                 if (screenHelper == null) {
                     screenHelper = new CScreenHelper(Device, ScreenNumber);
                 }
+                frameBuffer.Desktop = screenHelper.Desktop;
                 screenHelper.SetPreviewPB(this.monPreview);
                 monPreview.Visible = true; /* BackColor is transparent as we draw on parent */
 
@@ -595,18 +634,6 @@ namespace AmbiBack
                 cbLedsHori.Items.AddRange(numbers);
                 cbLedsHori.Enabled = true;
 
-                this.rbSector0.Tag = 0;
-                this.rbSector1.Tag = 1;
-                this.rbSector2.Tag = 2;
-                this.rbSector3.Tag = 3;
-                this.rbSector4.Tag = 4;
-                this.rbSector5.Tag = 5;
-                this.rbSector6.Tag = 6;
-                this.rbSector7.Tag = 7;
-                this.rbSector8.Tag = 8;
-                this.rbSector9.Tag = 9;
-                this.rbSector10.Tag = 10;
-                this.rbSector11.Tag = 11;
 
                 // Store initial Height
                 this._ControlHeight = this.Height; 
@@ -679,8 +706,8 @@ namespace AmbiBack
                 // --- Start Device Thread(s)
                 foreach (CDevice myDevice in m_aDevices)
                 {
-                    // Stop/Pause sender thread
-                    if (myDevice != null)
+                    // Stop/Pause sender thread, unless it goes on with another monitor
+                    if (myDevice != null && !all.Exists(m => m != this && m.MonitorEnabled && m.AmbiBackRunning && m.m_aDevices.Contains(myDevice)))
                         myDevice.SleepThread();
                 }
             }
@@ -772,17 +799,15 @@ namespace AmbiBack
             CheckBox myCheckbox = (CheckBox)sender;
             int iNum = (int) myCheckbox.Tag;
 
-            if (selectedDevice != null && !this._SettingsLoading)
-            {
-                CDevicePhilipsHueLight philipsHueLight = (CDevicePhilipsHueLight)selectedDevice;
-                philipsHueLight.ScreenSectors[iNum] = (byte) (myCheckbox.Checked ? 1 : 0); 
-            }
+            if (!this._SettingsLoading)
+                CGlobals.mainForm?.SetArea(this, iNum, myCheckbox.Checked);
         }
         private void AmbiMonitor_Paint(object sender, PaintEventArgs e)
         {
             e.Graphics.Clear(this.BackColor); 
 
             DrawDirections();
+            DrawLamps(e.Graphics);
             if (CGlobals.mainForm.selectedAmbiScreen != null && 
                 CGlobals.mainForm.selectedAmbiScreen.Name != this.Name
                 ) {

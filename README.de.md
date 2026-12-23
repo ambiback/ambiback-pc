@@ -22,8 +22,8 @@ Voraussetzung ist Windows 10 oder 11. Die Dateien auf der Release-Seite sind nic
 ## Schnellstart
 
 1. AmbiBack PC installieren und starten. Fragt die Windows-Firewall, für **private Netzwerke** erlauben.
-2. Lichtquellen hinzufügen: AmbiBack-Controller, WLED-Geräte, LIFX-Lampen, Govee-Leuchten (mit eingeschalteter LAN-Steuerung) und OpenRGB-Geräte (mit gestartetem SDK-Server) werden automatisch gefunden; für Philips Hue auf **Hue Bridge** klicken, den Link-Knopf an der Bridge drücken und **Verbinden** klicken; ein Nanoleaf wird einmal über **Hinzufügen** und seinen Ein-/Aus-Knopf gekoppelt.
-3. Auf einer Monitor-Karte **Verwenden** klicken, in der Geräteliste die Lichtquellen für diesen Monitor anhaken und **Starten** klicken.
+2. Lichtquellen hinzufügen: AmbiBack-Controller, WLED-Geräte, LIFX-Lampen, Govee-Leuchten (mit eingeschalteter LAN-Steuerung) und OpenRGB-Geräte (mit gestartetem SDK-Server) werden automatisch gefunden; für Philips Hue und Nanoleaf auf **System hinzufügen** klicken und den Schritten folgen.
+3. Auf einer Monitor-Karte **Verwenden** klicken, auf der Seite **Licht** die Lampen anhaken und **Starten** klicken.
 
 Schritt für Schritt mit Screenshots: **[Schnellstart](docs/de/quick-start.md)**.
 
@@ -42,7 +42,7 @@ Das [Benutzerhandbuch](docs/benutzerhandbuch.md) enthält:
 
 ## Funktionen
 
-- Bildschirmaufnahme über DirectX mit Live-Vorschau, für einen oder mehrere Monitore
+- Bildschirmaufnahme über DirectX mit Live-Vorschau, für einen oder mehrere Monitore; Lampen und LED-Streifen können auch mehreren Monitoren zusammen folgen
 - AmbiBack-Controller über WLAN (UDP oder TCP) oder USB, automatisch im lokalen Netzwerk gefunden
 - WLED und andere DDP-Empfänger (ESPHome, Hyperion, ESPixelStick …) mit bis zu 60 fps, WLED-Suche per mDNS
 - Govee-Leuchten über die Govee-LAN-API, ohne Cloud und Konto: Segmentfarben bei Modellen mit DreamView, eine Farbe bei jedem Modell
@@ -50,7 +50,8 @@ Das [Benutzerhandbuch](docs/benutzerhandbuch.md) enthält:
 - Nanoleaf-Panels (Light Panels, Canvas, Shapes, Elements, Lines) über die Open API: Jedes Panel zeigt das Bild an seiner Stelle in der Anordnung
 - LIFX-Lampen über das LAN-Protokoll, ohne Cloud und Konto: Glühbirnen in einer Farbe, LIFX Z / Beam / Neon Zone für Zone um den Bildschirm
 - Philips Hue über die Entertainment API: verschlüsseltes Streaming mit 25 bis 50 fps, automatische Bridge-Suche, eigener Entertainment-Bereich aus den gewählten Lampen
-- Helligkeit, Farbanteile, Farbverstärkung und Glättung je Gerät
+- Einfacher Modus mit einer Helligkeit und einer Wirkung (ruhig, normal, lebhaft) für alle Lampen; Expertenmodus mit Farbanteilen, Farbverstärkung, Bildrate und Glättung je Gerät
+- Eine eigene Seite für jedes System, mit den Schritten zum Einrichten
 - Start mit Windows und Betrieb im Infobereich
 - Oberfläche auf Deutsch und Englisch
 

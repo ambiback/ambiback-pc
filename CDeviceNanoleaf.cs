@@ -84,6 +84,7 @@ namespace AmbiBack
         protected override byte DefaultFramesPerSecond { get { return 20; } }
         public override string[] ModeTextKeys { get { return new[] { "nanoleaf_mode_positions", "nanoleaf_mode_single" }; } }
         public override bool UsesStripLayout { get { return false; } }
+        public override bool OneColor { get { return this.Mode == ModeSingleColor; } }
         protected override int ColorCount { get { return this.Panels.Count; } }
 
         public override void InitClass()
@@ -140,7 +141,7 @@ namespace AmbiBack
         {
             PointF[] places = ScreenPlaces(this.Panels, this.GlobalOrientation);
             for (int i = 0; i < regions.Length && i < places.Length; i++)
-                regions[i] = PanelRegion(places[i], width, height, this.InnerSizePercent);
+                regions[i] = PanelRegion(places[i], width, height, this.InnerSizePercent, this.Frame?.Columns ?? 1, this.Frame?.Rows ?? 1);
         }
 
         /// <summary>
@@ -171,12 +172,12 @@ namespace AmbiBack
             return result;
         }
 
-        /// <summary>Region of the given size (percent of the screen) around a place, inside the screen.</summary>
-        public static Rectangle PanelRegion(PointF place, int width, int height, int sizePercent)
+        /// <summary>Region of the given size (percent of one monitor) around a place, inside the picture.</summary>
+        public static Rectangle PanelRegion(PointF place, int width, int height, int sizePercent, float columns = 1, float rows = 1)
         {
             double size = Math.Max(5, Math.Min(50, sizePercent)) / 100.0;
-            int w = Math.Max(1, (int)(width * size));
-            int h = Math.Max(1, (int)(height * size));
+            int w = Math.Max(1, (int)(width * size / columns));
+            int h = Math.Max(1, (int)(height * size / rows));
             int cx = (int)Math.Round(place.X * width);
             int cy = (int)Math.Round(place.Y * height);
             int left = Math.Max(0, Math.Min(width - w, cx - w / 2));

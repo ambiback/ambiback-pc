@@ -4,37 +4,59 @@
 
 ![The AmbiBack PC main window](../images/main_en.png)
 
-The window has four parts.
+On the left you choose what you want to set: **Light** for everything together, or one of your **systems** (AmbiBack, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf, LIFX). The monitors are in the middle, the settings for your choice on the right.
 
 ## Toolbar
 
 | Item | Meaning |
 | --- | --- |
 | Status dot and text | Green: AmbiBack is running, with the number of active monitors. Grey: not running. |
-| **Hue Bridge** | Connects the Philips Hue Bridge (see [Philips Hue](philips-hue.md)). |
+| **Find Devices** | Searches the network and the USB ports (`F5`). |
+| **Add Device** | Adds a device by its address. The arrow next to it lists the systems. |
 | **Options** | Start with Windows, language, log file (see [Options](settings.md#options)). |
-| **Easy / Advanced** | Easy shows what you need. Advanced adds the *Debug* tab and the list views. |
+| **Easy / Expert** | How much AmbiBack shows, see [Easy and Expert](#easy-and-expert). |
 | **Start All / Stop All** | Starts or stops the ambient light on all monitors in use. |
 
-Every toolbar command is in the menu as well: *File* (Start/Stop All, Options, Exit), *Devices* (Find, Add, Details, Wi-Fi, Remove Offline, Delete), *Tools* (Hue Bridge, calibration and demo videos), *View* and *Help*.
+The menu has more commands: *File*, *Devices* (among them Details, Wi-Fi, Remove Offline and Delete), *Tools* (Hue Bridge, calibration and demo videos), *View* and *Help*.
 
-## Monitor cards (left)
+## Easy and Expert
 
-One card per connected monitor with a live preview and its state (e.g. "Capturing at 30 fps"). See [Monitors and screen areas](#monitors-and-screen-areas) below.
+New installations start in *Easy*. You can switch at any time; no setting is lost, and hidden settings stay in effect.
 
-## Device list (top right)
+| | Easy | Expert |
+| --- | --- | --- |
+| Light page | Brightness, look, lamps on and off with the colors they show | also type, firmware and address; the checkboxes link devices to the selected monitor |
+| Page of a system | Monitor, name, mode, LED layout | also the address, colors, picture area, frame rate, smoothing and connection |
+| Debug tab | – | for controllers with debug support |
 
-All lights found, with type, name, address and status (green dot = online, blue dot = connected over USB). The **checkbox** in front of a device links it to the monitor selected on the left. For Hue lights the checkbox means something else, see [The PC group in the device list](philips-hue.md#the-pc-group-in-the-device-list).
+## Light page
 
-## Settings (bottom right)
+- **Brightness** applies to all lamps together. 100 % is the brightness set for each lamp.
+- **Look:** *Calm* changes the colors slowly and softly, *Normal* follows the screen directly, *Vivid* makes the colors stronger than on the screen.
+- **Lamps:** the checkbox switches a lamp on or off. A lamp you switch on again returns to its last monitor; a lamp without one goes to the selected monitor. The small color field shows what the lamp shows at the moment.
 
-Sliders for the device selected in the list (see [Settings](settings.md)).
+Settings of a single lamp still apply; brightness and look are added on top.
+
+## System pages
+
+Each system has a page of its own:
+
+![The page of a system](../images/system_page_en.png)
+
+- **At the top** are the commands of the system: add a device, find devices, and the guide.
+- **The list** shows the devices of this system with monitor and status (green dot = online, blue dot = connected over USB). Right-click a device for more commands.
+- **Monitor** below the list links the selected device to a monitor, to [several together](#several-monitors-together), or to none.
+- **The tabs** below hold the settings of the device (see [Settings](settings.md)).
+
+**Add System** at the bottom of the sidebar shows the systems you do not use yet. Choose one and AmbiBack shows the steps to set it up:
+
+![Setting up a system](../images/system_setup_en.png)
 
 The **status bar** shows how many devices are online and on how many monitors AmbiBack runs.
 
 ## Monitors and screen areas
 
-Every monitor card has three buttons:
+There is one card per connected monitor with a live preview and its state (e.g. "Capturing at 30 fps"). Every card has three buttons:
 
 | Button | Meaning |
 | --- | --- |
@@ -42,13 +64,26 @@ Every monitor card has three buttons:
 | **Start** | Starts the ambient light for all devices linked to this monitor. |
 | **Stop** | Stops them. Hue lights are switched off. |
 
-**Linking devices:** click a monitor card (it gets a blue border) and tick the devices that belong to it in the device list. A device is linked to one monitor; a monitor can feed several devices.
+**Linking devices:** open the page of the system, select the device and choose its **Monitor**. In *Expert* you can also click a monitor card (it gets a blue border) and tick its devices on the *Light* page. A monitor can feed several devices, and a device can follow [several monitors together](#several-monitors-together).
 
-**Choosing screen areas:** select a device in the list. The selected monitor card then shows which parts of the picture it reads:
+**Choosing screen areas:** select a device on the page of its system. The card of its monitor then shows which parts of the picture it reads:
 
 - **AmbiBack controller:** the number of LEDs *vertical* and *horizontal*, and with the boxes in the corners where the LED strip starts and in which direction it runs (the arrows show the path).
 - **Hue light:** twelve sectors along the screen edge (three each on the right, top, left and bottom). Ticked sectors are averaged, so a light to the left of the monitor gets the left sectors. The easiest way is the [Choose Lights](philips-hue.md#step-2-choose-lights) assistant.
 - **Hue entertainment area:** no sectors; the areas follow the positions of the lights in the area (see [Entertainment areas from the Hue app](philips-hue.md#entertainment-areas-from-the-hue-app)).
+
+### Several monitors together
+
+With more than one monitor, **Monitor** also offers combinations such as *Monitor 1 + 2*:
+
+- **LED strips and Nanoleaf panels** treat the monitors as one large picture, arranged as in the Windows display settings. The strip runs around the outside of all of them; set the LED counts per side for all monitors together.
+- **Lamps with one color** show the average of the edges of both monitors, a Hue light that of its sectors on each monitor.
+
+In *Expert* you choose the screen areas of a lamp with one color (Hue, LIFX, and Govee, Nanoleaf and OpenRGB in a one-color mode) one by one: select the lamp and click the fields on the cards, also on several cards. A lamp can follow the left side of monitor 1 and the right side of monitor 2, for example. It shows the average of all ticked fields.
+
+![A lamp with screen areas on two monitors](../images/multi_monitor_en.png)
+
+The device glows while at least one of its monitors runs. For a lamp only that one counts then; a strip stays dark on the side of the stopped monitor.
 
 When a monitor turns off (power saving), AmbiBack pauses and switches Hue lights off.
 

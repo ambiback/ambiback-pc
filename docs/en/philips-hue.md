@@ -12,7 +12,7 @@ The stream always goes to an **entertainment area** of the bridge. AmbiBack crea
 
 ## Step 1: Connect the bridge
 
-Click **Hue Bridge** in the toolbar.
+Click **Add System › Philips Hue** on the left, then **Bridge, Lights and Areas…**. Later you find the button on the **Philips Hue** page.
 
 ![Connect Hue Bridge](../images/hue_connect_en.png)
 
@@ -35,7 +35,7 @@ The assistant appears after connecting and any time from **Choose Lights…** in
 
 1. **Tick the lights** that should glow with the screen (at most 10, a limit of the bridge).
 2. **Choose where each light stands:** *Left*, *Right*, *Top*, *Bottom* or a corner. *Automatic* places the lights left and right, then top and bottom. This sets the parts of the picture each light reads.
-3. **Choose the monitor** the lights glow with.
+3. **Choose the monitor** the lights glow with, or several together (e.g. *Monitor 1 + 2*). The places then apply to the monitors as one large picture: *Left* is the left edge of the left monitor.
 4. **Apply:** AmbiBack creates or updates the area "AmbiBack PC <computer name>" and links it to the monitor. If the monitor is running, the lights start right away.
 
 ## Step 3: Start
@@ -44,12 +44,12 @@ Make sure the monitor card shows **Use** turned on, then click **Start** on the 
 
 ## The PC group in the device list
 
-After the assistant the device list shows:
+After the assistant the **Philips Hue** page shows:
 
 - **Philips Hue Entertainment "AmbiBack PC <computer name>"**: the group. **Only this device is linked to a monitor and started.** It streams all its lights together.
-- **Philips Hue Colorlight**: the single lights. Their **checkbox means "belongs to the group"**, whichever monitor is selected. Ticking or unticking a light updates the group on the bridge, also while it runs; lights taken out are switched off. When you select a light you can set its sectors on the monitor card and its own color sliders.
+- **Philips Hue Colorlight**: the single lights. Under **Monitor** you choose for each light which monitor or monitors it follows, or *Not assigned*; the group is linked automatically to all monitors its lights need. The checkbox on the *Light* page takes a light in or out. Taking a light in or out updates the group on the bridge, also while it runs; lights taken out are switched off. When you select a light you can set its sectors on the monitor card and, in *Expert*, its own color sliders.
 
-Single lights never send by themselves. If no light is ticked, the group shows *No lights in the group*.
+Single lights never send by themselves. If no light belongs to it, the group shows *No lights in the group*.
 
 On **Stop**, **monitor off** and **Exit**, AmbiBack switches the lights off. On start it switches them on again.
 

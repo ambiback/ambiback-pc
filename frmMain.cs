@@ -125,7 +125,7 @@ namespace AmbiBack
             if (this.InvokeRequired && !CGlobals.appIsStopping)
             {
                 DeviceUpdateStatusCallback myCallBack = new DeviceUpdateStatusCallback(DeviceUpdateStatus);
-                this.Invoke(myCallBack, new object[] { sender, e, szStatus });
+                this.BeginInvoke(myCallBack, new object[] { sender, e, szStatus });   // see EventDebugOutput
             }
             else
             {
@@ -142,7 +142,8 @@ namespace AmbiBack
                 try
                 {
                     EventDebugOutputCallback myCallBack = new EventDebugOutputCallback(EventDebugOutput);
-                    this.Invoke(myCallBack, new object[] { sender, e, szDebug });
+                    // Not Invoke: a thread that is ending reports from its exit path, and this window may be waiting for its end
+                    this.BeginInvoke(myCallBack, new object[] { sender, e, szDebug });
                 }
                 catch (Exception)
                 {
@@ -174,7 +175,7 @@ namespace AmbiBack
                 this.ListviewHandleOnlineState(newDevice, deviceListItem);
 
                 // Preselect last selected device!
-                if (deviceListItem.Name == Properties.Settings.Default.device_selected)
+                if (currentSystem == null && deviceListItem.Name == Properties.Settings.Default.device_selected)
                 {
                     deviceListItem.Selected = true;
                 }
@@ -376,9 +377,12 @@ namespace AmbiBack
         private ListViewItem AddDeviceToListView(CDevice myDevice)
         {
             listUpdating++;
+            bool newGroup = myDevice is CDeviceHueEntertainment area && area.PcGroup && !LVDevices.Items.ContainsKey(myDevice.GetDeviceID());
             try
             {
-                return AddDeviceToListViewCore(myDevice);
+                ListViewItem item = AddDeviceToListViewCore(myDevice);
+                if (newGroup) HueGroupAdded();
+                return item;
             }
             finally
             {
@@ -641,9 +645,8 @@ namespace AmbiBack
             cbStripMode.SelectedIndexChanged += cbStripMode_SelectedIndexChanged;
             // Network lights have no connection type: the row shows their mode, or nothing
             bool networkLight = strip != null;
-            cbStripMode.Visible = show;
-            cbConnectionType.Visible = !networkLight;
-            lblConnectionType.Visible = !networkLight || show;
+            modeRow = show;
+            connectionRow = !networkLight;
             lblConnectionType.Text = L.T(show ? "lbl_mode" : "lbl_conntype");
         }
 
@@ -664,7 +667,7 @@ namespace AmbiBack
             FillModeItems();
             cbStripMode.SelectedIndex = Math.Min(selected, cbStripMode.Items.Count - 1);
             cbStripMode.SelectedIndexChanged += cbStripMode_SelectedIndexChanged;
-            if (cbStripMode.Visible)
+            if (modeRow)
                 lblConnectionType.Text = L.T("lbl_mode");
         }
 
@@ -841,9 +844,12 @@ namespace AmbiBack
                 foreach (Control myControl in panScreens.Controls)
                 {
                     AmbiMonitor myAmbiScreen = (AmbiMonitor)myControl;
-                    if (szAmbiScreens.Count > myAmbiScreen.ScreenNumber && szAmbiScreens[myAmbiScreen.ScreenNumber] != null)
+                    // By graphics card and number: the monitors of all cards are saved one after the other
+                    string szScreen = "Device=" + myAmbiScreen.Device + "\nScreenNumber=" + myAmbiScreen.ScreenNumber + "\n";
+                    string szStored = szAmbiScreens.Cast<string>().FirstOrDefault(s => s != null && s.StartsWith(szScreen));
+                    if (szStored != null)
                     {
-                        string[] szSettings = szAmbiScreens[myAmbiScreen.ScreenNumber].Split('\n');
+                        string[] szSettings = szStored.Split('\n');
                         foreach (string szSettingLine in szSettings)
                         {
                             string[] szConfigSetting = szSettingLine.Split('=');
@@ -1000,6 +1006,7 @@ namespace AmbiBack
                 selectedAmbiScreen = (AmbiMonitor)sender;
                 selectedAmbiScreen.SetSelected(true);
                 selectedAmbiScreen.SetControlsBySelectedDevice();
+                ShowListTitle();
 
                 // Check Devices for selection first
                 foreach (ListViewItem lvItem in LVDevices.Items)
@@ -1021,8 +1028,13 @@ namespace AmbiBack
                     }
                 }
 
+                // On the page of a system the selected device stays; the card shows its screen areas
+                if (currentSystem != null)
+                {
+                    selectedAmbiScreen.SetSelectedDevice(currentSelectedDevice);
+                }
                 // Preselect last selected device!
-                if (selectedAmbiScreen.GetSelectedDevice() != null)
+                else if (selectedAmbiScreen.GetSelectedDevice() != null)
                 {
                     foreach (ListViewItem deviceListItem in LVDevices.Items)
                     {
@@ -1143,6 +1155,7 @@ namespace AmbiBack
             }
 
             Properties.Settings.Default.szAmbiScreens = szAmbiScreens;
+            StoreLastMonitors();
             Properties.Settings.Default.Save();
 
             // Trigger Save Configuration here!
@@ -1866,7 +1879,6 @@ namespace AmbiBack
                     // Unset old selected device, this will also avoid that Trackbars send data to controller
                     this.currentSelectedDevice = null;
 
-                    tcMain.Visible = true;
                     string szSelectedTab = tcMain.SelectedTab.Name;
 
                     // Tabs depend on the device (debug support) and on Easy / Advanced mode
@@ -1874,7 +1886,7 @@ namespace AmbiBack
                     if (tcMain.TabPages[szSelectedTab] != null)
                         tcMain.SelectedTab = tcMain.TabPages[szSelectedTab];
                     else
-                        tcMain.SelectedTab = tcMain.TabPages["tabMain"];
+                        tcMain.SelectedTab = tabAdvanced;
 
                     // Set Control Defaults
                     this.txtDeviceName.Text = selectedDevice.GetDeviceName();
@@ -2044,6 +2056,7 @@ namespace AmbiBack
             tabMain.Enabled = bEnableOptions;
             btnConfig.Enabled = bEnableOptions;
             btnDelete.Enabled = bEnableOptions;
+            SystemSelectionChanged();
         }
 
         private void LVDevices_ItemChecked(object sender, ItemCheckedEventArgs e)
@@ -2062,6 +2075,7 @@ namespace AmbiBack
                 {
                     hueLight.InGroup = e.Item.Checked;
                     AmbiBack.PhilipsHue.HuePcGroup.MembershipChanged();
+                    HueMembersChanged();
                 }
                 return;
             }
@@ -2070,26 +2084,14 @@ namespace AmbiBack
             {
                 CDevice selectedDevice = (CDevice)e.Item.Tag;
 
-                if (e.Item.Checked && !selectedAmbiScreen.GetDevices().Contains(e.Item.Tag))
+                // The checkboxes belong to the selected monitor; checked for several monitors, a device follows them together
+                List<AmbiMonitor> monitors = MonitorsOf(selectedDevice);
+                if (e.Item.Checked != monitors.Contains(selectedAmbiScreen))
                 {
-                    // Add device to AmbiScreen
-                    selectedAmbiScreen.AddDevice((CDevice)e.Item.Tag);
-
-                    // Start thread if AmbiScreen running
-                    if (selectedAmbiScreen.MonitorEnabled && selectedAmbiScreen.AmbiBackRunning)
-                        selectedDevice.StartThread();
+                    if (e.Item.Checked) monitors.Add(selectedAmbiScreen);
+                    else monitors.Remove(selectedAmbiScreen);
+                    AssignMonitors(selectedDevice, monitors);
                 }
-                if (!e.Item.Checked && selectedAmbiScreen.GetDevices().Contains(e.Item.Tag))
-                {
-                    // Remove device from to AmbiScreen
-                    selectedAmbiScreen.RemoveDevice((CDevice)e.Item.Tag);
-
-                    // Start thread if AmbiScreen running
-                    if (selectedAmbiScreen.MonitorEnabled && selectedAmbiScreen.AmbiBackRunning)
-                        selectedDevice.AbortThread();
-
-                }
-
             }
         }
 

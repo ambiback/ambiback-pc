@@ -195,6 +195,16 @@ namespace AmbiBack
             else
                 return -1;
         }
+        /// <summary>Place and size of this monitor on the Windows desktop; empty when there is none.</summary>
+        public System.Drawing.Rectangle Desktop
+        {
+            get
+            {
+                if (output == null) return System.Drawing.Rectangle.Empty;
+                var b = output.Description.DesktopBounds;
+                return System.Drawing.Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom);
+            }
+        }
         public void DestroyDuplicatedOutput()
         {
             if (this.duplicatedOutput != null)

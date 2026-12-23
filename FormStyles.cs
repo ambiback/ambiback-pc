@@ -95,6 +95,22 @@ namespace AmbiBack
             cbDeviceType.Width = ClientSize.Width - cbDeviceType.Left - pad;
             DialogStyle.Buttons(this, cmdOK, L.T("add"), cmdCancel, ClientSize.Height - DialogStyle.Px(this, 46));
         }
+
+        /// <summary>The type is known: only the address is asked, with a hint that fits the type.</summary>
+        private void ApplyPreset()
+        {
+            Text = lblTitle.Text = L.F("add_heading_of", PresetName);
+            string hint = PresetType == DeviceType.Nanoleaf ? "example_nanoleaf"
+                : PresetType == DeviceType.OpenRgb ? "example_openrgb"
+                : PresetType == DeviceType.AmbiBackController ? "example_host" : "example_ip";
+            label1.Text = L.T("add_prompt_address");
+            label2.Text = L.T(hint);
+            label2.MaximumSize = new Size(txtDevice.Width, 0);
+            chkAutoDiscover.Visible = lblDeviceType.Visible = cbDeviceType.Visible = false;
+            int button = DialogStyle.Px(this, 46);
+            ClientSize = new Size(ClientSize.Width, label2.Bottom + DialogStyle.Px(this, 18) + button);
+            DialogStyle.Buttons(this, cmdOK, L.T("add"), cmdCancel, ClientSize.Height - button);
+        }
     }
 
     public partial class frmConnectHue

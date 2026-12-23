@@ -54,7 +54,7 @@ Andere Firewalls oder Sicherheitspakete (z. B. von einem Virenscanner) brauchen 
 | Die Hue Bridge wird nicht gefunden | Prüfe, ob PC und Bridge im selben Netz sind, und klicke **Suchen**. Hilft das nicht, trage die IP-Adresse von Hand ein (in der Hue-App unter *Einstellungen › Bridges › i*). |
 | „Verbinden“ meldet einen Fehler | Den Link-Knopf an der Bridge drücken und **innerhalb von 30 Sekunden** auf *Verbinden* klicken. |
 | „Ohne Streaming-Schlüssel“ | Die Verbindung stammt von einer älteren Version. Link-Knopf drücken und erneut *Verbinden*. |
-| Die Hue-Lampen bleiben dunkel | Sind Lampen in der Gruppe angehakt (oder über *Lampen auswählen* gewählt)? Ist die Gruppe dem Monitor zugeordnet, und ist der Monitor gestartet? |
+| Die Hue-Lampen bleiben dunkel | Gehören Lampen zur PC-Gruppe (**Monitor** auf der Seite Philips Hue oder *Lampen auswählen*)? Ist die Gruppe dem Monitor zugeordnet, und ist der Monitor gestartet? |
 | Die Lampen flackern oder springen | Nur einen Weg pro Lampe nutzen: PC-Gruppe **oder** ein Bereich aus der Hue-App, nicht beides; keine andere Sync-App (Hue Sync, Hue Sync Box, TV-Sync) gleichzeitig. |
 | „Die Bridge hat schon 20 Entertainment-Bereiche“ | Nicht benötigte Bereiche im Hue-Dialog mit **Löschen…** oder in der Hue-App entfernen. |
 | Eine Lampe fehlt in der Auswahl | Nur Farblampen mit Entertainment-Unterstützung werden angezeigt; Steckdosen und Weißlampen nicht. |
@@ -67,7 +67,7 @@ Andere Firewalls oder Sicherheitspakete (z. B. von einem Virenscanner) brauchen 
 Ja, es erfasst den ganzen Bildschirm über DirectX. Kopiergeschützte Inhalte (manche Streaming-Apps im Browser) können für die Bildschirmerfassung schwarz erscheinen; die Lichtquellen bleiben dann für dieses Fenster dunkel.
 
 **Kann ich mehrere Monitore verwenden?**
-Ja. Jeder Monitor hat eine eigene Karte; schalte **Verwenden** ein und ordne ihm die Geräte zu.
+Ja. Jeder Monitor hat eine eigene Karte; schalte **Verwenden** ein und ordne ihm die Geräte zu. Eine Lampe oder ein LED-Streifen kann auch [mehreren Monitoren zusammen](main-window.md#mehrere-monitore-zusammen) folgen.
 
 **Kann ich AmbiBack-Controller und Hue gleichzeitig nutzen?**
 Ja. Ordne jedes Gerät dem passenden Monitor zu und klicke auf **Alle starten**.
