@@ -34,7 +34,7 @@ The assistant appears after connecting and any time from **Choose Lights…** in
 ![Choose Lights](../images/hue_lamps_en.png)
 
 1. **Tick the lights** that should glow with the screen (at most 10, a limit of the bridge).
-2. **Choose where each light stands:** *Left*, *Right*, *Top*, *Bottom* or a corner. *Automatic* places the lights left and right, then top and bottom. This sets the parts of the picture each light reads.
+2. **Choose where each light stands:** *Left*, *Right*, *Top*, *Bottom* or a corner. *Automatic* places the lights left and right, then top and bottom. This sets the parts of the picture each light reads. *Chosen individually* is shown for lights whose areas or monitor you chose yourself in the main window; they keep that choice until you choose a place here.
 3. **Choose the monitor** the lights glow with, or several together (e.g. *Monitor 1 + 2*). The places then apply to the monitors as one large picture: *Left* is the left edge of the left monitor.
 4. **Apply:** AmbiBack creates or updates the area "AmbiBack PC <computer name>" and links it to the monitor. If the monitor is running, the lights start right away.
 
