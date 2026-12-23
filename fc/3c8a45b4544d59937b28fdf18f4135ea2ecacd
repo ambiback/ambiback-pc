@@ -1,0 +1,21 @@
+docs/de/philips-hue.md
+  s_aa049a65763d2d::t_6d8bb3d6953ef7 37
+docs/en/philips-hue.md
+  s_aa049a65763d2d::t_c4e3169c36f8a1 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc3c8a45b4544d59937b28fdf18f4135ea2ecacd",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
