@@ -1,0 +1,49 @@
+docs/en/philips-hue.md
+  s_aa049a65763d2d::t_b93628bdfd5b49 37
+AmbiMonitor.cs
+  s_aa049a65763d2d::t_e97a18344142b7 333-335,338,341-344,348,806,818-838,840
+frmMain.Style.cs
+  s_aa049a65763d2d::t_62606308d6aeb7 350-352
+  s_aa049a65763d2d::t_e97a18344142b7 80,326-349,353-364,369,372-373,378
+frmMain.Light.cs
+  s_aa049a65763d2d::t_62606308d6aeb7 482
+  s_aa049a65763d2d::t_e97a18344142b7 21-24,104,113-127,146-148,319,323-367,464,469-470,485
+frmMain.Systems.cs
+  s_aa049a65763d2d::t_6b80652f0b48cd 24,27,117,128-130,133,499-541,555-564,566-567,578-579,581-585,588-590,648-649,682-688,700,709,757
+  s_aa049a65763d2d::t_396099d7ca2ebe 314-315,320-329
+  s_aa049a65763d2d::t_2779faf3b21df2 280
+frmMain.Monitors.cs
+  s_aa049a65763d2d::t_e97a18344142b7 90-92,105,185-231
+docs/de/main-window.md
+  s_aa049a65763d2d::t_62606308d6aeb7 37,73
+frmHueLamps.cs
+  s_aa049a65763d2d::t_e97a18344142b7 17-18,29-30
+docs/de/philips-hue.md
+  s_aa049a65763d2d::t_b93628bdfd5b49 37
+AmbiMonitor.Lamps.cs
+  s_aa049a65763d2d::t_e97a18344142b7 42-78
+Localization.cs
+  s_aa049a65763d2d::t_e97a18344142b7 378-381,829-832
+docs/en/main-window.md
+  s_aa049a65763d2d::t_b93628bdfd5b49 37,73
+AmbiMonitor.Style.cs
+  s_aa049a65763d2d::t_e97a18344142b7 89
+Properties/AssemblyInfo.cs
+  s_aa049a65763d2d::t_4699d01579aadc 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f4232c295cc1088024e1ef1772b791ec1a2eea88",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
