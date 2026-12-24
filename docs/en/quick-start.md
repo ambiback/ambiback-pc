@@ -26,14 +26,14 @@ Click **Add System** on the left and choose your lights. AmbiBack shows the step
 
 ## 4. Link lights and monitor
 
-1. Click **Use** on the card of the monitor the lights belong to. The card gets a live preview.
-2. Open the page of the system on the left, select the light and choose its **Monitor**. For Hue the *Choose Lights* assistant has already done this.
+1. Click **Light** on the left. Your monitors are at the top, arranged as in Windows.
+2. Click a lamp in the list, then the side of the monitor where it stands. For an LED strip click the whole monitor. For Hue the *Choose Lights* assistant has already done this.
 
-With one monitor it is even quicker: tick the lamps on the **Light** page.
+More about it: [Light page](main-window.md#light-page).
 
 ## 5. Start
 
-Click **Start** on the monitor card, or **Start All** in the toolbar. The lights now follow the picture.
+Click **Start All** in the toolbar, or the start symbol below a monitor. The lights now follow the picture.
 
 ## 6. Fine-tune
 

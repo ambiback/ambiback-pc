@@ -14,8 +14,8 @@ namespace AmbiBack
     public class frmHueLamps : Form
     {
         /// <summary>Places and their screen sectors (12 sectors counterclockwise from bottom right; see CDevicePhilipsHueLight).</summary>
-        private static readonly string[] PlaceKeys = { "auto", "left", "top_left", "top", "top_right", "right", "bottom_right", "bottom", "bottom_left" };
-        private static readonly int[][] PlaceSectors =
+        internal static readonly string[] PlaceKeys = { "auto", "left", "top_left", "top", "top_right", "right", "bottom_right", "bottom", "bottom_left", "sides", "around" };
+        internal static readonly int[][] PlaceSectors =
         {
             null,
             new[] { 6, 7, 8 },
@@ -26,6 +26,8 @@ namespace AmbiBack
             new[] { 11, 0 },
             new[] { 9, 10, 11 },
             new[] { 8, 9 },
+            new[] { 0, 1, 2, 6, 7, 8 },
+            new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 },
         };
 
         private readonly frmMain mainForm;

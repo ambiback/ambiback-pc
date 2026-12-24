@@ -86,7 +86,7 @@ namespace AmbiBack
             _selected = selected;
             BackColor = selected ? Theme.Card : Theme.Surface;
             lblTitel.ForeColor = selected ? Theme.Accent : Theme.PrimaryText;
-            Invalidate();
+            Invalidate(true);   // with the preview, which is darker on the other cards
         }
 
         /// <summary>Status on the right of the header; "Stopped" when no capture runs.</summary>

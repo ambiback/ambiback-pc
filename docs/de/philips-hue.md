@@ -34,7 +34,7 @@ Der Assistent erscheint nach dem Verbinden und jederzeit über **Lampen auswähl
 ![Lampen auswählen](../images/hue_lamps_de.png)
 
 1. **Lampen anhaken**, die mit dem Bildschirm leuchten sollen (höchstens 10, eine Grenze der Bridge).
-2. **Platz wählen**, an dem jede Lampe steht: *Links*, *Rechts*, *Oben*, *Unten* oder eine Ecke. *Automatisch* verteilt die Lampen links und rechts, dann oben und unten. Daraus ergeben sich die Bildbereiche, die jede Lampe auswertet. *Einzeln gewählt* steht bei Lampen, deren Bereiche oder Monitor du im Hauptfenster selbst gewählt hast; sie behalten diese Auswahl, bis du hier einen Platz wählst.
+2. **Platz wählen**, an dem jede Lampe steht: *Links*, *Rechts*, *Oben*, *Unten*, eine Ecke, *Links und rechts* oder *Rundum*. *Automatisch* verteilt die Lampen links und rechts, dann oben und unten. Daraus ergeben sich die Bildbereiche, die jede Lampe auswertet. *Einzeln gewählt* steht bei Lampen, deren Bereiche oder Monitor du im Hauptfenster selbst gewählt hast; sie behalten diese Auswahl, bis du hier einen Platz wählst.
 3. **Monitor wählen**, mit dem die Lampen leuchten, oder mehrere zusammen (z. B. *Monitor 1 + 2*). Dann gelten die Plätze für die Monitore als ein großes Bild: *Links* ist der linke Rand des linken Monitors.
 4. **Übernehmen**: AmbiBack legt den Bereich „AmbiBack PC <Rechnername>“ an oder passt ihn an und ordnet ihn dem Monitor zu. Läuft der Monitor schon, leuchten die Lampen sofort.
 

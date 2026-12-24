@@ -1108,7 +1108,7 @@ namespace AmbiBack
             this.AmbiScreen_Click((object)panScreens.Controls[0], null);
 
             // Autorun AmbiScreens
-            int iNeededHeight = 100;
+            int iNeededHeight = 100;   // for the cards of all monitors
             foreach (Control myControl in panScreens.Controls)
             {
                 AmbiMonitor myAmbiScreen = (AmbiMonitor)myControl;
@@ -1124,6 +1124,7 @@ namespace AmbiBack
             }
 
             // Autoresize
+            iNeededHeight = Math.Max(iNeededHeight, Px(860));   // the Light page with its map
             if (Screen.FromControl(this).Bounds.Height > iNeededHeight)
             {
                 this.Height = iNeededHeight;

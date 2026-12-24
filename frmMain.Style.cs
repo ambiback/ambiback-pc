@@ -77,6 +77,7 @@ namespace AmbiBack
             LVDevices.DrawColumnHeader += (s, e) => e.DrawDefault = true;
             LVDevices.DrawItem += (s, e) => { if (LVDevices.View != View.Details) e.DrawDefault = true; };
             LVDevices.DrawSubItem += LVDevices_DrawSubItem;
+            KeepSelectionColor(LVDevices);
             chDeviceVersion.DisplayIndex = 2;   // Type, Name, Firmware, Address, Status
             // Empty state: a label inside the list, below the column headers
             lblDevicesEmpty = new Label
@@ -282,7 +283,7 @@ namespace AmbiBack
 
         private void LayoutMonitors()
         {
-            if (layingOutMonitors) return;
+            if (layingOutMonitors || panScreens.Width == 0) return;   // hidden on the Light page
             layingOutMonitors = true;
             try { LayoutMonitorsCore(); } finally { layingOutMonitors = false; }
         }
@@ -322,20 +323,59 @@ namespace AmbiBack
             DrawStatusCell(LVDevices, 3, e);
         }
 
+        /// <summary>The selected device keeps its color also without the focus: its settings are open next to the list.</summary>
+        private static void KeepSelectionColor(ListView list)
+        {
+            EventHandler redraw = (s, e) => { foreach (ListViewItem item in list.SelectedItems) list.Invalidate(item.Bounds); };
+            list.GotFocus += redraw;
+            list.LostFocus += redraw;
+        }
+
+        /// <summary>A cell with text; the first one also has the check box and the symbol.</summary>
+        private void DrawTextCell(ListView list, DrawListViewSubItemEventArgs e)
+        {
+            Rectangle r = e.Bounds;
+            if (e.ColumnIndex == 0) r.Width = list.Columns[0].Width;   // Windows reports the whole row
+            bool sel = e.Item.Selected;
+            using (var b = new SolidBrush(sel ? Theme.Accent : list.BackColor)) e.Graphics.FillRectangle(b, r);
+            int x = r.X + Px(6);
+            if (e.ColumnIndex == 0)
+            {
+                Rectangle icon = e.Item.GetBounds(ItemBoundsPortion.Icon);
+                if (list.CheckBoxes)
+                {
+                    var state = e.Item.Checked ? System.Windows.Forms.VisualStyles.CheckBoxState.CheckedNormal : System.Windows.Forms.VisualStyles.CheckBoxState.UncheckedNormal;
+                    Size box = CheckBoxRenderer.GetGlyphSize(e.Graphics, state);
+                    CheckBoxRenderer.DrawCheckBox(e.Graphics, new Point(icon.Left - box.Width - Px(4), r.Y + (r.Height - box.Height) / 2), state);
+                    if (sel)   // the ticked box has nearly the color of the row
+                        using (var p = new Pen(Color.White))
+                            e.Graphics.DrawRectangle(p, icon.Left - box.Width - Px(4), r.Y + (r.Height - box.Height) / 2, box.Width - 1, box.Height - 1);
+                }
+                ImageList images = list.SmallImageList;
+                int image = images == null ? -1 : string.IsNullOrEmpty(e.Item.ImageKey) ? e.Item.ImageIndex : images.Images.IndexOfKey(e.Item.ImageKey);
+                if (image >= 0 && image < images.Images.Count)
+                    images.Draw(e.Graphics, icon.Left, r.Y + (r.Height - images.ImageSize.Height) / 2, image);
+                x = icon.Right + Px(4);
+            }
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, list.Font, new Rectangle(x, r.Y, Math.Max(0, r.Right - x - Px(2)), r.Height),
+                sel ? Color.White : Theme.PrimaryText,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        }
+
         private void DrawStatusCell(ListView list, int column, DrawListViewSubItemEventArgs e)
         {
             if (e.ColumnIndex != column || !(e.SubItem.Tag is Color))
             {
-                e.DrawDefault = true;
+                DrawTextCell(list, e);
                 return;
             }
-            bool sel = e.Item.Selected, active = sel && list.Focused;   // gray without the focus, like the other cells
-            using (var b = new SolidBrush(active ? SystemColors.Highlight : sel ? SystemColors.Control : list.BackColor))
+            bool active = e.Item.Selected;
+            using (var b = new SolidBrush(active ? Theme.Accent : list.BackColor))
                 e.Graphics.FillRectangle(b, e.Bounds);
             int x = e.Bounds.X + Px(6), size = Px(8);
             Theme.DrawStatusDot(e.Graphics, active ? Color.White : (Color)e.SubItem.Tag, x, e.Bounds.Y + e.Bounds.Height / 2, size);
             var r = new Rectangle(x + size + Px(6), e.Bounds.Y, e.Bounds.Width - size - Px(12), e.Bounds.Height);
-            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, list.Font, r, active ? SystemColors.HighlightText : Theme.PrimaryText,
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, list.Font, r, active ? Color.White : Theme.PrimaryText,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
