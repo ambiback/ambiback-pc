@@ -29,16 +29,21 @@ namespace AmbiBack
         /// <summary>The areas the lamp selected on the Light page follows here, as a mask of the 12 sectors; 0 for none.</summary>
         internal int MarkedAreas { get; set; }
 
-        /// <summary>A line in the selection color outside of the places the selected lamp follows.</summary>
-        internal void DrawMarks(Graphics g, Rectangle pic)
+        /// <summary>
+        /// A line in the selection color outside of the places the selected lamp follows. With zones it is a row of
+        /// boxes like checkboxes: filled where the lamp follows the monitor, empty where it could.
+        /// </summary>
+        internal void DrawMarks(Graphics g, Rectangle pic, bool zones)
         {
-            if (MarkedAreas == 0) return;
-            int line = DialogStyle.Px(this, 3);
-            Rectangle outer = Rectangle.Inflate(pic, DialogStyle.Px(this, 21), DialogStyle.Px(this, 21));
-            using (var b = new SolidBrush(Theme.Accent))
+            if (MarkedAreas == 0 && !zones) return;
+            Rectangle outer = Rectangle.Inflate(pic, DialogStyle.Px(this, zones ? 26 : 21), DialogStyle.Px(this, zones ? 26 : 21));
+            using (var on = new SolidBrush(Theme.Accent))
+            using (var off = new Pen(Theme.ControlBorder))
                 for (int i = 0; i < ScreenAreas.Sectors; i++)
                 {
-                    if ((MarkedAreas & 1 << i) == 0) continue;
+                    bool marked = (MarkedAreas & 1 << i) != 0;
+                    if (!marked && !zones) continue;
+                    int line = DialogStyle.Px(this, zones ? 9 : 3);
                     Rectangle r = ScreenAreas.SectorRectangle(pic, i, 10);
                     switch (i / 3)
                     {
@@ -47,7 +52,10 @@ namespace AmbiBack
                         case 2: r = new Rectangle(outer.Left, r.Top, line, r.Height); break;
                         default: r = new Rectangle(r.Left, outer.Bottom - line, r.Width, line); break;
                     }
-                    g.FillRectangle(b, r);
+                    // A small gap between the zones
+                    if (zones) r = i / 3 % 2 == 0 ? Rectangle.Inflate(r, 0, -2) : Rectangle.Inflate(r, -2, 0);
+                    g.FillRectangle(marked ? on : Brushes.White, r);
+                    if (!marked) g.DrawRectangle(off, r.X, r.Y, r.Width - 1, r.Height - 1);
                 }
         }
 

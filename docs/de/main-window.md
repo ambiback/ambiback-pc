@@ -36,8 +36,10 @@ Oben siehst du alle Monitore an ihrem Platz, mit Live-Vorschau. Der Rahmen um je
 **So legst du fest, wo eine Lampe steht:**
 
 1. Klicke die Lampe in der Liste an.
-2. Klicke am Monitor auf die Seite, an der sie steht. Eine blaue Linie markiert die Stelle.
+2. Klicke im Bild des Monitors auf die Seite, an der sie steht. Die Kästchen dort werden blau.
 3. Steht sie an mehreren Stellen, zum Beispiel links und rechts, klicke auch die anderen Seiten an, gern auch an anderen Monitoren. Die Lampe zeigt dann die Mischung. Ein weiterer Klick entfernt eine Seite; ohne Seite ist die Lampe aus.
+
+**Einzelne Zonen:** Jede Seite hat drei Kästchen außen am Rahmen. Blau gefüllt heißt: Die Lampe folgt dieser Zone. Ein Klick füllt oder leert ein Kästchen, so geht zum Beispiel links und dazu *oben links*. Der Mauszeiger zeigt den Namen der Zone, und unter den Monitoren steht in Worten, wo die Lampe jetzt ist.
 
 LED-Streifen, Controller und Nanoleaf-Panels laufen um ganze Monitore. Klicke die Monitore an, denen sie folgen sollen; mehrere zählen als [ein großes Bild](#mehrere-monitore-zusammen).
 
@@ -92,7 +94,7 @@ Bei mehreren Monitoren bietet **Monitor** auch Kombinationen an, z. B. *Monitor 
 - **LED-Streifen und Nanoleaf-Panels** behandeln die Monitore wie ein großes Bild, angeordnet wie in den Windows-Anzeigeeinstellungen. Der Streifen läuft außen um alle herum; stelle die LED-Zahlen je Seite für alle Monitore zusammen ein.
 - **Lampen mit einer Farbe** zeigen den Mittelwert des Bildrands beider Monitore, eine Hue-Lampe den ihrer Sektoren auf jedem Monitor.
 
-Auf der Seite *Licht* klickst du ganze Seiten an. Auf der Seite des Systems wählst du in *Experte* für eine Lampe mit einer Farbe (Hue, LIFX, Govee, Nanoleaf und OpenRGB im Einfarb-Modus) die Bildbereiche einzeln: Wähle die Lampe aus und klicke auf den Karten die Felder an, auch auf mehreren Karten. So folgt eine Lampe zum Beispiel der linken Seite von Monitor 1 und der rechten Seite von Monitor 2. Die Lampe zeigt den Mittelwert aller angehakten Felder.
+Einzelne Zonen wählst du auf der Seite [„Licht“](#die-seite-licht) am Rahmen der Monitore. Dasselbe geht auf der Seite des Systems in *Experte* für eine Lampe mit einer Farbe (Hue, LIFX, Govee, Nanoleaf und OpenRGB im Einfarb-Modus): Wähle die Lampe aus und klicke auf den Karten die Felder an, auch auf mehreren Karten. So folgt eine Lampe zum Beispiel der linken Seite von Monitor 1 und der rechten Seite von Monitor 2. Die Lampe zeigt den Mittelwert aller angehakten Felder.
 
 ![Eine Lampe mit Bildbereichen auf zwei Monitoren](../images/multi_monitor_de.png)
 
