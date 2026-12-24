@@ -154,6 +154,7 @@
     <Compile Include="FrameBuffer.cs" />
     <Compile Include="FramePacer.cs" />
     <Compile Include="ScreenSpan.cs" />
+    <Compile Include="LightGlow.cs" />
     <Compile Include="MonitorMap.cs">
       <SubType>Component</SubType>
     </Compile>

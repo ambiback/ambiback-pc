@@ -27,6 +27,12 @@ namespace AmbiBack
         public static readonly Color Warning = Color.FromArgb(0x9A, 0x5B, 0x00);          // 5.0:1 on white
 
         // Border of secondary buttons: 3:1 against white (non-text contrast)
+        // The wall behind the monitors of the map: dark, so that white light can be seen on it too
+        public static readonly Color Wall = Color.FromArgb(0x23, 0x28, 0x2F);
+        public static readonly Color WallText = Color.FromArgb(0xF0, 0xF2, 0xF5);         // 13:1 on Wall
+        public static readonly Color WallNoLamp = Color.FromArgb(0x3D, 0x45, 0x4F);
+        public static readonly Color WallHover = Color.FromArgb(0x3A, 0x42, 0x4D);
+        public static readonly Color WallAccent = Color.FromArgb(0x4D, 0xB2, 0xEC);       // 6:1 on Wall
         public static readonly Color ControlBorder = Color.FromArgb(0x93, 0x9B, 0xA6);
         public static readonly Color HoverBack = Color.FromArgb(0xEA, 0xF1, 0xF7);
         public static readonly Color PressedBack = Color.FromArgb(0xD9, 0xE6, 0xF0);

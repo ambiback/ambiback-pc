@@ -566,7 +566,7 @@ namespace AmbiBack
                 placeRow = place;
                 LayoutPage();
             }
-            string hint = HasAreas(device) ? L.T("assign_hint_areas")
+            string hint = HasAreas(device) ? L.T("assign_hint_areas") : place ? L.T("assign_hint_easy")
                 : device != null && FollowedMonitors(device).Count > 1 && device is ILedStripLayout strip && strip.UsesStripLayout ? L.T("assign_hint_strip") : "";
             if (lblAssignHint.Text != hint)
             {

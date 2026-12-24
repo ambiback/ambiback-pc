@@ -31,13 +31,17 @@ New installations start in *Easy*. You can switch at any time; no setting is los
 
 ## Light page
 
-At the top you see all monitors at their place, with a live preview. The frame around each picture shows the colors of the lamps at that place. The symbol below a monitor starts or stops it.
+At the top you see all monitors at their place, with a live preview. Behind them glows the light of your lamps. The symbol below a monitor starts or stops it.
 
 **How to say where a lamp stands:**
 
 1. Click the lamp in the list.
-2. Click the side of the monitor where it stands. A blue line marks the place.
+2. Click into the picture of the monitor, at the side where it stands. The boxes there turn blue.
 3. If it covers several places, for example left and right, click the other sides too, also on other monitors. The lamp then shows the mix. Another click removes a side; without any side the lamp is off.
+
+**Single zones:** each side has three boxes on the outside of the frame. Filled blue means: the lamp follows this zone. A click fills or empties a box, for example the left side plus *top left*. The pointer shows the name of the zone, and below the monitors you read where the lamp is now.
+
+**Preview of the light:** while AmbiBack runs, the wall behind the monitors glows the way the light should look. With a lamp selected, exactly its zones glow in the color it shows right now; a lamp with one color glows the same everywhere, in the average of its zones. For an LED strip you see the colors all around the picture, and with nothing selected the light of all lamps together.
 
 LED strips, controllers and Nanoleaf panels run around whole monitors. Click the monitors they should follow; several count as [one large picture](#several-monitors-together).
 
@@ -92,7 +96,7 @@ With more than one monitor, **Monitor** also offers combinations such as *Monito
 - **LED strips and Nanoleaf panels** treat the monitors as one large picture, arranged as in the Windows display settings. The strip runs around the outside of all of them; set the LED counts per side for all monitors together.
 - **Lamps with one color** show the average of the edges of both monitors, a Hue light that of its sectors on each monitor.
 
-On the *Light* page you click whole sides. On the page of the system you choose, in *Expert*, the screen areas of a lamp with one color (Hue, LIFX, and Govee, Nanoleaf and OpenRGB in a one-color mode) one by one: select the lamp and click the fields on the cards, also on several cards. A lamp can follow the left side of monitor 1 and the right side of monitor 2, for example. It shows the average of all ticked fields.
+You choose single zones on the [Light page](#light-page), on the frame of the monitors. The same works on the page of the system, in *Expert*, for a lamp with one color (Hue, LIFX, and Govee, Nanoleaf and OpenRGB in a one-color mode): select the lamp and click the fields on the cards, also on several cards. A lamp can follow the left side of monitor 1 and the right side of monitor 2, for example. It shows the average of all ticked fields.
 
 ![A lamp with screen areas on two monitors](../images/multi_monitor_en.png)
 

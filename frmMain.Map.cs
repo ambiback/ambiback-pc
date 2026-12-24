@@ -17,9 +17,15 @@ namespace AmbiBack
         private void InitMap()
         {
             map = new MonitorMap(GetMonitors);
-            map.SideClicked += (monitor, side) => ToggleSide(SelectedDevice, monitor, side);
+            map.AreasClicked += (monitor, areas) => ToggleAreas(SelectedDevice, monitor, areas);
             map.MonitorClicked += monitor => ToggleMonitor(SelectedDevice, monitor);
             map.MonitorSelected += SelectMonitorOnMap;
+            map.OneColor = () =>
+            {
+                CDevice device = SelectedDevice;
+                int[] now = device != null && CanPlace(device) ? CurrentColors(device, GetMonitors()) : null;
+                return now == null ? (Color?)null : Color.FromArgb(now[0]);
+            };
             lblMapHint = new Label { AutoSize = false, AutoEllipsis = true, UseMnemonic = false, ForeColor = Theme.PrimaryText, BackColor = Theme.Card, TextAlign = ContentAlignment.MiddleLeft };
             lnkNumbers = new LinkLabel { AutoSize = true, LinkColor = Theme.Accent, ActiveLinkColor = Theme.AccentHover, BackColor = Theme.Card };
             lnkNumbers.LinkClicked += (s, e) => MonitorNumber.ShowAll(this, GetMonitors());
@@ -55,11 +61,30 @@ namespace AmbiBack
         private void ShowMapFor(CDevice device)
         {
             map.Mode = device == null ? MonitorMap.ClickMode.Select : CanPlace(device) ? MonitorMap.ClickMode.Sides : MonitorMap.ClickMode.Monitors;
+            map.Device = device;
             map.ShowSelected = advancedMode;
             string text = device == null ? L.T("map_hint_none") : L.F(CanPlace(device) ? "map_hint_sides" : "map_hint_monitors", device.GetDeviceName());
+            string now = PlaceNow(device);
+            if (now != null) text += Environment.NewLine + now;
             if (lblMapHint.Text != text) lblMapHint.Text = text;
             map.AccessibleDescription = text;
             map.Invalidate();
+        }
+
+        /// <summary>Where the lamp is at the moment, in words, from the left monitor to the right one.</summary>
+        private string PlaceNow(CDevice device)
+        {
+            if (device == null) return null;
+            List<AmbiMonitor> monitors = LightIsOn(device) ? FollowedMonitors(device) : new List<AmbiMonitor>();
+            if (monitors.Count == 0) return L.T("map_now_off");
+            if (!CanPlace(device)) return L.F("map_now", MonitorText(monitors));
+            ScreenAreas areas = CurrentAreas(device);
+            monitors.Sort((a, b) => a.Desktop.X != b.Desktop.X ? a.Desktop.X.CompareTo(b.Desktop.X) : a.Desktop.Y.CompareTo(b.Desktop.Y));
+            var parts = new List<string>();
+            foreach (AmbiMonitor mon in monitors)
+                if (areas.Mask(mon.ScreenKey) != 0)
+                    parts.Add(mon.Title + ": " + MonitorMap.PlaceText(areas.Mask(mon.ScreenKey)));
+            return L.F("map_now", string.Join(" · ", parts));
         }
 
         /// <summary>
@@ -83,14 +108,16 @@ namespace AmbiBack
             AmbiScreen_Click(monitor, EventArgs.Empty);
         }
 
-        /// <summary>A lamp stands at this side of a monitor, or no longer. Without any side it is off.</summary>
-        internal void ToggleSide(CDevice device, AmbiMonitor monitor, int side)
+        /// <summary>A lamp follows this side or zone of a monitor (a mask of the sectors), or no longer. Without any it is off.</summary>
+        internal void ToggleAreas(CDevice device, AmbiMonitor monitor, int bits)
         {
             if (device == null || !CanPlace(device)) return;
             bool on = LightIsOn(device) && FollowedMonitors(device).Count > 0;
-            // From "all around", which is also how a new lamp starts, the first click chooses this side
-            ScreenAreas areas = on && PlaceMask(device) != ScreenAreas.AllSectors ? CurrentAreas(device) : ScreenAreas.None;
-            int bits = 7 << side * 3, mask = areas.Mask(monitor.ScreenKey);
+            // From "all around", which is also how a new lamp starts, a click on a side chooses just this side.
+            // A zone is a box that is only filled or emptied
+            bool only = (bits & (bits - 1)) != 0 && PlaceMask(device) == ScreenAreas.AllSectors;
+            ScreenAreas areas = on && !only ? CurrentAreas(device) : ScreenAreas.None;
+            int mask = areas.Mask(monitor.ScreenKey);
             int next = (mask & bits) == bits ? mask & ~bits : mask | bits;
             for (int i = 0; i < ScreenAreas.Sectors; i++)
                 areas = areas.With(monitor.ScreenKey, i, (next & 1 << i) != 0);
@@ -138,7 +165,7 @@ namespace AmbiBack
             int right = Math.Min(Px(420), Math.Max(Px(330), (area.Width - 2 * left) * 42 / 100));
             int listWidth = Math.Max(Px(260), area.Width - 2 * left - gap - right), x = left + listWidth + gap;
             // The settings need their height; the map takes the rest up to a size that shows enough
-            int lamp = LampHeight(), common = LayoutLight(right), hint = Px(30);
+            int lamp = LampHeight(), common = LayoutLight(right), hint = Px(44);
             int mapHeight = Math.Max(Px(150), Math.Min(Px(380), area.Height - y - hint - Px(6) - Math.Max(common + lamp, Px(230))));
             map.SetBounds(left, y, area.Width - 2 * left, mapHeight);
             lblMapHint.SetBounds(left - Px(3), map.Bottom, map.Width, hint);
