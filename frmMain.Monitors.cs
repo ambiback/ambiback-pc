@@ -87,8 +87,9 @@ namespace AmbiBack
                 if (device is CDeviceHueEntertainment area && area.PcGroup && monitors.Count > 0)
                     foreach (CDevicePhilipsHueLight member in HuePcGroup.Members()) member.Areas = ScreenAreas.None;
                 // Chosen areas stay while they fit, also when a lamp is only switched off
-                else if (monitors.Count > 0 && !monitors.Select(m => m.ScreenKey).OrderBy(k => k).SequenceEqual(device.Areas.Keys))
-                    device.Areas = ScreenAreas.None;
+                else if (monitors.Count > 0 && !device.Areas.IsEmpty && !monitors.Select(m => m.ScreenKey).OrderBy(k => k).SequenceEqual(device.Areas.Keys))
+                    // A place such as "left" moves along to the other monitors
+                    device.Areas = PlaceMask(device) is int mask && mask != 0 ? ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), mask) : ScreenAreas.None;
                 SetMonitors(device, monitors);
             }
             ShowAreas();
@@ -101,7 +102,7 @@ namespace AmbiBack
             {
                 FixGroupAreas(MonitorsOf(HuePcGroup.FindDevice()));
                 // The same places on each monitor. On the joined picture a lamp at the right would only follow the right monitor
-                lamp.Areas = ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), ScreenAreas.ToMask(lamp.ScreenSectors));
+                lamp.Areas = ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), PlaceMask(lamp) ?? ScreenAreas.ToMask(lamp.ScreenSectors));
             }
             ListViewItem item = ListItemOf(lamp);   // its checkbox is the membership in the PC group
             if (item != null) item.Checked = monitors.Count > 0;
@@ -181,7 +182,53 @@ namespace AmbiBack
 
         private bool HasAreas(CDevice device)
         {
-            return advancedMode && (device is CDevicePhilipsHueLight || device is CDeviceLedStrip strip && strip.OneColor);
+            return advancedMode && CanPlace(device);
+        }
+
+        /// <summary>Lamps with one color follow a place at the edge of the screen; strips have their layout.</summary>
+        private static bool CanPlace(CDevice device)
+        {
+            return device is CDevicePhilipsHueLight || device is CDeviceLedStrip strip && strip.OneColor;
+        }
+
+        /// <summary>The areas of a lamp when they are the same on each of its monitors, otherwise null.</summary>
+        private static int? PlaceMask(CDevice device)
+        {
+            if (device.Areas.IsEmpty)
+                return device is CDevicePhilipsHueLight lamp ? ScreenAreas.ToMask(lamp.ScreenSectors) : ScreenAreas.AllSectors;
+            List<int> masks = device.Areas.Keys.Select(k => device.Areas.Mask(k)).Distinct().ToList();
+            return masks.Count == 1 ? masks[0] : (int?)null;
+        }
+
+        /// <summary>Puts a lamp at a place, on each of its monitors.</summary>
+        private void SetPlace(CDevice device, int mask)
+        {
+            if (device is CDevicePhilipsHueLight lamp)
+            {
+                lamp.ScreenSectors = ScreenAreas.ToSectors(mask);
+                if (!lamp.Areas.IsEmpty)
+                {
+                    lamp.Areas = ScreenAreas.OnEach(lamp.Areas.Keys, mask);
+                    if (lamp.InGroup) UpdateHueGroup();
+                }
+            }
+            else
+            {
+                List<AmbiMonitor> monitors = MonitorsOf(device);
+                if (monitors.Count == 0) return;
+                device.Areas = mask == ScreenAreas.AllSectors ? ScreenAreas.None : ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), mask);
+            }
+            ShowAreas();
+            RefreshSystemPage();
+            UpdateDeviceSummary();
+        }
+
+        /// <summary>Light page: the monitor cards mark the places of the selected lamp in the selection color.</summary>
+        private void MarkSelectedLamp()
+        {
+            CDevice device = SelectedDevice;
+            ScreenAreas areas = device != null && LightIsOn(device) && FollowedMonitors(device).Count > 0 ? CurrentAreas(device) : ScreenAreas.None;
+            foreach (AmbiMonitor mon in GetMonitors()) mon.MarkedAreas = areas.Mask(mon.ScreenKey);
         }
 
         /// <summary>Expert, page of a system: every monitor card shows which of its areas the selected lamp follows.</summary>

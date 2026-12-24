@@ -39,6 +39,43 @@ namespace AmbiBack
             lampsDrawn = draw;
         }
 
+        private int markedAreas;
+
+        /// <summary>The areas the lamp selected on the Light page follows here, as a mask of the 12 sectors; 0 for none.</summary>
+        internal int MarkedAreas
+        {
+            get { return markedAreas; }
+            set
+            {
+                if (markedAreas == value) return;
+                markedAreas = value;
+                if (lampView) Invalidate();
+            }
+        }
+
+        /// <summary>A line in the selection color outside of the places the selected lamp follows.</summary>
+        private void DrawMarks(Graphics g)
+        {
+            if (!lampView || markedAreas == 0) return;
+            int line = DialogStyle.Px(this, 3);
+            Rectangle outer = Rectangle.Inflate(monPreview.Bounds, DialogStyle.Px(this, 21), DialogStyle.Px(this, 21));
+            Rectangle pic = monPreview.Bounds;
+            using (var b = new SolidBrush(Theme.Accent))
+                for (int i = 0; i < ScreenAreas.Sectors; i++)
+                {
+                    if ((markedAreas & 1 << i) == 0) continue;
+                    Rectangle r = ScreenAreas.SectorRectangle(pic, i, 10);
+                    switch (i / 3)
+                    {
+                        case 0: r = new Rectangle(outer.Right - line, r.Top, line, r.Height); break;
+                        case 1: r = new Rectangle(r.Left, outer.Top, r.Width, line); break;
+                        case 2: r = new Rectangle(outer.Left, r.Top, line, r.Height); break;
+                        default: r = new Rectangle(r.Left, outer.Bottom - line, r.Width, line); break;
+                    }
+                    g.FillRectangle(b, r);
+                }
+        }
+
         private void DrawLamps(Graphics g)
         {
             if (!lampView || !AmbiBackRunning || !MonitorEnabled) return;

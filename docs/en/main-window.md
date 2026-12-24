@@ -34,6 +34,7 @@ New installations start in *Easy*. You can switch at any time; no setting is los
 - **Brightness** applies to all lamps together. 100 % is the brightness set for each lamp.
 - **Look:** *Calm* changes the colors slowly and softly, *Normal* follows the screen directly, *Vivid* makes the colors stronger than on the screen.
 - **Lamps:** the checkbox switches a lamp on or off. A lamp you switch on again returns to its last monitor; a lamp without one goes to the selected monitor. The small color field shows what the lamp shows at the moment.
+- **Monitor and place of the selected lamp:** click a lamp. Below the list you set which monitor it follows and where it stands: *Left*, *Right*, *Left and right*, *Top*, a corner or *All around*. The blue lines on the monitor cards show these places. With several monitors, the place applies to each of them. LED strips have no place but their LED layout on the page of the system.
 
 Settings of a single lamp still apply; brightness and look are added on top.
 
@@ -69,7 +70,7 @@ There is one card per connected monitor with a live preview and its state (e.g. 
 **Choosing screen areas:** select a device on the page of its system. The card of its monitor then shows which parts of the picture it reads:
 
 - **AmbiBack controller:** the number of LEDs *vertical* and *horizontal*, and with the boxes in the corners where the LED strip starts and in which direction it runs (the arrows show the path).
-- **Hue light:** twelve sectors along the screen edge (three each on the right, top, left and bottom). Ticked sectors are averaged, so a light to the left of the monitor gets the left sectors. The easiest way is the [Choose Lights](philips-hue.md#step-2-choose-lights) assistant.
+- **Hue light:** twelve sectors along the screen edge (three each on the right, top, left and bottom). Ticked sectors are averaged, so a light to the left of the monitor gets the left sectors. The easiest way is **Place** or the [Choose Lights](philips-hue.md#step-2-choose-lights) assistant.
 - **Hue entertainment area:** no sectors; the areas follow the positions of the lights in the area (see [Entertainment areas from the Hue app](philips-hue.md#entertainment-areas-from-the-hue-app)).
 
 ### Several monitors together

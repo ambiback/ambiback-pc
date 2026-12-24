@@ -21,10 +21,10 @@ namespace AmbiBack
         private DeviceFamily otherFamily;
 
         private Panel pnlSystem;
-        private Label lblSystemTitle, lblSystemInfo, lblSystemSteps, lblAssign, lblAssignHint;
+        private Label lblSystemTitle, lblSystemInfo, lblSystemSteps, lblAssign, lblPlace, lblAssignHint;
         private FlowLayoutPanel flSystemActions;
         private ListView lvSystem;
-        private ComboBox cbAssign;
+        private ComboBox cbAssign, cbPlace;
 
         private DeviceFamily currentSystem;   // null: the Light page
         private DeviceFamily setupSystem;     // opened to set it up, before it has a device
@@ -114,6 +114,7 @@ namespace AmbiBack
             };
             lvSystem.DrawColumnHeader += (s, e) => e.DrawDefault = true;
             lvSystem.DrawSubItem += (s, e) => DrawStatusCell(lvSystem, 2, e);
+            KeepSelectionColor(lvSystem);
             lvSystem.SelectedIndexChanged += (s, e) =>
             {
                 if (!syncingSystem && lvSystem.SelectedItems.Count > 0)
@@ -124,9 +125,12 @@ namespace AmbiBack
             cbAssign = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
             lblAssignHint = new Label { AutoSize = true, ForeColor = Theme.SecondaryText, Visible = false };
             cbAssign.SelectionChangeCommitted += (s, e) => AssignFromPage();
+            lblPlace = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            cbPlace = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            cbPlace.SelectionChangeCommitted += (s, e) => PlaceFromPage(cbPlace);
 
             pnlSystem = new Panel { BackColor = Theme.Card, Visible = false };
-            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, lblSystemSteps, flSystemActions, lvSystem, lblAssign, cbAssign, lblAssignHint });
+            pnlSystem.Controls.AddRange(new Control[] { lblSystemTitle, lblSystemInfo, lblSystemSteps, flSystemActions, lvSystem, lblAssign, cbAssign, lblPlace, cbPlace, lblAssignHint });
             tsConMain.ContentPanel.Controls.Add(pnlSystem);
 
             // The pages place these two themselves
@@ -273,6 +277,7 @@ namespace AmbiBack
                 FillSystemActions();
             }
             ShowMonitorSetup();
+            if (family == null) RefreshLights();
             RefreshSystemPage();
             // A device that was selected before keeps the selection; its monitor becomes the active card
             if (family != null && changed && DevicesOf(family).Count > 0) SelectOnSystemPage(SelectedDevice);
@@ -306,10 +311,22 @@ namespace AmbiBack
             SelectDevice(device);
         }
 
+        private bool selectionPending;
+
         /// <summary>The selection in the list of all devices changed: from a page, a menu or a monitor card.</summary>
         private void SystemSelectionChanged()
         {
             CDevice device = SelectedDevice;
+            if (pnlSystem != null && currentSystem == null && IsHandleCreated && !selectionPending)
+            {
+                // The settings below the list. Afterwards: a change arrives as "nothing selected" first
+                selectionPending = true;
+                BeginInvoke((Action)(() =>
+                {
+                    selectionPending = false;
+                    if (!IsDisposed) RefreshLights();
+                }));
+            }
             if (pnlSystem == null || currentSystem == null || device == null) return;
             if (!currentSystem.Contains(device))
                 ShowSystem(FamilyOf(device));
@@ -479,7 +496,49 @@ namespace AmbiBack
         // What the entries of the monitor box stand for
         private readonly List<List<AmbiMonitor>> assignChoices = new List<List<AmbiMonitor>>();
 
-        private void FillAssign(CDevice device)
+        /// <summary>The entries of the box for the place; the last one is only there for areas chosen one by one.</summary>
+        private void FillPlace(ComboBox box, CDevice device)
+        {
+            if (device == null || !CanPlace(device)) return;
+            var texts = new List<string>();
+            for (int i = 1; i < frmHueLamps.PlaceKeys.Length; i++) texts.Add(L.T("hue_pos_" + frmHueLamps.PlaceKeys[i]));
+            int? mask = PlaceMask(device);
+            int index = mask.HasValue ? Array.FindIndex(PlaceMasks, m => m == mask.Value) : -1;
+            if (index < 0)
+            {
+                index = texts.Count;
+                texts.Add(L.T("hue_pos_own"));
+            }
+            FillBox(box, texts, index);
+            box.Enabled = LightIsOn(device);
+        }
+
+        private static readonly int[] PlaceMasks = Array.ConvertAll(System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Skip(frmHueLamps.PlaceSectors, 1)),
+            sectors => System.Linq.Enumerable.Aggregate(sectors, 0, (mask, s) => mask | 1 << s));
+
+        private static void FillBox(ComboBox box, List<string> texts, int index)
+        {
+            bool same = box.Items.Count == texts.Count;
+            for (int i = 0; same && i < texts.Count; i++)
+                same = (string)box.Items[i] == texts[i];
+            if (!same)
+            {
+                box.Items.Clear();
+                box.Items.AddRange(texts.ToArray());
+            }
+            if (box.SelectedIndex != index) box.SelectedIndex = index;
+        }
+
+        private void PlaceFromPage(ComboBox box)
+        {
+            CDevice device = SelectedDevice;
+            if (device == null || !CanPlace(device) || box.SelectedIndex < 0 || box.SelectedIndex >= PlaceMasks.Length) return;
+            if (PlaceMask(device) == PlaceMasks[box.SelectedIndex]) return;
+            SetPlace(device, PlaceMasks[box.SelectedIndex]);
+        }
+
+        /// <summary>Fills a box with the monitors to choose from; both pages show the same selected device.</summary>
+        private void FillMonitorBox(ComboBox box, CDevice device)
         {
             assignChoices.Clear();
             assignChoices.AddRange(MonitorChoices());
@@ -493,18 +552,20 @@ namespace AmbiBack
             assignChoices.Add(new List<AmbiMonitor>());
             texts.Add(L.T("follows_none"));
 
-            bool same = cbAssign.Items.Count == texts.Count;
-            for (int i = 0; same && i < texts.Count; i++)
-                same = (string)cbAssign.Items[i] == texts[i];
-            if (!same)
-            {
-                cbAssign.Items.Clear();
-                cbAssign.Items.AddRange(texts.ToArray());
-            }
-            int index = follows != null ? texts.IndexOf(follows) : -1;
-            if (cbAssign.SelectedIndex != index) cbAssign.SelectedIndex = index;
-            cbAssign.Enabled = device != null;
+            FillBox(box, texts, follows != null ? texts.IndexOf(follows) : -1);
+            box.Enabled = device != null;
+        }
 
+        private void FillAssign(CDevice device)
+        {
+            FillMonitorBox(cbAssign, device);
+            bool place = device != null && CanPlace(device);
+            FillPlace(cbPlace, device);
+            if (place != placeRow)
+            {
+                placeRow = place;
+                LayoutPage();
+            }
             string hint = HasAreas(device) ? L.T("assign_hint_areas")
                 : device != null && FollowedMonitors(device).Count > 1 && device is ILedStripLayout strip && strip.UsesStripLayout ? L.T("assign_hint_strip") : "";
             if (lblAssignHint.Text != hint)
@@ -514,12 +575,19 @@ namespace AmbiBack
             }
         }
 
+        private bool placeRow;
+
         private void AssignFromPage()
         {
+            AssignFrom(cbAssign);
+        }
+
+        private void AssignFrom(ComboBox box)
+        {
             CDevice device = SelectedDevice;
-            if (device == null || cbAssign.SelectedIndex < 0) return;
-            if (cbAssign.Text == FollowsText(device)) return;
-            List<AmbiMonitor> monitors = assignChoices[cbAssign.SelectedIndex];
+            if (device == null || box.SelectedIndex < 0) return;
+            if (box.Text == FollowsText(device)) return;
+            List<AmbiMonitor> monitors = assignChoices[box.SelectedIndex];
             AssignMonitors(device, monitors);
             if (monitors.Count > 0 && !monitors.Contains(selectedAmbiScreen))
                 AmbiScreen_Click(monitors[0], EventArgs.Empty);
@@ -577,7 +645,8 @@ namespace AmbiBack
             if (!system)
             {
                 int top = LayoutLight(area.Width);
-                var rest = new Rectangle(0, top, area.Width, Math.Max(0, area.Height - top));
+                int below = LayoutLamp(area);
+                var rest = new Rectangle(0, top, area.Width, Math.Max(0, area.Height - top - below));
                 LVDevices.Bounds = rest;
                 lvLights.Bounds = new Rectangle(Px(8), rest.Y, Math.Max(0, rest.Width - Px(8)), rest.Height);
                 FitLampColumns(lvLights.Width);
@@ -610,6 +679,13 @@ namespace AmbiBack
                 lblAssign.SetBounds(left - Px(3), y, label, cbAssign.Height);
                 cbAssign.SetBounds(left + label, y, Math.Min(Px(260), w - label), cbAssign.Height);
                 y += cbAssign.Height + Px(12);
+                if (placeRow)
+                {
+                    y -= Px(4);
+                    lblPlace.SetBounds(left - Px(3), y, label, cbPlace.Height);
+                    cbPlace.SetBounds(left + label, y, cbAssign.Width, cbPlace.Height);
+                    y += cbPlace.Height + Px(12);
+                }
                 if (lblAssignHint.Text.Length > 0 && !setup)
                 {
                     lblAssignHint.MaximumSize = new Size(w - label, 0);
@@ -621,6 +697,7 @@ namespace AmbiBack
                 tcMain.SetBounds(Px(8), y, area.Width - 2 * Px(8), Math.Max(0, area.Height - y - Px(4)));
             }
             pnlLight.Visible = !system;
+            pnlLamp.Visible = !system && SelectedDevice != null;
             lvLights.Visible = lamps;
             LVDevices.Visible = !system && !lamps;
             EnsureDeviceList();
@@ -629,6 +706,7 @@ namespace AmbiBack
             lblSystemSteps.Visible = setup;
             lblAssignHint.Visible = system && !setup && lblAssignHint.Text.Length > 0;
             lvSystem.Visible = lblAssign.Visible = cbAssign.Visible = system && !setup;
+            lblPlace.Visible = cbPlace.Visible = system && !setup && placeRow;
         }
 
         /// <summary>
@@ -676,6 +754,7 @@ namespace AmbiBack
             lblAssign.Text = L.T("dev_monitor");
             lvSystem.AccessibleName = L.T("nav_systems");
             cbAssign.AccessibleName = L.T("dev_monitor");
+            lblPlace.Text = cbPlace.AccessibleName = L.T("lamp_place");
             ApplyLightTexts();
             RebuildSystemPage();
         }

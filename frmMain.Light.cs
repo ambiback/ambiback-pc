@@ -18,6 +18,10 @@ namespace AmbiBack
         private readonly RadioButton[] rbLook = new RadioButton[3];   // index = LightLookMode
         private Panel pnlLook;
         private ListView lvLights;
+        private Panel pnlLamp;
+        private Label lblLampName, lblLampMonitor, lblLampPlace;
+        private ComboBox cbLampMonitor, cbLampPlace;
+        private LinkLabel lnkLampMore;
         private Timer lampTimer, lightSaveTimer;
         private bool syncingLights;
         private int pendingToggles;
@@ -97,6 +101,7 @@ namespace AmbiBack
             };
             lvLights.DrawColumnHeader += (s, e) => e.DrawDefault = true;
             lvLights.DrawSubItem += DrawLightCell;
+            KeepSelectionColor(lvLights);
             lvLights.ItemChecked += LightChecked;
             lvLights.SelectedIndexChanged += (s, e) =>
             {
@@ -104,6 +109,21 @@ namespace AmbiBack
                     SelectDevice(lvLights.SelectedItems[0].Tag as CDevice);
             };
             tsConMain.ContentPanel.Controls.Add(lvLights);
+
+            // Below the list: where the selected lamp is
+            pnlLamp = new Panel { BackColor = Theme.Card, Visible = false };
+            pnlLamp.Paint += (s, e) => { using (var p = new Pen(Theme.Separator)) e.Graphics.DrawLine(p, Px(14), 0, pnlLamp.Width - Px(14), 0); };
+            lblLampName = new Label { AutoSize = false, AutoEllipsis = true, UseMnemonic = false, Font = Theme.SectionFont, ForeColor = Theme.PrimaryText, TextAlign = ContentAlignment.MiddleLeft };
+            lblLampMonitor = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            cbLampMonitor = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            cbLampMonitor.SelectionChangeCommitted += (s, e) => AssignFrom(cbLampMonitor);
+            lblLampPlace = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
+            cbLampPlace = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            cbLampPlace.SelectionChangeCommitted += (s, e) => PlaceFromPage(cbLampPlace);
+            lnkLampMore = new LinkLabel { AutoSize = true, LinkColor = Theme.Accent, ActiveLinkColor = Theme.AccentHover };
+            lnkLampMore.LinkClicked += (s, e) => { if (SelectedDevice != null) ShowSystem(FamilyOf(SelectedDevice)); };
+            pnlLamp.Controls.AddRange(new Control[] { lblLampName, lblLampMonitor, cbLampMonitor, lblLampPlace, cbLampPlace, lnkLampMore });
+            tsConMain.ContentPanel.Controls.Add(pnlLamp);
 
             lightSaveTimer = new Timer { Interval = 800 };
             lightSaveTimer.Tick += (s, e) => SaveLight();
@@ -123,6 +143,9 @@ namespace AmbiBack
             rbLook[(int)LightLookMode.Vivid].Text = L.T("look_vivid");
             lblOwnValues.Text = L.T("light_own_values");
             lvLights.AccessibleName = L.T("light_lamps");
+            lblLampMonitor.Text = cbLampMonitor.AccessibleName = L.T("dev_monitor");
+            lblLampPlace.Text = cbLampPlace.AccessibleName = L.T("lamp_place");
+            lnkLampMore.Text = L.T("lamp_more");
             ShowListTitle();
             ShowLookHint();
             lvLights.Columns.Clear();   // built again with the new texts
@@ -293,7 +316,53 @@ namespace AmbiBack
             {
                 syncingLights = false;
             }
+            if (ShowLampSettings()) layout = true;
             if (layout) LayoutPage();
+        }
+
+        private CDevice shownLamp;
+        private bool shownPlace;
+
+        /// <summary>Name, monitor and place of the selected lamp; true when the rows below the list changed.</summary>
+        private bool ShowLampSettings()
+        {
+            if (currentSystem != null) return false;
+            CDevice device = SelectedDevice;
+            bool place = device != null && CanPlace(device), changed = place != shownPlace || (device == null) != (shownLamp == null);
+            shownLamp = device;
+            shownPlace = place;
+            if (device != null)
+            {
+                lblLampName.Text = device.GetDeviceName();
+                FillMonitorBox(cbLampMonitor, device);
+                FillPlace(cbLampPlace, device);
+            }
+            MarkSelectedLamp();
+            return changed;
+        }
+
+        /// <summary>Places the settings of the selected lamp at the bottom of the page; returns their height.</summary>
+        private int LayoutLamp(Size area)
+        {
+            CDevice device = SelectedDevice;
+            if (device == null) return 0;
+            int left = Px(14), label = Px(110), w = Math.Max(Px(260), area.Width - 2 * left), box = Math.Min(Px(260), w - label), y = Px(10);
+            lblLampName.SetBounds(left - Px(3), y, w, Px(24));
+            y += Px(30);
+            lblLampMonitor.SetBounds(left - Px(3), y, label, cbLampMonitor.Height);
+            cbLampMonitor.SetBounds(left + label, y, box, cbLampMonitor.Height);
+            y += cbLampMonitor.Height + Px(8);
+            lblLampPlace.Visible = cbLampPlace.Visible = CanPlace(device);
+            if (CanPlace(device))
+            {
+                lblLampPlace.SetBounds(left - Px(3), y, label, cbLampPlace.Height);
+                cbLampPlace.SetBounds(left + label, y, box, cbLampPlace.Height);
+                y += cbLampPlace.Height + Px(8);
+            }
+            lnkLampMore.Location = new Point(left + label - Px(3), y);
+            y += lnkLampMore.Height + Px(12);
+            pnlLamp.SetBounds(0, Math.Max(0, area.Height - y), area.Width, y);
+            return y;
         }
 
         private bool ownValues;
@@ -392,13 +461,13 @@ namespace AmbiBack
             var device = e.Item.Tag as CDevice;
             if (e.ColumnIndex != 2 || device == null)
             {
-                e.DrawDefault = true;
+                DrawTextCell(lvLights, e);
                 return;
             }
             bool live = lampColors.TryGetValue(device, out int[] colors), on = LightIsOn(device);
             Color color = !on ? Theme.ControlBorder : device.IsSerial() ? Theme.Accent : device.IsOnline() ? Theme.Success : Theme.ControlBorder;
-            bool sel = e.Item.Selected, active = sel && lvLights.Focused;
-            using (var b = new SolidBrush(active ? SystemColors.Highlight : sel ? SystemColors.Control : lvLights.BackColor))
+            bool active = e.Item.Selected;
+            using (var b = new SolidBrush(active ? Theme.Accent : lvLights.BackColor))
                 e.Graphics.FillRectangle(b, e.Bounds);
             int box = Px(24), x = e.Bounds.X + Px(6), middle = e.Bounds.Y + e.Bounds.Height / 2;
             if (live)
@@ -410,10 +479,10 @@ namespace AmbiBack
                 using (var p = new Pen(active ? Color.White : Theme.ControlBorder)) e.Graphics.DrawRectangle(p, bar);
             }
             else
-                Theme.DrawStatusDot(e.Graphics, color, x + (box - Px(8)) / 2, middle, Px(8));
+                Theme.DrawStatusDot(e.Graphics, active ? Color.White : color, x + (box - Px(8)) / 2, middle, Px(8));
             var r = new Rectangle(x + box + Px(6), e.Bounds.Y, e.Bounds.Width - box - Px(14), e.Bounds.Height);
             TextRenderer.DrawText(e.Graphics, e.SubItem.Text, lvLights.Font, r,
-                active ? SystemColors.HighlightText : on ? Theme.PrimaryText : Theme.SecondaryText,
+                active ? Color.White : on ? Theme.PrimaryText : Theme.SecondaryText,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
         #endregion

@@ -328,29 +328,24 @@ namespace AmbiBack
                         long lCurrentTimeTicks = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
                         if (lCurrentTimeTicks > (this.lScreenLastUpdate + 100))
                         {
-                            bool bDim = CGlobals.mainForm.selectedAmbiScreen != null &&
-                                CGlobals.mainForm.selectedAmbiScreen.Name != this.Name;
                             lock (this.previewLock)
                             {
-                                // Reuse the preview bitmap; only the capture thread writes it, Paint reads it under previewLock
-                                if (this.bmpScreen == null || this.bmpScreen.Size != bmpScreenshot.Size)
+                                // Kept in the size of the preview; only the capture thread writes it, Paint reads it under previewLock
+                                Size size = monPreview.Size;
+                                if (this.bmpScreen == null || this.bmpScreen.Size != size)
                                 {
                                     if (this.bmpScreen != null) this.bmpScreen.Dispose();
-                                    this.bmpScreen = new Bitmap(bmpScreenshot.Width, bmpScreenshot.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+                                    this.bmpScreen = new Bitmap(Math.Max(1, size.Width), Math.Max(1, size.Height), System.Drawing.Imaging.PixelFormat.Format32bppArgb);
                                 }
                                 using (Graphics gCopy = Graphics.FromImage(this.bmpScreen))
-                                    gCopy.DrawImageUnscaled(bmpScreenshot, 0, 0);
-
-                                // Dim the image if this monitor is not selected (always, so Paint never shows it undimmed)
-                                if (bDim)
-                                    BitmapFilter.Brightness(this.bmpScreen, 160);
+                                {
+                                    gCopy.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
+                                    gCopy.DrawImage(bmpScreenshot, 0, 0, this.bmpScreen.Width, this.bmpScreen.Height);
+                                }
 
                                 // Draw Preview Screen - NOW IN this thread! The Graphics must be disposed every frame.
                                 using (Graphics g = (tblSectors.Visible ? tblSectors.CreateGraphics() : monPreview.CreateGraphics()))
-                                {
-                                    g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
-                                    g.DrawImage(this.bmpScreen, 0, 0, monPreview.Width, monPreview.Height);
-                                }
+                                    DrawPreview(g, 0, 0);
                             }
 
                             // Set new Last Update
@@ -808,6 +803,7 @@ namespace AmbiBack
 
             DrawDirections();
             DrawLamps(e.Graphics);
+            DrawMarks(e.Graphics);
             if (CGlobals.mainForm.selectedAmbiScreen != null && 
                 CGlobals.mainForm.selectedAmbiScreen.Name != this.Name
                 ) {
@@ -819,21 +815,29 @@ namespace AmbiBack
             else {
                 if (!this.bControlsEnabled)
                     SetControlsEnabledDisabled(true);
-                if (bmpScreen != null) {
-                    // Update only every 100ms
-                    long lCurrentTimeTicks = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-                    if (lCurrentTimeTicks > (this.lScreenLastUpdate + 1000))
-                    {
-                        // Draw image again (the capture thread updates bmpScreen under previewLock)
-                        lock (this.previewLock)
-                        {
-                            if (bmpScreen != null)
-                                e.Graphics.DrawImage(bmpScreen, monPreview.Left, monPreview.Top, monPreview.Width, monPreview.Height);
-                        }
-                        // Set new Last Update
-                        this.lScreenLastUpdate = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-                    }
+            }
+
+            // While the screen does not change there are no new pictures, so the last one is drawn again here.
+            // The preview and the areas are transparent and get it from this card too
+            if (e.ClipRectangle.IntersectsWith(monPreview.Bounds))
+                lock (this.previewLock)
+                    DrawPreview(e.Graphics, monPreview.Left, monPreview.Top);
+        }
+
+        /// <summary>The last picture of this monitor, darker while another monitor is selected. Call under previewLock.</summary>
+        private void DrawPreview(Graphics g, int x, int y)
+        {
+            if (this.bmpScreen == null) return;
+            var target = new Rectangle(x, y, monPreview.Width, monPreview.Height);
+            AmbiMonitor selected = CGlobals.mainForm?.selectedAmbiScreen;
+            using (var attributes = new System.Drawing.Imaging.ImageAttributes())
+            {
+                if (selected != null && selected.Name != this.Name)
+                {
+                    const float dim = 160 / 255f;
+                    attributes.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix00 = dim, Matrix11 = dim, Matrix22 = dim });
                 }
+                g.DrawImage(this.bmpScreen, target, 0, 0, this.bmpScreen.Width, this.bmpScreen.Height, GraphicsUnit.Pixel, attributes);
             }
         }
         private void chkBottomLeft_Click(object sender, EventArgs e)

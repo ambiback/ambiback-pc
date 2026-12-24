@@ -34,6 +34,7 @@ Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei 
 - **Helligkeit** gilt für alle Lampen zusammen. 100 % ist die Helligkeit, die für jede Lampe eingestellt ist.
 - **Wirkung:** *Ruhig* wechselt die Farben langsam und weich, *Normal* folgt direkt dem Bildschirm, *Lebhaft* macht die Farben kräftiger als auf dem Bildschirm.
 - **Lampen:** Der Haken schaltet eine Lampe ein oder aus. Schaltest du sie wieder ein, kehrt sie zu ihrem letzten Monitor zurück; eine Lampe ohne Monitor kommt zum ausgewählten. Das kleine Farbfeld zeigt, was die Lampe gerade zeigt.
+- **Monitor und Platz der ausgewählten Lampe:** Klicke eine Lampe an. Unter der Liste stellst du ein, welchem Monitor sie folgt und wo sie steht: *Links*, *Rechts*, *Links und rechts*, *Oben*, eine Ecke oder *Rundum*. Die blauen Linien an den Monitor-Karten zeigen die Stellen. Bei mehreren Monitoren gilt der Platz für jeden davon. LED-Streifen haben keinen Platz, sondern ihre LED-Anordnung auf der Seite des Systems.
 
 Die Einstellungen einer einzelnen Lampe gelten weiterhin; Helligkeit und Wirkung kommen obendrauf.
 
@@ -69,7 +70,7 @@ Für jeden angeschlossenen Monitor gibt es eine Karte mit Live-Vorschau und Stat
 **Bildbereiche festlegen:** Wähle ein Gerät auf der Seite seines Systems aus. Die Karte seines Monitors zeigt dann, welche Bildbereiche es auswertet:
 
 - **AmbiBack-Controller:** Anzahl der LEDs *Vertikal* und *Horizontal* sowie über die Kästchen in den Ecken, wo der LED-Streifen beginnt und in welche Richtung er läuft (die Pfeile zeigen den Verlauf).
-- **Hue-Lampe:** zwölf Sektoren am Bildrand (je drei rechts, oben, links und unten). Angehakte Sektoren werden gemittelt. Eine Lampe links neben dem Monitor bekommt also die linken Sektoren. Am einfachsten setzt du sie über den Assistenten [Lampen auswählen](philips-hue.md#schritt-2-lampen-auswählen).
+- **Hue-Lampe:** zwölf Sektoren am Bildrand (je drei rechts, oben, links und unten). Angehakte Sektoren werden gemittelt. Eine Lampe links neben dem Monitor bekommt also die linken Sektoren. Am einfachsten setzt du sie über **Platz** oder über den Assistenten [Lampen auswählen](philips-hue.md#schritt-2-lampen-auswählen).
 - **Hue-Entertainment-Bereich:** keine Sektoren; die Bereiche ergeben sich aus den Positionen der Lampen im Bereich (siehe [Entertainment-Bereiche aus der Hue-App](philips-hue.md#entertainment-bereiche-aus-der-hue-app)).
 
 ### Mehrere Monitore zusammen
