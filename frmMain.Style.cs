@@ -283,7 +283,7 @@ namespace AmbiBack
 
         private void LayoutMonitors()
         {
-            if (layingOutMonitors) return;
+            if (layingOutMonitors || panScreens.Width == 0) return;   // hidden on the Light page
             layingOutMonitors = true;
             try { LayoutMonitorsCore(); } finally { layingOutMonitors = false; }
         }

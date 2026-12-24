@@ -132,6 +132,28 @@ namespace AmbiBack
                 newDevice.DebugOutput -= new EventDebugOutput(this.EventDebugOutput);
             }
         }
+        /// <summary>Place and size on the Windows desktop; empty when it is unknown.</summary>
+        internal Rectangle Desktop { get { return frameBuffer.Desktop; } }
+        internal string DeviceName { get { return screenHelper?.DeviceName; } }
+        /// <summary>Size of the picture on the map of the Light page.</summary>
+        internal Size MapSize { get; set; }
+        internal bool IsSelected { get { return _selected; } }
+
+        /// <summary>The monitors were arranged in another way.</summary>
+        internal void UpdateDesktop()
+        {
+            if (screenHelper == null) return;
+            screenHelper.UpdateDesktop();
+            frameBuffer.Desktop = screenHelper.Desktop;
+        }
+
+        /// <summary>The last picture for the map; darker while the monitor is stopped.</summary>
+        internal void DrawPicture(Graphics g, Rectangle target, bool running)
+        {
+            lock (this.previewLock)
+                DrawPreview(g, target, !running);
+        }
+
         /// <summary>Title shown on the card, e.g. "Monitor 1".</summary>
         public string Title { get { return lblTitel.Text; } }
 
@@ -331,7 +353,7 @@ namespace AmbiBack
                             lock (this.previewLock)
                             {
                                 // Kept in the size of the preview; only the capture thread writes it, Paint reads it under previewLock
-                                Size size = monPreview.Size;
+                                Size size = new Size(Math.Max(monPreview.Width, MapSize.Width), Math.Max(monPreview.Height, MapSize.Height));
                                 if (this.bmpScreen == null || this.bmpScreen.Size != size)
                                 {
                                     if (this.bmpScreen != null) this.bmpScreen.Dispose();
@@ -802,8 +824,6 @@ namespace AmbiBack
             e.Graphics.Clear(this.BackColor); 
 
             DrawDirections();
-            DrawLamps(e.Graphics);
-            DrawMarks(e.Graphics);
             if (CGlobals.mainForm.selectedAmbiScreen != null && 
                 CGlobals.mainForm.selectedAmbiScreen.Name != this.Name
                 ) {
@@ -827,12 +847,16 @@ namespace AmbiBack
         /// <summary>The last picture of this monitor, darker while another monitor is selected. Call under previewLock.</summary>
         private void DrawPreview(Graphics g, int x, int y)
         {
-            if (this.bmpScreen == null) return;
-            var target = new Rectangle(x, y, monPreview.Width, monPreview.Height);
             AmbiMonitor selected = CGlobals.mainForm?.selectedAmbiScreen;
+            DrawPreview(g, new Rectangle(x, y, monPreview.Width, monPreview.Height), selected != null && selected.Name != this.Name);
+        }
+
+        private void DrawPreview(Graphics g, Rectangle target, bool darker)
+        {
+            if (this.bmpScreen == null) return;
             using (var attributes = new System.Drawing.Imaging.ImageAttributes())
             {
-                if (selected != null && selected.Name != this.Name)
+                if (darker)
                 {
                     const float dim = 160 / 255f;
                     attributes.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix00 = dim, Matrix11 = dim, Matrix22 = dim });

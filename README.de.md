@@ -23,7 +23,7 @@ Voraussetzung ist Windows 10 oder 11. Die Dateien auf der Release-Seite sind nic
 
 1. AmbiBack PC installieren und starten. Fragt die Windows-Firewall, für **private Netzwerke** erlauben.
 2. Lichtquellen hinzufügen: AmbiBack-Controller, WLED-Geräte, LIFX-Lampen, Govee-Leuchten (mit eingeschalteter LAN-Steuerung) und OpenRGB-Geräte (mit gestartetem SDK-Server) werden automatisch gefunden; für Philips Hue und Nanoleaf auf **System hinzufügen** klicken und den Schritten folgen.
-3. Auf einer Monitor-Karte **Verwenden** klicken, auf der Seite **Licht** die Lampen anhaken und **Starten** klicken.
+3. Auf der Seite **Licht** eine Lampe anklicken, dann am Monitor die Seite, an der sie steht, und auf **Alle starten** klicken.
 
 Schritt für Schritt mit Screenshots: **[Schnellstart](docs/de/quick-start.md)**.
 

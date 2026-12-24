@@ -23,7 +23,7 @@ Windows 10 or 11 is required. The files on the releases page are not code-signed
 
 1. Install and start AmbiBack PC. When Windows Firewall asks, allow it on **private networks**.
 2. Add your lights: AmbiBack controllers, WLED devices, LIFX lights, Govee lights (with LAN Control on) and OpenRGB devices (with its SDK server started) are found on their own; for Philips Hue and Nanoleaf click **Add System** and follow the steps.
-3. Click **Use** on a monitor card, tick your lamps on the **Light** page and click **Start**.
+3. On the **Light** page click a lamp, then the side of the monitor where it stands, and click **Start All**.
 
 Step by step with screenshots: **[Quick start](docs/en/quick-start.md)**.
 

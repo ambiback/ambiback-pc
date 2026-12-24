@@ -229,6 +229,7 @@ namespace AmbiBack
             CDevice device = SelectedDevice;
             ScreenAreas areas = device != null && LightIsOn(device) && FollowedMonitors(device).Count > 0 ? CurrentAreas(device) : ScreenAreas.None;
             foreach (AmbiMonitor mon in GetMonitors()) mon.MarkedAreas = areas.Mask(mon.ScreenKey);
+            ShowMapFor(device);
         }
 
         /// <summary>Expert, page of a system: every monitor card shows which of its areas the selected lamp follows.</summary>
@@ -245,17 +246,24 @@ namespace AmbiBack
         {
             CDevice device = SelectedDevice;
             if (!HasAreas(device)) return;
-            ScreenAreas areas = CurrentAreas(device).With(monitor.ScreenKey, sector, on);
+            SetAreas(device, CurrentAreas(device).With(monitor.ScreenKey, sector, on), false);
+        }
+
+        /// <summary>Gives a lamp its own areas. With assign, a Hue light that is off is switched on.</summary>
+        private void SetAreas(CDevice device, ScreenAreas areas, bool assign)
+        {
             if (device is CDevicePhilipsHueLight lamp)
             {
                 List<AmbiMonitor> group = MonitorsOf(HuePcGroup.FindDevice());
-                bool plain = lamp.Areas.IsEmpty && group.Count <= 1 && areas.Keys.Count == 1 && (group.Count == 0 || group[0] == monitor);
+                assign &= !lamp.InGroup || group.Count == 0;
+                bool plain = !assign && lamp.Areas.IsEmpty && group.Count <= 1 && areas.Keys.Count == 1 && (group.Count == 0 || areas.Keys.Contains(group[0].ScreenKey));
                 if (areas.Keys.Count == 1) lamp.ScreenSectors = ScreenAreas.ToSectors(areas.Union);
                 if (!plain)
                 {
                     FixGroupAreas(group);
                     lamp.Areas = areas;
-                    if (lamp.InGroup && group.Count > 0) UpdateHueGroup();
+                    if (assign && ListItemOf(lamp) is ListViewItem item) item.Checked = true;   // the membership in the PC group
+                    if (lamp.InGroup && (assign || group.Count > 0)) UpdateHueGroup();
                 }
             }
             else

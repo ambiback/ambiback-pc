@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Windows.Forms;
+using AmbiBack.PhilipsHue;
 
 namespace AmbiBack
 {
@@ -13,7 +14,7 @@ namespace AmbiBack
     public partial class frmMain
     {
         private Panel pnlLight;
-        private Label lblLightTitle, lblBrightness, lblLook, lblLookHint, lblOwnValues, lblLamps;
+        private Label lblAllLamps, lblLightTitle, lblBrightness, lblLook, lblLookHint, lblOwnValues, lblLamps;
         private TrackBar tbLight;
         private readonly RadioButton[] rbLook = new RadioButton[3];   // index = LightLookMode
         private Panel pnlLook;
@@ -55,7 +56,8 @@ namespace AmbiBack
                 TickStyle = TickStyle.None,
                 Value = LightLook.Brightness,
             };
-            pnlLight.Controls.AddRange(new Control[] { lblLightTitle, lblBrightness, tbLight });
+            lblAllLamps = new Label { AutoSize = true, Font = Theme.SectionFont, ForeColor = Theme.PrimaryText };
+            pnlLight.Controls.AddRange(new Control[] { lblAllLamps, lblBrightness, tbLight });
             AddSliderValue(tbLight, " %");
             tbLight.ValueChanged += (s, e) =>
             {
@@ -83,8 +85,10 @@ namespace AmbiBack
             lblLookHint = new Label { AutoSize = true, ForeColor = Theme.SecondaryText };
             lblOwnValues = new Label { AutoSize = true, ForeColor = Theme.SecondaryText, Visible = false };
             lblLamps = new Label { AutoSize = true, Font = Theme.SectionFont, ForeColor = Theme.PrimaryText };
-            pnlLight.Controls.AddRange(new Control[] { lblLook, pnlLook, lblLookHint, lblOwnValues, lblLamps });
-            tsConMain.ContentPanel.Controls.Add(pnlLight);
+            pnlLight.Controls.AddRange(new Control[] { lblLook, pnlLook, lblLookHint, lblOwnValues });
+            lblLightTitle.BackColor = lblLamps.BackColor = Theme.Card;
+            tsConMain.ContentPanel.Controls.AddRange(new Control[] { lblLightTitle, lblLamps, pnlLight });
+            InitMap();
 
             lvLights = new BufferedListView
             {
@@ -112,7 +116,7 @@ namespace AmbiBack
 
             // Below the list: where the selected lamp is
             pnlLamp = new Panel { BackColor = Theme.Card, Visible = false };
-            pnlLamp.Paint += (s, e) => { using (var p = new Pen(Theme.Separator)) e.Graphics.DrawLine(p, Px(14), 0, pnlLamp.Width - Px(14), 0); };
+            pnlLamp.Paint += (s, e) => { using (var p = new Pen(Theme.Separator)) e.Graphics.DrawLine(p, 0, 0, pnlLamp.Width, 0); };
             lblLampName = new Label { AutoSize = false, AutoEllipsis = true, UseMnemonic = false, Font = Theme.SectionFont, ForeColor = Theme.PrimaryText, TextAlign = ContentAlignment.MiddleLeft };
             lblLampMonitor = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
             cbLampMonitor = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
@@ -136,6 +140,8 @@ namespace AmbiBack
         private void ApplyLightTexts()
         {
             lblLightTitle.Text = L.T("nav_light");
+            lblAllLamps.Text = L.T("light_all");
+            ApplyMapTexts();
             lblBrightness.Text = tbLight.AccessibleName = L.T("light_brightness");
             lblLook.Text = pnlLook.AccessibleName = L.T("light_look");
             rbLook[(int)LightLookMode.Calm].Text = L.T("look_calm");
@@ -268,6 +274,8 @@ namespace AmbiBack
             var devices = new List<CDevice>();
             foreach (ListViewItem item in LVDevices.Items)
                 if (item.Tag is CDevice d) devices.Add(d);
+            // The PC group only sends the colors of its lights, which are listed themselves
+            if (HuePcGroup.Members().Count > 0) devices.RemoveAll(d => d is CDeviceHueEntertainment area && area.PcGroup);
 
             bool own = devices.Exists(HasOwnValues);
             bool layout = own != ownValues;
@@ -341,67 +349,65 @@ namespace AmbiBack
             return changed;
         }
 
-        /// <summary>Places the settings of the selected lamp at the bottom of the page; returns their height.</summary>
-        private int LayoutLamp(Size area)
+        /// <summary>Height of the settings of the selected lamp; 0 without one.</summary>
+        private int LampHeight()
         {
             CDevice device = SelectedDevice;
-            if (device == null) return 0;
-            int left = Px(14), label = Px(110), w = Math.Max(Px(260), area.Width - 2 * left), box = Math.Min(Px(260), w - label), y = Px(10);
-            lblLampName.SetBounds(left - Px(3), y, w, Px(24));
+            return device == null ? 0 : Px(52) + cbLampMonitor.Height + Px(8) + (CanPlace(device) ? cbLampPlace.Height + Px(8) : 0) + lnkLampMore.Height;
+        }
+
+        private void LayoutLamp(int width)
+        {
+            CDevice device = SelectedDevice;
+            if (device == null) return;
+            int label = Px(100), box = width - label, y = Px(10);
+            lblLampName.SetBounds(-Px(3), y, width, Px(24));
             y += Px(30);
-            lblLampMonitor.SetBounds(left - Px(3), y, label, cbLampMonitor.Height);
-            cbLampMonitor.SetBounds(left + label, y, box, cbLampMonitor.Height);
+            lblLampMonitor.SetBounds(0, y, label, cbLampMonitor.Height);
+            cbLampMonitor.SetBounds(label, y, box, cbLampMonitor.Height);
             y += cbLampMonitor.Height + Px(8);
             lblLampPlace.Visible = cbLampPlace.Visible = CanPlace(device);
             if (CanPlace(device))
             {
-                lblLampPlace.SetBounds(left - Px(3), y, label, cbLampPlace.Height);
-                cbLampPlace.SetBounds(left + label, y, box, cbLampPlace.Height);
+                lblLampPlace.SetBounds(0, y, label, cbLampPlace.Height);
+                cbLampPlace.SetBounds(label, y, box, cbLampPlace.Height);
                 y += cbLampPlace.Height + Px(8);
             }
-            lnkLampMore.Location = new Point(left + label - Px(3), y);
-            y += lnkLampMore.Height + Px(12);
-            pnlLamp.SetBounds(0, Math.Max(0, area.Height - y), area.Width, y);
-            return y;
+            lnkLampMore.Location = new Point(label - Px(3), y);
         }
 
         private bool ownValues;
 
-        /// <summary>Places the common settings; returns where the list begins.</summary>
+        /// <summary>Places the settings for all lamps; returns their height.</summary>
         private int LayoutLight(int width)
         {
-            int left = Px(14), label = Px(110), w = Math.Max(Px(260), width - 2 * left), y = Px(12), row = Px(30);
-            lblLightTitle.Location = new Point(left - Px(3), y);
-            y = lblLightTitle.Bottom + Px(8);
+            int label = Px(100), w = width - label, y = Px(2), row = Px(30);
+            lblAllLamps.Location = new Point(-Px(3), y);
+            y = lblAllLamps.Bottom + Px(4);
 
             Label value = sliderValues[tbLight];
             int valueWidth = Px(50);
-            lblBrightness.SetBounds(left - Px(3), y, label, row);
-            tbLight.SetBounds(left + label - Px(8), y, w - label - valueWidth + Px(8), row);
-            value.SetBounds(left + w - valueWidth, y, valueWidth, row);
-            y += row + Px(8);
+            lblBrightness.SetBounds(0, y, label, row);
+            tbLight.SetBounds(label - Px(8), y, w - valueWidth + Px(8), row);
+            value.SetBounds(width - valueWidth, y, valueWidth, row);
+            y += row + Px(4);
 
-            lblLook.SetBounds(left - Px(3), y, label, row);
-            int segment = Math.Min(Px(100), (w - label) / rbLook.Length);
-            pnlLook.SetBounds(left + label, y, segment * rbLook.Length, row);
+            lblLook.SetBounds(0, y, label, row);
+            int segment = w / rbLook.Length;
+            pnlLook.SetBounds(label, y, segment * rbLook.Length, row);
             for (int i = 0; i < rbLook.Length; i++)
                 rbLook[i].SetBounds(i * (segment - 1), 0, segment, row);
             y += row + Px(4);
-            lblLookHint.MaximumSize = lblOwnValues.MaximumSize = new Size(w - label, 0);
-            lblLookHint.Location = new Point(left + label - Px(3), y);
-            y = lblLookHint.Bottom + Px(4);
+            lblLookHint.MaximumSize = lblOwnValues.MaximumSize = new Size(w, 0);
+            lblLookHint.Location = new Point(label - Px(3), y);
+            y = lblLookHint.Bottom;
             lblOwnValues.Visible = ownValues;
             if (ownValues)
             {
-                lblOwnValues.Location = new Point(left + label - Px(3), y);
-                y = lblOwnValues.Bottom + Px(4);
+                lblOwnValues.Location = new Point(label - Px(3), y + Px(2));
+                y = lblOwnValues.Bottom;
             }
-            y += Px(10);
-            ShowListTitle();
-            lblLamps.Location = new Point(left - Px(3), y);
-            y = lblLamps.Bottom + Px(4);
-            pnlLight.SetBounds(0, 0, width, y);
-            return y;
+            return y + Px(10);
         }
 
         private void FitLampColumns(int width)
@@ -418,6 +424,7 @@ namespace AmbiBack
         #endregion
 
         #region Current colors
+        private bool mapRunning;
         private readonly Dictionary<CDevice, int[]> lampColors = new Dictionary<CDevice, int[]>();
 
         /// <summary>The colors a lamp shows right now; null while it is off or nothing runs.</summary>
@@ -442,7 +449,9 @@ namespace AmbiBack
         {
             if (currentSystem != null || !Visible || WindowState == FormWindowState.Minimized) return;
             List<AmbiMonitor> monitors = GetMonitors();
-            foreach (AmbiMonitor mon in monitors) mon.ShowLamps();
+            bool running = monitors.Exists(m => m.AmbiBackRunning && m.MonitorEnabled);
+            if (running || mapRunning) map.Invalidate();
+            mapRunning = running;
             if (!lvLights.Visible) return;
             foreach (ListViewItem item in lvLights.Items)
             {

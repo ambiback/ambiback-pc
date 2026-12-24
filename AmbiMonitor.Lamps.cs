@@ -5,15 +5,15 @@ using System.Drawing;
 namespace AmbiBack
 {
     /// <summary>
-    /// On the Light page the picture has a frame with the colors the lamps of this monitor show at that place.
-    /// The controls for the strip layout are on the pages of the systems.
+    /// The map of the Light page shows the picture with a frame: the colors the lamps of this monitor have at that place.
+    /// The controls for the strip layout are on the cards next to the pages of the systems.
     /// </summary>
     public partial class AmbiMonitor
     {
         private const int LampsHori = 16, LampsVert = 9;
-        private bool lampView = true, lampsDrawn;
+        private bool lampView = true;
 
-        /// <summary>True on the Light page: colors around the picture instead of the setup controls.</summary>
+        /// <summary>True while no lamp is being set up: only the picture, without the setup controls.</summary>
         internal bool LampView
         {
             get { return lampView; }
@@ -21,49 +21,24 @@ namespace AmbiBack
             {
                 if (lampView == value) return;
                 lampView = value;
-                lampsDrawn = false;
                 SetControlsVisibility();
                 Invalidate();
             }
         }
 
-        /// <summary>Called several times per second while the Light page is open.</summary>
-        internal void ShowLamps()
-        {
-            bool draw = lampView && AmbiBackRunning && MonitorEnabled;
-            if (draw && IsHandleCreated)
-                using (Graphics g = CreateGraphics())
-                    DrawLamps(g);
-            else if (lampsDrawn)
-                Invalidate();
-            lampsDrawn = draw;
-        }
-
-        private int markedAreas;
-
         /// <summary>The areas the lamp selected on the Light page follows here, as a mask of the 12 sectors; 0 for none.</summary>
-        internal int MarkedAreas
-        {
-            get { return markedAreas; }
-            set
-            {
-                if (markedAreas == value) return;
-                markedAreas = value;
-                if (lampView) Invalidate();
-            }
-        }
+        internal int MarkedAreas { get; set; }
 
         /// <summary>A line in the selection color outside of the places the selected lamp follows.</summary>
-        private void DrawMarks(Graphics g)
+        internal void DrawMarks(Graphics g, Rectangle pic)
         {
-            if (!lampView || markedAreas == 0) return;
+            if (MarkedAreas == 0) return;
             int line = DialogStyle.Px(this, 3);
-            Rectangle outer = Rectangle.Inflate(monPreview.Bounds, DialogStyle.Px(this, 21), DialogStyle.Px(this, 21));
-            Rectangle pic = monPreview.Bounds;
+            Rectangle outer = Rectangle.Inflate(pic, DialogStyle.Px(this, 21), DialogStyle.Px(this, 21));
             using (var b = new SolidBrush(Theme.Accent))
                 for (int i = 0; i < ScreenAreas.Sectors; i++)
                 {
-                    if ((markedAreas & 1 << i) == 0) continue;
+                    if ((MarkedAreas & 1 << i) == 0) continue;
                     Rectangle r = ScreenAreas.SectorRectangle(pic, i, 10);
                     switch (i / 3)
                     {
@@ -76,11 +51,11 @@ namespace AmbiBack
                 }
         }
 
-        private void DrawLamps(Graphics g)
+        /// <summary>The colors of the lamps around a picture of this monitor; gray where no lamp is or nothing runs.</summary>
+        internal void DrawLampFrame(Graphics g, Rectangle pic)
         {
-            if (!lampView || !AmbiBackRunning || !MonitorEnabled) return;
             var regions = new List<LampRegion>();
-            foreach (CDevice d in m_aDevices)
+            foreach (CDevice d in AmbiBackRunning && MonitorEnabled ? m_aDevices : new System.Collections.ArrayList())
             {
                 ScreenSpan span = d.Frame as ScreenSpan;
                 if (span == null)
@@ -97,7 +72,6 @@ namespace AmbiBack
                         regions.AddRange(OnPart(joined, p.Area, w, h));
             }
 
-            Rectangle pic = monPreview.Bounds;
             int gap = DialogStyle.Px(this, 5), size = DialogStyle.Px(this, 10);
             for (int i = 0; i < LampsHori; i++)
             {

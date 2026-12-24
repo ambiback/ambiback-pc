@@ -67,7 +67,7 @@ Andere Firewalls oder Sicherheitspakete (z. B. von einem Virenscanner) brauchen 
 Ja, es erfasst den ganzen Bildschirm über DirectX. Kopiergeschützte Inhalte (manche Streaming-Apps im Browser) können für die Bildschirmerfassung schwarz erscheinen; die Lichtquellen bleiben dann für dieses Fenster dunkel.
 
 **Kann ich mehrere Monitore verwenden?**
-Ja. Jeder Monitor hat eine eigene Karte; schalte **Verwenden** ein und ordne ihm die Geräte zu. Eine Lampe oder ein LED-Streifen kann auch [mehreren Monitoren zusammen](main-window.md#mehrere-monitore-zusammen) folgen.
+Ja. Die Seite **Licht** zeigt alle Monitore, so wie sie in Windows angeordnet sind; klicke eine Lampe an und dann den Monitor. Eine Lampe oder ein LED-Streifen kann auch [mehreren Monitoren zusammen](main-window.md#mehrere-monitore-zusammen) folgen.
 
 **Kann ich AmbiBack-Controller und Hue gleichzeitig nutzen?**
 Ja. Ordne jedes Gerät dem passenden Monitor zu und klicke auf **Alle starten**.

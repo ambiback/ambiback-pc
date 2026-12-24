@@ -4,7 +4,7 @@
 
 ![Hauptfenster von AmbiBack PC](../images/main_de.png)
 
-Links wählst du, was du einstellen willst: **Licht** für alles gemeinsam oder eines deiner **Systeme** (AmbiBack, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf, LIFX). In der Mitte stehen die Monitore, rechts die Einstellungen zu deiner Auswahl.
+Links wählst du, was du einstellen willst: **Licht** für alles gemeinsam oder eines deiner **Systeme** (AmbiBack, Philips Hue, WLED, Govee, OpenRGB, Nanoleaf, LIFX). Die Seite *Licht* zeigt oben deine Monitore, so wie sie in Windows angeordnet sind, darunter die Lampen. Auf der Seite eines Systems stehen die Monitor-Karten in der Mitte und die Einstellungen rechts.
 
 ## Toolbar
 
@@ -31,10 +31,22 @@ Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei 
 
 ## Die Seite „Licht“
 
+Oben siehst du alle Monitore an ihrem Platz, mit Live-Vorschau. Der Rahmen um jedes Bild zeigt die Farben der Lampen an dieser Stelle. Das Symbol unter einem Monitor startet oder stoppt ihn.
+
+**So legst du fest, wo eine Lampe steht:**
+
+1. Klicke die Lampe in der Liste an.
+2. Klicke am Monitor auf die Seite, an der sie steht. Eine blaue Linie markiert die Stelle.
+3. Steht sie an mehreren Stellen, zum Beispiel links und rechts, klicke auch die anderen Seiten an, gern auch an anderen Monitoren. Die Lampe zeigt dann die Mischung. Ein weiterer Klick entfernt eine Seite; ohne Seite ist die Lampe aus.
+
+LED-Streifen, Controller und Nanoleaf-Panels laufen um ganze Monitore. Klicke die Monitore an, denen sie folgen sollen; mehrere zählen als [ein großes Bild](#mehrere-monitore-zusammen).
+
+**Stimmt die Anordnung nicht?** AmbiBack übernimmt sie aus Windows. **Nummern auf den Monitoren zeigen** blendet auf jedem Monitor kurz seine Nummer ein. **Anordnung in Windows ändern** öffnet die Anzeigeeinstellungen: Ziehe die Monitore dort so, wie sie wirklich stehen, und klicke auf *Übernehmen*. AmbiBack folgt sofort. Beide Links erscheinen bei mehreren Monitoren.
+
 - **Helligkeit** gilt für alle Lampen zusammen. 100 % ist die Helligkeit, die für jede Lampe eingestellt ist.
 - **Wirkung:** *Ruhig* wechselt die Farben langsam und weich, *Normal* folgt direkt dem Bildschirm, *Lebhaft* macht die Farben kräftiger als auf dem Bildschirm.
 - **Lampen:** Der Haken schaltet eine Lampe ein oder aus. Schaltest du sie wieder ein, kehrt sie zu ihrem letzten Monitor zurück; eine Lampe ohne Monitor kommt zum ausgewählten. Das kleine Farbfeld zeigt, was die Lampe gerade zeigt.
-- **Monitor und Platz der ausgewählten Lampe:** Klicke eine Lampe an. Unter der Liste stellst du ein, welchem Monitor sie folgt und wo sie steht: *Links*, *Rechts*, *Links und rechts*, *Oben*, eine Ecke oder *Rundum*. Die blauen Linien an den Monitor-Karten zeigen die Stellen. Bei mehreren Monitoren gilt der Platz für jeden davon. LED-Streifen haben keinen Platz, sondern ihre LED-Anordnung auf der Seite des Systems.
+- **Monitor und Platz der ausgewählten Lampe:** Dasselbe geht auch über die Felder rechts neben der Liste: welchem Monitor die Lampe folgt und wo sie steht, z. B. *Links*, *Links und rechts*, *Oben*, eine Ecke oder *Rundum*. Bei mehreren Monitoren gilt der Platz für jeden davon. LED-Streifen haben keinen Platz, sondern ihre LED-Anordnung auf der Seite des Systems.
 
 Die Einstellungen einer einzelnen Lampe gelten weiterhin; Helligkeit und Wirkung kommen obendrauf.
 
@@ -57,7 +69,7 @@ Die **Statusleiste** unten zeigt, wie viele Geräte online sind und auf wie viel
 
 ## Monitore und Bildbereiche
 
-Für jeden angeschlossenen Monitor gibt es eine Karte mit Live-Vorschau und Status (z. B. „Erfasst 30 Bilder/s“). Jede Karte hat drei Schalter:
+Auf den Seiten der Systeme gibt es für jeden angeschlossenen Monitor eine Karte mit Live-Vorschau und Status (z. B. „Erfasst 30 Bilder/s“). Jede Karte hat drei Schalter:
 
 | Schalter | Bedeutung |
 | --- | --- |
@@ -65,7 +77,7 @@ Für jeden angeschlossenen Monitor gibt es eine Karte mit Live-Vorschau und Stat
 | **Starten** | Startet das Umgebungslicht für alle Geräte, die diesem Monitor zugeordnet sind. |
 | **Stoppen** | Stoppt sie wieder. Hue-Lampen gehen dabei aus. |
 
-**Geräte zuordnen:** Öffne die Seite des Systems, wähle das Gerät aus und stelle seinen **Monitor** ein. In *Experte* kannst du auch eine Monitor-Karte anklicken (sie bekommt einen blauen Rahmen) und auf der Seite *Licht* ihre Geräte anhaken. Ein Monitor kann mehrere Geräte bedienen, ein Gerät auch [mehreren Monitoren zusammen](#mehrere-monitore-zusammen) folgen.
+**Geräte zuordnen:** Öffne die Seite des Systems, wähle das Gerät aus und stelle seinen **Monitor** ein. Oder wähle es auf der Seite [„Licht“](#die-seite-licht) aus und klicke den Monitor an. In *Experte* kannst du dort auch den Namen eines Monitors anklicken und in der Liste seine Geräte anhaken. Ein Monitor kann mehrere Geräte bedienen, ein Gerät auch [mehreren Monitoren zusammen](#mehrere-monitore-zusammen) folgen.
 
 **Bildbereiche festlegen:** Wähle ein Gerät auf der Seite seines Systems aus. Die Karte seines Monitors zeigt dann, welche Bildbereiche es auswertet:
 
@@ -80,7 +92,7 @@ Bei mehreren Monitoren bietet **Monitor** auch Kombinationen an, z. B. *Monitor 
 - **LED-Streifen und Nanoleaf-Panels** behandeln die Monitore wie ein großes Bild, angeordnet wie in den Windows-Anzeigeeinstellungen. Der Streifen läuft außen um alle herum; stelle die LED-Zahlen je Seite für alle Monitore zusammen ein.
 - **Lampen mit einer Farbe** zeigen den Mittelwert des Bildrands beider Monitore, eine Hue-Lampe den ihrer Sektoren auf jedem Monitor.
 
-In *Experte* wählst du für eine Lampe mit einer Farbe (Hue, LIFX, Govee, Nanoleaf und OpenRGB im Einfarb-Modus) die Bildbereiche einzeln: Wähle die Lampe aus und klicke auf den Karten die Felder an, auch auf mehreren Karten. So folgt eine Lampe zum Beispiel der linken Seite von Monitor 1 und der rechten Seite von Monitor 2. Die Lampe zeigt den Mittelwert aller angehakten Felder.
+Auf der Seite *Licht* klickst du ganze Seiten an. Auf der Seite des Systems wählst du in *Experte* für eine Lampe mit einer Farbe (Hue, LIFX, Govee, Nanoleaf und OpenRGB im Einfarb-Modus) die Bildbereiche einzeln: Wähle die Lampe aus und klicke auf den Karten die Felder an, auch auf mehreren Karten. So folgt eine Lampe zum Beispiel der linken Seite von Monitor 1 und der rechten Seite von Monitor 2. Die Lampe zeigt den Mittelwert aller angehakten Felder.
 
 ![Eine Lampe mit Bildbereichen auf zwei Monitoren](../images/multi_monitor_de.png)
 

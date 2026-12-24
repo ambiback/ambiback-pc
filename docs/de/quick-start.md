@@ -26,14 +26,14 @@ Klicke links auf **System hinzufügen** und wähle deine Lichtquellen. AmbiBack 
 
 ## 4. Lichtquellen und Monitor verbinden
 
-1. Klicke auf der Karte des Monitors, zu dem die Lichtquellen gehören, auf **Verwenden**. Die Karte zeigt jetzt eine Live-Vorschau.
-2. Öffne links die Seite des Systems, wähle die Lichtquelle aus und stelle ihren **Monitor** ein. Bei Hue hat das der Assistent *Lampen auswählen* schon erledigt.
+1. Klicke links auf **Licht**. Oben stehen deine Monitore, so wie sie in Windows angeordnet sind.
+2. Klicke eine Lampe in der Liste an und dann am Monitor auf die Seite, an der sie steht. Bei einem LED-Streifen klickst du den ganzen Monitor an. Bei Hue hat das der Assistent *Lampen auswählen* schon erledigt.
 
-Mit nur einem Monitor geht es noch schneller: Hake die Lampen auf der Seite **Licht** an.
+Mehr dazu: [Die Seite „Licht“](main-window.md#die-seite-licht).
 
 ## 5. Starten
 
-Klicke auf der Monitor-Karte auf **Starten** oder in der Toolbar auf **Alle starten**. Die Lichtquellen folgen jetzt dem Bild.
+Klicke in der Toolbar auf **Alle starten** oder auf das Startsymbol unter einem Monitor. Die Lichtquellen folgen jetzt dem Bild.
 
 ## 6. Feinabstimmung
 

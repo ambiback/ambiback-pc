@@ -637,6 +637,7 @@ namespace AmbiBack
         private void LayoutPage()
         {
             if (pnlLight == null) return;
+            ShowCards(currentSystem != null);
             Size area = tsConMain.ContentPanel.ClientSize;
             bool system = currentSystem != null;
             bool setup = system && DevicesOf(currentSystem).Count == 0;
@@ -644,13 +645,10 @@ namespace AmbiBack
             bool lamps = !system && !advancedMode && lvLights.Items.Count > 0;
             if (!system)
             {
-                int top = LayoutLight(area.Width);
-                int below = LayoutLamp(area);
-                var rest = new Rectangle(0, top, area.Width, Math.Max(0, area.Height - top - below));
-                LVDevices.Bounds = rest;
-                lvLights.Bounds = new Rectangle(Px(8), rest.Y, Math.Max(0, rest.Width - Px(8)), rest.Height);
-                FitLampColumns(lvLights.Width);
-                if (LVDevices.View == View.Details) FitLightColumns(area.Width);
+                Rectangle list = LayoutLightPage(area);
+                LVDevices.Bounds = lvLights.Bounds = list;
+                FitLampColumns(list.Width);
+                if (LVDevices.View == View.Details) FitLightColumns(list.Width);
             }
             else
             {
@@ -696,7 +694,8 @@ namespace AmbiBack
                 pnlSystem.SetBounds(0, 0, area.Width, setup ? area.Height : y);
                 tcMain.SetBounds(Px(8), y, area.Width - 2 * Px(8), Math.Max(0, area.Height - y - Px(4)));
             }
-            pnlLight.Visible = !system;
+            pnlLight.Visible = map.Visible = lblMapHint.Visible = lblLightTitle.Visible = lblLamps.Visible = !system;
+            if (system) lnkNumbers.Visible = lnkArrange.Visible = false;
             pnlLamp.Visible = !system && SelectedDevice != null;
             lvLights.Visible = lamps;
             LVDevices.Visible = !system && !lamps;

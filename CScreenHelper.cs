@@ -200,10 +200,58 @@ namespace AmbiBack
         {
             get
             {
-                if (output == null) return System.Drawing.Rectangle.Empty;
-                var b = output.Description.DesktopBounds;
-                return System.Drawing.Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom);
+                if (desktop == null) UpdateDesktop();
+                return (System.Drawing.Rectangle)desktop;
             }
+        }
+        private volatile object desktop;   // a boxed Rectangle: the capture and the window read it at any time
+
+        /// <summary>Name of this monitor in Windows, e.g. \\.\DISPLAY1; null when there is none.</summary>
+        public string DeviceName { get { return output?.Description.DeviceName; } }
+
+        /// <summary>Reads the place again. DXGI keeps the one from its start, so Windows is asked for the current one.</summary>
+        public void UpdateDesktop()
+        {
+            if (output == null)
+            {
+                desktop = System.Drawing.Rectangle.Empty;
+                return;
+            }
+            try
+            {
+                desktop = ReadDesktop(output.Description);
+            }
+            catch (Exception ex)
+            {
+                // The capture is creating the output again at this moment and reads the place itself
+                CGlobals.DebugOutput(ex);
+                if (desktop == null) desktop = System.Drawing.Rectangle.Empty;
+            }
+        }
+
+        private static System.Drawing.Rectangle ReadDesktop(OutputDescription description)
+        {
+            var mode = new DEVMODE { dmSize = (short)System.Runtime.InteropServices.Marshal.SizeOf(typeof(DEVMODE)) };
+            if (EnumDisplaySettings(description.DeviceName, -1, ref mode) && mode.dmPelsWidth > 0)
+                return new System.Drawing.Rectangle(mode.dmPositionX, mode.dmPositionY, mode.dmPelsWidth, mode.dmPelsHeight);
+            var b = description.DesktopBounds;
+            return System.Drawing.Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom);
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern bool EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE mode);
+
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private struct DEVMODE
+        {
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+            public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+            public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+            public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+            public short dmLogPixels;
+            public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency, dmICMMethod, dmICMIntent, dmMediaType,
+                dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
         }
         public void DestroyDuplicatedOutput()
         {
@@ -238,6 +286,7 @@ namespace AmbiBack
 
         public void InitScreenHelpers()
         {
+            UpdateDesktop();
             // Width/Height of desktop to capture
             widthDesktop = (output.Description.DesktopBounds.Right - output.Description.DesktopBounds.Left);
             heightDesktop = (output.Description.DesktopBounds.Bottom - output.Description.DesktopBounds.Top);
