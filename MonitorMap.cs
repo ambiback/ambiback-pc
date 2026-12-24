@@ -8,7 +8,7 @@ using System.Windows.Forms;
 namespace AmbiBack
 {
     /// <summary>
-    /// All monitors at the places they have in Windows, with their picture and the colors of the lamps around it.
+    /// All monitors at the places they have in Windows, with their picture and the light of the lamps behind it.
     /// A click into a picture chooses the side of the monitor the selected lamp stands at, a click on the frame a
     /// single zone, a third of a side. For devices that go around whole monitors the click counts for the monitor.
     /// </summary>
@@ -32,6 +32,10 @@ namespace AmbiBack
 
         /// <summary>What a click on a monitor means for the selected device.</summary>
         public ClickMode Mode { get; set; }
+        /// <summary>The selected device: only its light is on the wall. Without one it is the light of all lamps.</summary>
+        internal CDevice Device { get; set; }
+        /// <summary>The color a lamp with one color shows right now; null for other devices and while it is dark.</summary>
+        internal Func<Color?> OneColor { get; set; }
         /// <summary>Marks the monitor whose devices are listed (Expert).</summary>
         public bool ShowSelected { get; set; }
 
@@ -44,7 +48,7 @@ namespace AmbiBack
             this.monitors = monitors;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             TabStop = true;
-            BackColor = Theme.Surface;
+            BackColor = Theme.Wall;
             Font = Theme.BaseFont;
             AccessibleRole = AccessibleRole.Graphic;
         }
@@ -139,6 +143,12 @@ namespace AmbiBack
         {
             base.OnPaint(e);
             PlaceTiles();
+            // The light first: the pictures, also those next to it, stand in front of the wall
+            var glow = new LightGlow(ClientSize, Px(6), Px(24));
+            Color? color = OneColor?.Invoke();
+            if (Mode != ClickMode.Sides || color != null)
+                foreach (Tile t in tiles) t.Monitor.AddGlow(glow, t.Picture, Device, color);
+            glow.Draw(e.Graphics);
             foreach (Tile t in tiles) PaintTile(e.Graphics, t);
         }
 
@@ -146,29 +156,29 @@ namespace AmbiBack
         {
             AmbiMonitor m = t.Monitor;
             bool running = m.AmbiBackRunning && m.MonitorEnabled;
-            using (var b = new SolidBrush(Color.FromArgb(0x2A, 0x2F, 0x36))) g.FillRectangle(b, t.Picture);
+            using (var b = new SolidBrush(Color.FromArgb(0x12, 0x15, 0x19))) g.FillRectangle(b, t.Picture);
             m.DrawPicture(g, t.Picture, running);
-            m.DrawLampFrame(g, t.Picture);
+            using (var pen = new Pen(Theme.WallNoLamp)) g.DrawRectangle(pen, t.Picture.X - 1, t.Picture.Y - 1, t.Picture.Width + 1, t.Picture.Height + 1);
             m.DrawMarks(g, t.Picture, Mode == ClickMode.Sides);
             if (hoverTile != null && hoverTile.Monitor == m && !hoverButton) PaintHover(g, t);
 
             bool selected = ShowSelected && m.IsSelected;
             Rectangle c = t.Caption;
-            if (Focused && ShowFocusCues && tiles.IndexOf(t) == Math.Min(current, tiles.Count - 1)) ControlPaint.DrawFocusRectangle(g, c);
+            if (Focused && ShowFocusCues && tiles.IndexOf(t) == Math.Min(current, tiles.Count - 1)) ControlPaint.DrawFocusRectangle(g, c, Theme.WallText, Theme.Wall);
             int dot = Px(8), x = c.X + Px(2);
-            Theme.DrawStatusDot(g, running ? Theme.Success : Theme.ControlBorder, x, c.Y + c.Height / 2, dot);
+            Theme.DrawStatusDot(g, running ? Color.FromArgb(0x4C, 0xC3, 0x6A) : Theme.ControlBorder, x, c.Y + c.Height / 2, dot);
             x += dot + Px(6);
             string text = running ? m.Title : m.Title + " · " + L.T("mon_idle");
             Font font = selected ? Theme.CardTitleFont : Font;
             int room = Math.Max(0, t.Button.Left - x);
             if (TextRenderer.MeasureText(g, text, font).Width > room) text = m.Title;   // the dot and the button show the rest
             TextRenderer.DrawText(g, text, font, new Rectangle(x, c.Y, room, c.Height),
-                selected ? Theme.Accent : Theme.PrimaryText, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                selected ? Theme.WallAccent : Theme.WallText, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
             if (hoverButton && hoverTile != null && hoverTile.Monitor == m)
-                using (var b = new SolidBrush(Theme.PressedBack)) g.FillRectangle(b, t.Button);
-            if (play == null) play = Theme.Glyph(Theme.Glyphs.Play, Theme.Success, Px(16)) ?? new Bitmap(Properties.Resources.media_play);
-            if (stop == null) stop = Theme.Glyph(Theme.Glyphs.Stop, Theme.Destructive, Px(16)) ?? new Bitmap(Properties.Resources.media_stop);
+                using (var b = new SolidBrush(Theme.WallHover)) g.FillRectangle(b, t.Button);
+            if (play == null) play = Theme.Glyph(Theme.Glyphs.Play, Theme.WallText, Px(16)) ?? new Bitmap(Properties.Resources.media_play);
+            if (stop == null) stop = Theme.Glyph(Theme.Glyphs.Stop, Theme.WallText, Px(16)) ?? new Bitmap(Properties.Resources.media_stop);
             Bitmap symbol = running ? stop : play;
             g.DrawImage(symbol, t.Button.X + (t.Button.Width - symbol.Width) / 2, t.Button.Y + (t.Button.Height - symbol.Height) / 2, symbol.Width, symbol.Height);
         }
@@ -178,7 +188,7 @@ namespace AmbiBack
         {
             if (Mode == ClickMode.Select || hoverAreas == 0) return;
             Rectangle p = t.Picture;
-            using (var b = new SolidBrush(Color.FromArgb(110, Theme.Accent)))
+            using (var b = new SolidBrush(Color.FromArgb(110, Theme.WallAccent)))
             {
                 if (Mode == ClickMode.Monitors)
                 {

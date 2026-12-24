@@ -31,7 +31,7 @@ Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei 
 
 ## Die Seite „Licht“
 
-Oben siehst du alle Monitore an ihrem Platz, mit Live-Vorschau. Der Rahmen um jedes Bild zeigt die Farben der Lampen an dieser Stelle. Das Symbol unter einem Monitor startet oder stoppt ihn.
+Oben siehst du alle Monitore an ihrem Platz, mit Live-Vorschau. Dahinter leuchtet das Licht deiner Lampen. Das Symbol unter einem Monitor startet oder stoppt ihn.
 
 **So legst du fest, wo eine Lampe steht:**
 
@@ -40,6 +40,8 @@ Oben siehst du alle Monitore an ihrem Platz, mit Live-Vorschau. Der Rahmen um je
 3. Steht sie an mehreren Stellen, zum Beispiel links und rechts, klicke auch die anderen Seiten an, gern auch an anderen Monitoren. Die Lampe zeigt dann die Mischung. Ein weiterer Klick entfernt eine Seite; ohne Seite ist die Lampe aus.
 
 **Einzelne Zonen:** Jede Seite hat drei Kästchen außen am Rahmen. Blau gefüllt heißt: Die Lampe folgt dieser Zone. Ein Klick füllt oder leert ein Kästchen, so geht zum Beispiel links und dazu *oben links*. Der Mauszeiger zeigt den Namen der Zone, und unter den Monitoren steht in Worten, wo die Lampe jetzt ist.
+
+**Vorschau des Lichts:** Läuft AmbiBack, leuchtet es hinter den Monitoren so, wie das Licht an der Wand aussehen sollte. Bei einer ausgewählten Lampe leuchten genau ihre Zonen in der Farbe, die sie gerade zeigt; eine Lampe mit einer Farbe leuchtet überall gleich, im Mittelwert ihrer Zonen. Bei einem LED-Streifen siehst du die Farben rund um das Bild, ohne Auswahl das Licht aller Lampen zusammen.
 
 LED-Streifen, Controller und Nanoleaf-Panels laufen um ganze Monitore. Klicke die Monitore an, denen sie folgen sollen; mehrere zählen als [ein großes Bild](#mehrere-monitore-zusammen).
 

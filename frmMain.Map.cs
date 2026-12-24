@@ -20,6 +20,12 @@ namespace AmbiBack
             map.AreasClicked += (monitor, areas) => ToggleAreas(SelectedDevice, monitor, areas);
             map.MonitorClicked += monitor => ToggleMonitor(SelectedDevice, monitor);
             map.MonitorSelected += SelectMonitorOnMap;
+            map.OneColor = () =>
+            {
+                CDevice device = SelectedDevice;
+                int[] now = device != null && CanPlace(device) ? CurrentColors(device, GetMonitors()) : null;
+                return now == null ? (Color?)null : Color.FromArgb(now[0]);
+            };
             lblMapHint = new Label { AutoSize = false, AutoEllipsis = true, UseMnemonic = false, ForeColor = Theme.PrimaryText, BackColor = Theme.Card, TextAlign = ContentAlignment.MiddleLeft };
             lnkNumbers = new LinkLabel { AutoSize = true, LinkColor = Theme.Accent, ActiveLinkColor = Theme.AccentHover, BackColor = Theme.Card };
             lnkNumbers.LinkClicked += (s, e) => MonitorNumber.ShowAll(this, GetMonitors());
@@ -55,6 +61,7 @@ namespace AmbiBack
         private void ShowMapFor(CDevice device)
         {
             map.Mode = device == null ? MonitorMap.ClickMode.Select : CanPlace(device) ? MonitorMap.ClickMode.Sides : MonitorMap.ClickMode.Monitors;
+            map.Device = device;
             map.ShowSelected = advancedMode;
             string text = device == null ? L.T("map_hint_none") : L.F(CanPlace(device) ? "map_hint_sides" : "map_hint_monitors", device.GetDeviceName());
             string now = PlaceNow(device);
