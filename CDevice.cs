@@ -129,7 +129,7 @@ namespace AmbiBack
         public byte MaxBrightnessPercent { get; set; } = 100;
         public byte MinimumLuminosityPercent { get; set; } = 0;
         public byte MaxColorBoostPercent { get; set; } = 100;
-        public byte MaxValueGainPercent { get; set; } = 200;
+        public int MaxValueGainPercent { get; set; } = 300;
 
         // Supported Properties
         public bool EditColorRedPercent { get; set; } = false;

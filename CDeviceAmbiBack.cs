@@ -211,6 +211,7 @@ namespace AmbiBack
             this.EditColorBluePercent = true;
             this.EditColorBoostPercent = true;
             this.EditValueGainPercent = true;
+            this.MaxValueGainPercent = 500;     // limit of the firmware
             this.EditMaxBrightnessPercent = true;
             this.EditMinimumLuminosityPercent = true;
 
@@ -1219,8 +1220,8 @@ namespace AmbiBack
         {
             if (iValue < 100)
                 iValue = 100;
-            else if (iValue > 500)
-                iValue = 500;
+            else if (iValue > MaxValueGainPercent)
+                iValue = MaxValueGainPercent;
             this.ValueGainPercent = iValue;
         }
 

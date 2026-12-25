@@ -1870,6 +1870,15 @@ namespace AmbiBack
                 mnuDetails_Click(sender, e);
         }
 
+        /// <summary>
+        /// A device can report a value outside the range of the slider. An exception here would leave the other
+        /// sliders with the values of the device selected before.
+        /// </summary>
+        private static void ShowValue(TrackBar slider, int value)
+        {
+            slider.Value = Math.Max(slider.Minimum, Math.Min(slider.Maximum, value));
+        }
+
         private void LVDevices_SelectedIndexChanged(object sender, EventArgs e)
         {
             bool bEnableOptions = false;
@@ -1903,6 +1912,7 @@ namespace AmbiBack
                     tbFramesPerSecond.TickFrequency = selectedDevice.StepFramesPerSecond;
                     tbFramesPerSecond.SmallChange = selectedDevice.StepFramesPerSecond;
                     tbFramesPerSecond.LargeChange = selectedDevice.StepFramesPerSecond;
+                    tbValueGain.Maximum = selectedDevice.MaxValueGainPercent;
                     tbSmoothing.Minimum = selectedDevice.MinFrameDelay;
                     tbSmoothing.Maximum = selectedDevice.MaxFrameDelay;
                     tbSmoothing.TickFrequency = selectedDevice.StepFrameDelay;
@@ -1935,9 +1945,9 @@ namespace AmbiBack
                             selectedDevice.GetDeviceType() == DeviceType.DreamScreen4KSolo ||
                             selectedDevice.GetDeviceType() == DeviceType.DreamScreenHD)
                         {
-                            tbInnerPicture.Value = dreamscreenDevice.InnerSizePercent;
-                            tbFramesPerSecond.Value = dreamscreenDevice.FramesPerSecond;
-                            tbColorBoost.Value = dreamscreenDevice.ColorBoostPercent;
+                            ShowValue(tbInnerPicture, dreamscreenDevice.InnerSizePercent);
+                            ShowValue(tbFramesPerSecond, dreamscreenDevice.FramesPerSecond);
+                            ShowValue(tbColorBoost, dreamscreenDevice.ColorBoostPercent);
 
                             // Set selected Device 
                             this.currentSelectedDevice = dreamscreenDevice;
@@ -1973,18 +1983,18 @@ namespace AmbiBack
                         LVDevices.SelectedItems[0].SubItems[1].Text = nodeMcuManagerDevice.GetDeviceName();
 
                         // Set properties
-                        tbInnerPicture.Value = nodeMcuManagerDevice.InnerSizePercent;
-                        tbFramesPerSecond.Value = nodeMcuManagerDevice.FramesPerSecond;
+                        ShowValue(tbInnerPicture, nodeMcuManagerDevice.InnerSizePercent);
+                        ShowValue(tbFramesPerSecond, nodeMcuManagerDevice.FramesPerSecond);
                         cbConnectionType.SelectedIndex = nodeMcuManagerDevice.ConnectionType;
 
-                        tbRed.Value = nodeMcuManagerDevice.ColorRedPercent;
-                        tbGreen.Value = nodeMcuManagerDevice.ColorGreenPercent;
-                        tbBlue.Value = nodeMcuManagerDevice.ColorBluePercent;
-                        tbValueGain.Value = nodeMcuManagerDevice.ValueGainPercent;
-                        tbColorBoost.Value = nodeMcuManagerDevice.ColorBoostPercent;
-                        tbMaxBrightness.Value = nodeMcuManagerDevice.MaxBrightnessPercent;
-                        tbMinimumLuminosity.Value = nodeMcuManagerDevice.MinimumLuminosityPercent;
-                        tbSmoothing.Value = nodeMcuManagerDevice.FrameDelay;
+                        ShowValue(tbRed, nodeMcuManagerDevice.ColorRedPercent);
+                        ShowValue(tbGreen, nodeMcuManagerDevice.ColorGreenPercent);
+                        ShowValue(tbBlue, nodeMcuManagerDevice.ColorBluePercent);
+                        ShowValue(tbValueGain, nodeMcuManagerDevice.ValueGainPercent);
+                        ShowValue(tbColorBoost, nodeMcuManagerDevice.ColorBoostPercent);
+                        ShowValue(tbMaxBrightness, nodeMcuManagerDevice.MaxBrightnessPercent);
+                        ShowValue(tbMinimumLuminosity, nodeMcuManagerDevice.MinimumLuminosityPercent);
+                        ShowValue(tbSmoothing, nodeMcuManagerDevice.FrameDelay);
 
                         // Set new selected Device 
                         this.currentSelectedDevice = nodeMcuManagerDevice;
@@ -1998,16 +2008,16 @@ namespace AmbiBack
                         //                        philipsHueLight.ReadOptionsFromDevice();
 
                         // Set properties
-                        tbInnerPicture.Value = philipsHueLight.InnerSizePercent;
-                        tbFramesPerSecond.Value = philipsHueLight.FramesPerSecond;
-                        tbRed.Value = philipsHueLight.ColorRedPercent;
-                        tbGreen.Value = philipsHueLight.ColorGreenPercent;
-                        tbBlue.Value = philipsHueLight.ColorBluePercent;
-                        tbColorBoost.Value = philipsHueLight.ColorBoostPercent;
-                        tbMaxBrightness.Value = philipsHueLight.MaxBrightnessPercent;
-                        tbMinimumLuminosity.Value = philipsHueLight.MinimumLuminosityPercent;
-                        tbValueGain.Value = Math.Max(tbValueGain.Minimum, Math.Min(tbValueGain.Maximum, philipsHueLight.ValueGainPercent));
-                        tbSmoothing.Value = (philipsHueLight.FrameDelay >= 100 ? (philipsHueLight.FrameDelay <= 1000 ? philipsHueLight.FrameDelay : 1000) : 100);
+                        ShowValue(tbInnerPicture, philipsHueLight.InnerSizePercent);
+                        ShowValue(tbFramesPerSecond, philipsHueLight.FramesPerSecond);
+                        ShowValue(tbRed, philipsHueLight.ColorRedPercent);
+                        ShowValue(tbGreen, philipsHueLight.ColorGreenPercent);
+                        ShowValue(tbBlue, philipsHueLight.ColorBluePercent);
+                        ShowValue(tbColorBoost, philipsHueLight.ColorBoostPercent);
+                        ShowValue(tbMaxBrightness, philipsHueLight.MaxBrightnessPercent);
+                        ShowValue(tbMinimumLuminosity, philipsHueLight.MinimumLuminosityPercent);
+                        ShowValue(tbValueGain, philipsHueLight.ValueGainPercent);
+                        ShowValue(tbSmoothing, Math.Max(100, Math.Min(1000, philipsHueLight.FrameDelay)));
 
                         // Set new selected Device 
                         this.currentSelectedDevice = philipsHueLight;
@@ -2015,31 +2025,31 @@ namespace AmbiBack
                     }
                     else if (selectedDevice is CDeviceHueEntertainment hueArea)
                     {
-                        tbInnerPicture.Value = Math.Max(tbInnerPicture.Minimum, Math.Min(tbInnerPicture.Maximum, (int)hueArea.InnerSizePercent));
-                        tbFramesPerSecond.Value = Math.Max(tbFramesPerSecond.Minimum, Math.Min(tbFramesPerSecond.Maximum, (int)hueArea.FramesPerSecond));
-                        tbRed.Value = hueArea.ColorRedPercent;
-                        tbGreen.Value = hueArea.ColorGreenPercent;
-                        tbBlue.Value = hueArea.ColorBluePercent;
-                        tbColorBoost.Value = hueArea.ColorBoostPercent;
-                        tbMaxBrightness.Value = hueArea.MaxBrightnessPercent;
-                        tbMinimumLuminosity.Value = hueArea.MinimumLuminosityPercent;
-                        tbValueGain.Value = Math.Max(tbValueGain.Minimum, Math.Min(tbValueGain.Maximum, hueArea.ValueGainPercent));
+                        ShowValue(tbInnerPicture, hueArea.InnerSizePercent);
+                        ShowValue(tbFramesPerSecond, hueArea.FramesPerSecond);
+                        ShowValue(tbRed, hueArea.ColorRedPercent);
+                        ShowValue(tbGreen, hueArea.ColorGreenPercent);
+                        ShowValue(tbBlue, hueArea.ColorBluePercent);
+                        ShowValue(tbColorBoost, hueArea.ColorBoostPercent);
+                        ShowValue(tbMaxBrightness, hueArea.MaxBrightnessPercent);
+                        ShowValue(tbMinimumLuminosity, hueArea.MinimumLuminosityPercent);
+                        ShowValue(tbValueGain, hueArea.ValueGainPercent);
 
                         this.currentSelectedDevice = hueArea;
                         bEnableOptions = true;
                     }
                     else if (selectedDevice is CDeviceLedStrip wled)
                     {
-                        tbInnerPicture.Value = Math.Max(tbInnerPicture.Minimum, Math.Min(tbInnerPicture.Maximum, (int)wled.InnerSizePercent));
-                        tbFramesPerSecond.Value = Math.Max(tbFramesPerSecond.Minimum, Math.Min(tbFramesPerSecond.Maximum, (int)wled.FramesPerSecond));
-                        tbRed.Value = wled.ColorRedPercent;
-                        tbGreen.Value = wled.ColorGreenPercent;
-                        tbBlue.Value = wled.ColorBluePercent;
-                        tbColorBoost.Value = wled.ColorBoostPercent;
-                        tbMaxBrightness.Value = wled.MaxBrightnessPercent;
-                        tbMinimumLuminosity.Value = wled.MinimumLuminosityPercent;
-                        tbValueGain.Value = Math.Max(tbValueGain.Minimum, Math.Min(tbValueGain.Maximum, wled.ValueGainPercent));
-                        tbSmoothing.Value = Math.Max(tbSmoothing.Minimum, Math.Min(tbSmoothing.Maximum, wled.FrameDelay));
+                        ShowValue(tbInnerPicture, wled.InnerSizePercent);
+                        ShowValue(tbFramesPerSecond, wled.FramesPerSecond);
+                        ShowValue(tbRed, wled.ColorRedPercent);
+                        ShowValue(tbGreen, wled.ColorGreenPercent);
+                        ShowValue(tbBlue, wled.ColorBluePercent);
+                        ShowValue(tbColorBoost, wled.ColorBoostPercent);
+                        ShowValue(tbMaxBrightness, wled.MaxBrightnessPercent);
+                        ShowValue(tbMinimumLuminosity, wled.MinimumLuminosityPercent);
+                        ShowValue(tbValueGain, wled.ValueGainPercent);
+                        ShowValue(tbSmoothing, wled.FrameDelay);
 
                         this.currentSelectedDevice = wled;
                         bEnableOptions = true;
