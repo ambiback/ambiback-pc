@@ -1,0 +1,33 @@
+frmMain.Monitors.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 87-91,93-95,102-169,176-177,221-222,224-225,237-249,360
+CDeviceHueEntertainment.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 182-185,187-226
+CScreenHelper.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 176,211-213,218
+frmMain.Light.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 228-234,241
+frmMain.Systems.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 593
+frmMain.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 843-845,851,889-891,1164-1165,2087
+ScreenSpan.cs
+  s_aa049a65763d2d::t_98d338f6b188fb 85-88,90,93-103,107,235-243
+HueSelfTest.cs
+  s_aa049a65763d2d::t_763f8a831e0843 726-730
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6396958b714098047994a113111a0fd098389ea6",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
