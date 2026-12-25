@@ -222,20 +222,23 @@ namespace AmbiBack
             }
             if (!on)
             {
-                List<AmbiMonitor> current = MonitorsOf(device);
-                if (current.Count > 0) lastMonitors[device.GetDeviceID()] = string.Join(",", current.ConvertAll(m => m.ScreenKey));
                 AssignMonitors(device, new List<AmbiMonitor>());
                 return;
             }
+            List<AmbiMonitor> target = MonitorsToSwitchOn(device);
+            if (target.Count > 0) AssignMonitors(device, target);
+        }
+
+        /// <summary>The monitors a device had before it was switched off, otherwise the selected one.</summary>
+        private List<AmbiMonitor> MonitorsToSwitchOn(CDevice device)
+        {
             List<AmbiMonitor> monitors = GetMonitors();
             var target = new List<AmbiMonitor>();
             if (lastMonitors.TryGetValue(device.GetDeviceID(), out string screens))
                 target = monitors.FindAll(m => Array.IndexOf(screens.Split(','), m.ScreenKey.ToString()) >= 0);
             if (target.Count == 0 && (selectedAmbiScreen != null || monitors.Count > 0))
                 target.Add(selectedAmbiScreen ?? monitors[0]);
-            if (target.Count == 0) return;
-            lastMonitors.Remove(device.GetDeviceID());
-            AssignMonitors(device, target);
+            return target;
         }
 
         private void LoadLastMonitors()

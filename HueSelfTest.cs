@@ -723,6 +723,11 @@ namespace AmbiBack.PhilipsHue
             Equal("0:64", areas.With(1, 2, false).ToString());
             Equal("0:0", areas.With(1, 2, false).With(0, 6, false).ToString());
             Equal("1:4", ScreenAreas.Of(0, 0).With(1, 2, true).ToString());
+            Equal("0:64", ScreenAreas.Parse("0:64;1:4").MovedTo(new[] { 0 }).ToString());       // a monitor less keeps the rest
+            Equal("0:64;1:4", ScreenAreas.Parse("0:64;1:4").MovedTo(new[] { 1, 0 }).ToString());
+            Equal("1:4;2:68", ScreenAreas.Parse("0:64;1:4").MovedTo(new[] { 1, 2 }).ToString());
+            Equal("2:448", ScreenAreas.Of(0, 448).MovedTo(new[] { 2 }).ToString());             // "left" moves along
+            True(ScreenAreas.Of(0, 0).MovedTo(new[] { 1 }).IsEmpty, "nothing chosen");
             Equal("0:64;1:4", ScreenAreas.Parse("0:64;1:4;x;2:").ToString());
             True(ScreenAreas.Parse("").IsEmpty && ScreenAreas.Parse(null).IsEmpty, "empty");
         }

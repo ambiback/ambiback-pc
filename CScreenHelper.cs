@@ -173,6 +173,7 @@ namespace AmbiBack
             {
                 // Get DXGI.Output
                 output = adapter.GetOutput(numOutput);
+                description = output.Description;
 
                 // Get Output Query Interface
                 output1 = output.QueryInterface<Output1>();
@@ -207,26 +208,14 @@ namespace AmbiBack
         private volatile object desktop;   // a boxed Rectangle: the capture and the window read it at any time
 
         /// <summary>Name of this monitor in Windows, e.g. \\.\DISPLAY1; null when there is none.</summary>
-        public string DeviceName { get { return output?.Description.DeviceName; } }
+        public string DeviceName { get { return ((OutputDescription?)description)?.DeviceName; } }
+        // Boxed. The window must not ask the output itself, the capture thread may be creating it again
+        private volatile object description;
 
         /// <summary>Reads the place again. DXGI keeps the one from its start, so Windows is asked for the current one.</summary>
         public void UpdateDesktop()
         {
-            if (output == null)
-            {
-                desktop = System.Drawing.Rectangle.Empty;
-                return;
-            }
-            try
-            {
-                desktop = ReadDesktop(output.Description);
-            }
-            catch (Exception ex)
-            {
-                // The capture is creating the output again at this moment and reads the place itself
-                CGlobals.DebugOutput(ex);
-                if (desktop == null) desktop = System.Drawing.Rectangle.Empty;
-            }
+            desktop = description is OutputDescription known ? ReadDesktop(known) : System.Drawing.Rectangle.Empty;
         }
 
         private static System.Drawing.Rectangle ReadDesktop(OutputDescription description)

@@ -840,12 +840,15 @@ namespace AmbiBack
             StringCollection szAmbiScreens = Properties.Settings.Default.szAmbiScreens;
             if (szAmbiScreens != null)
             {
+                // Stored together with the monitors since 1.2.0, which knows devices on several monitors
+                bool severalMonitors = Properties.Settings.Default.szLastMonitors != null;
+
                 // Process all AmbiScreens
                 foreach (Control myControl in panScreens.Controls)
                 {
                     AmbiMonitor myAmbiScreen = (AmbiMonitor)myControl;
                     // By graphics card and number: the monitors of all cards are saved one after the other
-                    string szScreen = "Device=" + myAmbiScreen.Device + "\nScreenNumber=" + myAmbiScreen.ScreenNumber + "\n";
+                    string szScreen = ScreenPrefix(myAmbiScreen);
                     string szStored = szAmbiScreens.Cast<string>().FirstOrDefault(s => s != null && s.StartsWith(szScreen));
                     if (szStored != null)
                     {
@@ -883,6 +886,9 @@ namespace AmbiBack
                                         {
                                             if (myDevice.GetDeviceID() == szConfigSetting[1])
                                             {
+                                                // Up to 1.1.9 only one monitor counted, the last one; now it would be a strip around both
+                                                if (!severalMonitors)
+                                                    foreach (AmbiMonitor other in MonitorsOf(myDevice)) other.RemoveDevice(myDevice);
                                                 myAmbiScreen.AddDevice(myDevice);
                                             }
                                         }
@@ -1155,6 +1161,8 @@ namespace AmbiBack
                 szAmbiScreens.Add(szSettings);
             }
 
+            StringCollection szStored = Properties.Settings.Default.szAmbiScreens;
+            if (szStored != null) szAmbiScreens.AddRange(AbsentScreens(szStored.Cast<string>()).ToArray());
             Properties.Settings.Default.szAmbiScreens = szAmbiScreens;
             StoreLastMonitors();
             Properties.Settings.Default.Save();
@@ -2076,7 +2084,7 @@ namespace AmbiBack
                 {
                     hueLight.InGroup = e.Item.Checked;
                     AmbiBack.PhilipsHue.HuePcGroup.MembershipChanged();
-                    HueMembersChanged();
+                    HueMembersChanged(hueLight.InGroup);
                 }
                 return;
             }

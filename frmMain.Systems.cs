@@ -590,7 +590,7 @@ namespace AmbiBack
             List<AmbiMonitor> monitors = assignChoices[box.SelectedIndex];
             AssignMonitors(device, monitors);
             if (monitors.Count > 0 && !monitors.Contains(selectedAmbiScreen))
-                AmbiScreen_Click(monitors[0], EventArgs.Empty);
+                SelectMonitorOnMap(monitors[0]);   // this device stays the selected one
             RefreshSystemPage();
         }
 

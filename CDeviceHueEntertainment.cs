@@ -179,7 +179,51 @@ namespace AmbiBack
         #endregion
 
         #region Threading
+        // One stream at a time: AbortThread does not wait for the end of a thread, and its last steps (black, stop
+        // on the bridge) must not end the stream of the thread that was started after it
+        private readonly object streamGate = new object();
+
         public override void HandleThread()
+        {
+            bool entered = false;
+            try
+            {
+                Monitor.TryEnter(streamGate, ref entered);
+                if (!entered)
+                {
+                    while (!entered)
+                    {
+                        try
+                        {
+                            Monitor.Enter(streamGate, ref entered);
+                        }
+                        catch (ThreadInterruptedException)
+                        {
+                            // SleepThread() meanwhile, see below
+                        }
+                    }
+                    // Set by the thread before at its end
+                    if (!CGlobals.appIsStopping) this.SetAbortThread(false);
+                }
+                while (bSleepThread && !bAbortThread)
+                {
+                    try
+                    {
+                        Thread.Sleep(10);
+                    }
+                    catch (ThreadInterruptedException)
+                    {
+                    }
+                }
+                Stream();
+            }
+            finally
+            {
+                if (entered) Monitor.Exit(streamGate);
+            }
+        }
+
+        private void Stream()
         {
             DoDebugOutput("CDeviceHueEntertainment|HandleThread|Begin Thread");
             byte[] channelIds = new byte[HueStreamMessage.MaxChannels];

@@ -82,20 +82,29 @@ namespace AmbiBack
 
         private void Arrange()
         {
-            for (int i = 0; i < sources.Length; i++) desktops[i] = sources[i].Desktop;
-            Rectangle[] areas = Arrange(desktops, out float columns, out float rows);
-            parts = new ScreenPart[sources.Length];
-            for (int i = 0; i < parts.Length; i++)
+            Rectangle[] now = sources.Select(s => s.Desktop).ToArray();
+            Rectangle[] areas = Arrange(now, out float columns, out float rows);
+            var placed = new ScreenPart[sources.Length];
+            for (int i = 0; i < placed.Length; i++)
             {
-                parts[i] = new ScreenPart { Key = sources[i].Key, Area = areas[i] };
+                placed[i] = new ScreenPart { Key = sources[i].Key, Area = areas[i] };
                 seen[i] = -1;
             }
-            Width = areas.Max(a => a.Right);
-            Height = areas.Max(a => a.Bottom);
-            Pixels = new byte[Width * Height * 4];
+            int width = areas.Max(a => a.Right), height = areas.Max(a => a.Bottom);
+            var pixels = new byte[width * height * 4];
+            // Together: the thread of a device that is switched off is aborted, and other devices use this picture too
+            try { }
+            finally
+            {
+                parts = placed;
+                Width = width;
+                Height = height;
+                Pixels = pixels;
+            }
             Columns = columns;
             Rows = rows;
             Layout++;
+            now.CopyTo(desktops, 0);   // last: an interrupted change is done again
         }
 
         /// <summary>
@@ -221,6 +230,15 @@ namespace AmbiBack
         public static ScreenAreas OnEach(IEnumerable<int> keys, int mask)
         {
             return new ScreenAreas(new SortedDictionary<int, int>(keys.ToDictionary(k => k, k => mask & AllSectors)));
+        }
+
+        /// <summary>
+        /// The same choice on these monitors. A monitor that is new gets the sectors of all others, so "left" stays left.
+        /// </summary>
+        public ScreenAreas MovedTo(IEnumerable<int> keys)
+        {
+            if (Union == 0) return None;
+            return new ScreenAreas(new SortedDictionary<int, int>(keys.ToDictionary(k => k, k => Mask(k) != 0 ? Mask(k) : Union)));
         }
 
         /// <summary>
