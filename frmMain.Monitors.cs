@@ -84,16 +84,87 @@ namespace AmbiBack
                 AssignHueLight(lamp, monitors);
             else
             {
-                if (device is CDeviceHueEntertainment area && area.PcGroup && monitors.Count > 0)
-                    foreach (CDevicePhilipsHueLight member in HuePcGroup.Members()) member.Areas = ScreenAreas.None;
+                List<AmbiMonitor> before = MonitorsOf(device);
+                if (device is CDeviceHueEntertainment area && area.PcGroup)
+                {
+                    if (monitors.Count > 0) FitGroupAreas(before, monitors);
+                }
                 // Chosen areas stay while they fit, also when a lamp is only switched off
-                else if (monitors.Count > 0 && !device.Areas.IsEmpty && !monitors.Select(m => m.ScreenKey).OrderBy(k => k).SequenceEqual(device.Areas.Keys))
-                    // A place such as "left" moves along to the other monitors
-                    device.Areas = PlaceMask(device) is int mask && mask != 0 ? ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), mask) : ScreenAreas.None;
+                else if (monitors.Count > 0 && !device.Areas.IsEmpty)
+                    device.Areas = device.Areas.MovedTo(monitors.Select(m => m.ScreenKey));
+                RememberMonitors(device, before, monitors);
                 SetMonitors(device, monitors);
             }
             ShowAreas();
             UpdateDeviceSummary();
+        }
+
+        /// <summary>Switched off: the monitors come back when it is switched on. Another choice also counts for monitors that are not connected now.</summary>
+        private void RememberMonitors(CDevice device, List<AmbiMonitor> before, List<AmbiMonitor> monitors)
+        {
+            string id = device.GetDeviceID();
+            string keys = ScreenKeys(before);
+            if (monitors.Count == 0)
+            {
+                if (before.Count > 0) lastMonitors[id] = keys;
+                return;
+            }
+            if (before.Count == 0) lastMonitors.TryGetValue(id, out keys);
+            if (keys != ScreenKeys(monitors)) chosenAgain.Add(id);
+            lastMonitors.Remove(id);
+        }
+
+        /// <summary>Devices that got other monitors since the start, see <see cref="AbsentScreens"/>.</summary>
+        private readonly HashSet<string> chosenAgain = new HashSet<string>();
+
+        private bool ChosenAgain(string id)
+        {
+            return chosenAgain.Contains(id) || lastMonitors.ContainsKey(id);   // or switched off
+        }
+
+        private static string ScreenKeys(List<AmbiMonitor> monitors)
+        {
+            return string.Join(",", monitors.Select(m => m.ScreenKey).OrderBy(k => k));
+        }
+
+        /// <summary>
+        /// The stored settings of monitors that are not connected in this session (a notebook without its dock), to
+        /// be saved again. Devices that got other monitors in the meantime are no longer linked to them.
+        /// </summary>
+        private List<string> AbsentScreens(IEnumerable<string> stored)
+        {
+            var absent = new List<string>();
+            foreach (string screen in stored)
+            {
+                if (string.IsNullOrEmpty(screen) || GetMonitors().Exists(m => screen.StartsWith(ScreenPrefix(m)))) continue;
+                absent.Add(string.Join("\n", screen.Split('\n').Where(line =>
+                    !line.StartsWith("Device.Linked=") || !ChosenAgain(line.Substring("Device.Linked=".Length)))));
+            }
+            return absent;
+        }
+
+        /// <summary>How the stored settings of a monitor start: by graphics card and number.</summary>
+        private static string ScreenPrefix(AmbiMonitor monitor)
+        {
+            return "Device=" + monitor.Device + "\nScreenNumber=" + monitor.ScreenNumber + "\n";
+        }
+
+        /// <summary>
+        /// The PC group gets other monitors. Its lights follow it with their usual place; areas chosen one by one stay
+        /// on the monitors that are left. The same monitors as before the group was switched off change nothing.
+        /// </summary>
+        private static void FitGroupAreas(List<AmbiMonitor> before, List<AmbiMonitor> monitors)
+        {
+            List<CDevicePhilipsHueLight> members = HuePcGroup.Members();
+            var keys = new HashSet<int>(monitors.Select(m => m.ScreenKey));
+            if (before.Count == 0 && keys.SetEquals(members.SelectMany(m => m.Areas.Keys))) return;
+            foreach (CDevicePhilipsHueLight member in members)
+            {
+                if (member.Areas.IsEmpty) continue;
+                List<int> left = member.Areas.Keys.Where(keys.Contains).ToList();
+                bool usual = PlaceMask(member) == ScreenAreas.ToMask(member.ScreenSectors);
+                member.Areas = usual || left.Count == 0 ? ScreenAreas.None : member.Areas.MovedTo(left);
+            }
         }
 
         private void AssignHueLight(CDevicePhilipsHueLight lamp, List<AmbiMonitor> monitors)
@@ -102,7 +173,8 @@ namespace AmbiBack
             {
                 FixGroupAreas(MonitorsOf(HuePcGroup.FindDevice()));
                 // The same places on each monitor. On the joined picture a lamp at the right would only follow the right monitor
-                lamp.Areas = ScreenAreas.OnEach(monitors.Select(m => m.ScreenKey), PlaceMask(lamp) ?? ScreenAreas.ToMask(lamp.ScreenSectors));
+                IEnumerable<int> keys = monitors.Select(m => m.ScreenKey);
+                lamp.Areas = lamp.Areas.IsEmpty ? ScreenAreas.OnEach(keys, ScreenAreas.ToMask(lamp.ScreenSectors)) : lamp.Areas.MovedTo(keys);
             }
             ListViewItem item = ListItemOf(lamp);   // its checkbox is the membership in the PC group
             if (item != null) item.Checked = monitors.Count > 0;
@@ -146,9 +218,11 @@ namespace AmbiBack
             SetMonitors(group, monitors);
         }
 
-        /// <summary>A light with its own areas joined or left: the group needs other monitors now.</summary>
-        private void HueMembersChanged()
+        /// <summary>A light joined or left: the group needs other monitors now, or its first one.</summary>
+        private void HueMembersChanged(bool joined)
         {
+            groupNeedsMonitor = joined && MonitorsOf(HuePcGroup.FindDevice()).Count == 0;
+            StartHueGroup();
             if (HuePcGroup.Members().TrueForAll(m => m.Areas.IsEmpty)) return;
             List<AmbiMonitor> monitors = MonitorsOf(HuePcGroup.FindDevice());
             if (monitors.Count == 0) return;
@@ -160,6 +234,19 @@ namespace AmbiBack
         private void HueGroupAdded()
         {
             if (!CGlobals.appIsStarting && MonitorsOf(HuePcGroup.FindDevice()).Count == 0) UpdateHueGroup();
+            StartHueGroup();
+        }
+
+        private bool groupNeedsMonitor;   // a light was switched on, but the PC group has no monitor or does not exist yet
+
+        /// <summary>A light that is switched on has to light up, so the PC group gets a monitor when it has none.</summary>
+        private void StartHueGroup()
+        {
+            CDeviceHueEntertainment group = HuePcGroup.FindDevice();
+            if (!groupNeedsMonitor || group == null) return;
+            groupNeedsMonitor = false;
+            if (MonitorsOf(group).Count == 0) UpdateHueGroup();
+            if (MonitorsOf(group).Count == 0) SetMonitors(group, MonitorsToSwitchOn(group));
         }
         #endregion
 
@@ -270,6 +357,7 @@ namespace AmbiBack
             {
                 List<AmbiMonitor> monitors = MonitorsOf(areas);
                 device.Areas = areas.ToString() == UsualAreas(device, monitors).ToString() ? ScreenAreas.None : areas;
+                RememberMonitors(device, MonitorsOf(device), monitors);
                 SetMonitors(device, monitors);
             }
             ShowAreas();
