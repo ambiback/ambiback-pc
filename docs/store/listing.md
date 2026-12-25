@@ -37,7 +37,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ stellst du Helligkeit und Wirkung (ruhig, normal, lebhaft) für alle Lampen zusammen ein und schaltest einzelne Lampen an oder aus. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. Neu ist auch: Lampen und LED-Streifen können mehreren Monitoren zusammen folgen. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Deine Geräte und Einstellungen bleiben erhalten.
+**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ siehst du deine Monitore so angeordnet wie in Windows. Klicke auf eine Seite oder eine einzelne Zone, und die Lampe leuchtet mit diesem Teil des Bildes. Eine Vorschau zeigt das Licht rund um die Monitore. Helligkeit und Wirkung (ruhig, normal, lebhaft) stellst du für alle Lampen zusammen ein. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. Neu ist auch: Lampen und LED-Streifen können mehreren Monitoren zusammen folgen. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Behoben: Monitore und Zonen der Lampen bleiben erhalten, auch wenn ein Monitor gerade fehlt. AmbiBack-Controller mit mehr als 300 % Verstärkung lassen sich wieder einstellen.
 
 ## English
 
@@ -76,4 +76,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** The interface has a new structure. On the Light page you set brightness and look (calm, normal, vivid) for all lamps together and switch single lamps on or off. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Also new: lamps and LED strips can follow several monitors together. Easy shows what you need, Expert shows every setting. Your devices and settings stay.
+**What's new in this version:** The interface has a new structure. The Light page shows your monitors arranged as in Windows. Click a side or a single zone, and the lamp follows that part of the picture. A preview shows the light around the monitors. Set brightness and look (calm, normal, vivid) for all lamps together. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Also new: lamps and LED strips can follow several monitors together. Easy shows what you need, Expert shows every setting. Fixed: monitors and zones of the lamps are kept, even while a monitor is missing. AmbiBack controllers with more than 300 % value gain can be adjusted again.
