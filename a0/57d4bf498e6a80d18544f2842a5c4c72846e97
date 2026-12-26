@@ -1,0 +1,56 @@
+frmMain.Systems.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 776,788
+docs/de/govee.md
+  s_aa049a65763d2d::t_89f83dc550fcef 115
+  s_aa049a65763d2d::t_56777c9fa1e393 29,130,143-158,174,196
+  s_aa049a65763d2d::t_ccc84f41adeaa0 142
+CDeviceGovee.cs
+  s_aa049a65763d2d::t_56777c9fa1e393 19,24-25
+  s_aa049a65763d2d::t_15beafeeda17f1 4,171-172
+  s_aa049a65763d2d::t_89f83dc550fcef 112-133,135,138-151,212-218,259-260,773-775
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 37-38,41,79-80,82-111,134,136-137,152-170,173-175,191-194,200,205-211,301,319,334,803-805
+docs/en/settings.md
+  s_aa049a65763d2d::t_ccc84f41adeaa0 28
+Properties/AssemblyInfo.cs
+  s_aa049a65763d2d::t_0f2017e13a5ed8 36-37
+docs/en/govee.md
+  s_aa049a65763d2d::t_0f2017e13a5ed8 115,181
+  s_aa049a65763d2d::t_56777c9fa1e393 29,128-143,159
+  s_aa049a65763d2d::t_ccc84f41adeaa0 100,127
+docs/de/network-lights.md
+  s_aa049a65763d2d::t_0f2017e13a5ed8 72,119
+frmMain.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 624,652,665,684-685
+docs/en/network-lights.md
+  s_aa049a65763d2d::t_0f2017e13a5ed8 72,119
+AmbiMonitor.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 541-555,842
+CDeviceLedStrip.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 295,551,574
+Localization.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 260-266,749-755
+AmbiBack.PC.csproj
+  s_aa049a65763d2d::t_15beafeeda17f1 161-163
+docs/de/settings.md
+  s_aa049a65763d2d::t_0f2017e13a5ed8 28
+frmMain.Bars.cs
+  s_aa049a65763d2d::t_3c73d7c9fcb48e 1-96
+HueSelfTest.cs
+  s_aa049a65763d2d::t_6c339a35369c06 71-72,1024-1107,1173-1174,1178,1205,1207-1208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a057d4bf498e6a80d18544f2842a5c4c72846e97",
+  "prompts": {},
+  "sessions": {
+    "s_aa049a65763d2d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31fade3c-1aee-4ba6-abd9-6ee4d6734bcf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
