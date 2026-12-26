@@ -104,7 +104,7 @@ Die LAN-API meldet nur das Modell, deshalb heißt eine neue Leuchte z. B. *Govee
    Govee schickt den Schlüssel an die E-Mail-Adresse deines Govee-Kontos. Pro Konto gilt ein Schlüssel; ein neuer Antrag ersetzt den alten. Govee gibt den Schlüssel kostenlos und nur für nicht kommerzielle Zwecke aus: für deine eigenen Leuchten passt das.
 
    ![Bestätigung des Antrags in der Govee-Home-App](../images/govee_api_key_sent_de.png)
-2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**. In *Experte* führt auch der Knopf **Govee-API-Schlüssel…** auf der Seite Govee dorthin.
+2. **Eintragen:** Klicke in AmbiBack PC in der Symbolleiste auf **Optionen**, füge den Schlüssel auf der Karte **Govee** bei **API-Schlüssel** ein und klicke auf **Prüfen**. Es zeigt, wie viele Geräte dein Govee-Konto hat. Klicke auf **OK**. Der Knopf **Govee-API-Schlüssel…** auf der Seite Govee führt direkt dorthin.
 3. AmbiBack PC übernimmt Namen und Segmente sofort und bei jedem **Geräte suchen** (`F5`) erneut.
 
 ![Govee-Leuchte mit dem Namen aus der Govee-App](../images/govee_cloud_name_de.png)

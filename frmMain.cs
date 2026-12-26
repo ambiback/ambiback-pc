@@ -168,6 +168,9 @@ namespace AmbiBack
             }
             else
             {
+                // Known devices are loaded with the configuration before the first search
+                bool isNew = !LVDevices.Items.ContainsKey(newDevice.GetDeviceID());
+
                 // Add / Update Device in ListView
                 ListViewItem deviceListItem = this.AddDeviceToListView(newDevice);
 
@@ -179,6 +182,7 @@ namespace AmbiBack
                 {
                     deviceListItem.Selected = true;
                 }
+                if (isNew) NewDeviceFound(newDevice, sender != (object)CGlobals.deviceController);
             }
         }
 #if USE_DREAMSCREEN

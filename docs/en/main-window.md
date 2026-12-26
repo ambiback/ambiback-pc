@@ -81,6 +81,12 @@ The pages of the systems have one card per connected monitor with a live preview
 | **Start** | Starts the ambient light for all devices linked to this monitor. |
 | **Stop** | Stops them. Hue lights are switched off. |
 
+**New lights:** when AmbiBack finds a light it does not know yet, or you add one, it asks once which monitor it should follow and where it stands:
+
+![New light found: choose monitor and place](../images/new_device_en.png)
+
+A single new light already has a suggestion. With several, choose only the lights at your screen. **Not Now** leaves them not assigned. The question appears only while the AmbiBack window is in front, so never over a game. Hue has the assistant [*Choose Lights*](philips-hue.md) instead.
+
 **Linking devices:** open the page of the system, select the device and choose its **Monitor**. Or select it on the [Light page](#light-page) and click the monitor. In *Expert* you can also click the name of a monitor there and tick its devices in the list. A monitor can feed several devices, and a device can follow [several monitors together](#several-monitors-together).
 
 **Choosing screen areas:** select a device on the page of its system. The card of its monitor then shows which parts of the picture it reads:

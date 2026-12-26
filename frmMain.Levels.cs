@@ -35,16 +35,16 @@ namespace AmbiBack
         {
             public static readonly int[] Light = { 25, 50, 75, 100 };
             public static readonly int[] Brightness = { 40, 70, 100 };
-            public static readonly int[] Boost = { 0, 15, 30, 50 };
-            public static readonly int[] Gain = { 100, 130, 170, 230 };
-            public static readonly int[] Minimum = { 0, 5, 10, 20 };
+            public static readonly int[] Boost = { 0, 15, 30, 50, 75 };
+            public static readonly int[] Gain = { 100, 130, 170, 230, 300 };
+            public static readonly int[] Minimum = { 0, 5, 10, 20, 30 };
             /// <summary>Red, green and blue in percent: warm, neutral, cool.</summary>
             public static readonly int[][] Tone = { new[] { 100, 88, 70 }, new[] { 100, 100, 100 }, new[] { 85, 93, 100 } };
 
-            /// <summary>Off, light, medium, strong in ms. A controller fades between two frames, so its times are shorter.</summary>
+            /// <summary>Off, light, medium, strong, max in ms. A controller fades between two frames and takes at most 500 ms.</summary>
             public static int[] Smoothing(CDevice device)
             {
-                return device is CDeviceAmbiBack ? new[] { 10, 50, 150, 300 } : new[] { 0, 100, 250, 500 };
+                return device is CDeviceAmbiBack ? new[] { 10, 50, 150, 300, 500 } : new[] { 0, 100, 250, 500, 800 };
             }
 
             /// <summary>Narrow, normal, wide in percent of the picture; normal is the default of the device.</summary>
@@ -74,10 +74,10 @@ namespace AmbiBack
 
         private void InitLevels()
         {
-            string[] strength = { "level_off", "level_light", "level_medium", "level_strong" };
+            string[] strength = { "level_off", "level_light", "level_medium", "level_strong", "level_max" };
             AddLevels(colorLevels, tabMain, "lbl_level_brightness", new[] { "level_dim", "level_medium", "level_full" },
                 d => d.EditMaxBrightnessPercent ? Single(Levels.Brightness) : null, tbMaxBrightness);
-            AddLevels(colorLevels, tabMain, "lbl_level_boost", new[] { "level_normal", "level_light", "level_medium", "level_strong" },
+            AddLevels(colorLevels, tabMain, "lbl_level_boost", new[] { "level_normal", "level_light", "level_medium", "level_strong", "level_max" },
                 d => d.EditColorBoostPercent ? Single(Levels.Boost) : null, tbColorBoost);
             AddLevels(colorLevels, tabMain, "lbl_level_gain", strength,
                 d => d.EditValueGainPercent ? Single(Levels.Gain) : null, tbValueGain);

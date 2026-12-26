@@ -13,11 +13,11 @@
 | Reiter | Einstellung | Stufen | Entspricht in *Experte* |
 | --- | --- | --- | --- |
 | Farben | Helligkeit | Dunkel, Mittel, Voll | Maximale Helligkeit 40, 70, 100 % |
-| Farben | Farbanhebung | Normal, Leicht, Mittel, Stark | Farbverstärkung 0, 15, 30, 50 % |
-| Farben | Dunkles aufhellen | Aus, Leicht, Mittel, Stark | Helligkeitsverstärkung 100, 130, 170, 230 % |
-| Farben | Restlicht bei Schwarz | Aus, Leicht, Mittel, Stark | Minimale Helligkeit 0, 5, 10, 20 % |
+| Farben | Farbanhebung | Normal, Leicht, Mittel, Stark, Max | Farbverstärkung 0, 15, 30, 50, 75 % |
+| Farben | Dunkles aufhellen | Aus, Leicht, Mittel, Stark, Max | Helligkeitsverstärkung 100, 130, 170, 230, 300 % |
+| Farben | Restlicht bei Schwarz | Aus, Leicht, Mittel, Stark, Max | Minimale Helligkeit 0, 5, 10, 20, 30 % |
 | Farben | Farbton | Warm, Neutral, Kühl | Rot, Grün und Blau zusammen |
-| Gerät | Glättung | Aus, Leicht, Mittel, Stark | 0, 100, 250, 500 ms; bei AmbiBack-Controllern 10, 50, 150, 300 ms |
+| Gerät | Glättung | Aus, Leicht, Mittel, Stark, Max | 0, 100, 250, 500, 800 ms; bei AmbiBack-Controllern 10, 50, 150, 300, 500 ms |
 | Gerät | Bildbereich | Schmal, Normal, Breit | Innerer Bildbereich 8, 15, 25 %; bei Controllern 6, 10, 20 %, bei Hue-Bereichen und Nanoleaf 15, 25, 40 % |
 
 Es erscheinen nur Einstellungen, die das Gerät unterstützt. Ist keine Stufe markiert, gilt ein Wert, den du in *Experte* eingestellt hast. Er bleibt, bis du eine Stufe anklickst.
@@ -34,7 +34,7 @@ Es erscheinen nur Einstellungen, die das Gerät unterstützt. Ist keine Stufe ma
 
 ### Reiter „Gerät“
 
-Verbindung und Bilder pro Sekunde nur in *Experte*.
+In *Einfach* hat er Stufen statt Regler; *Bilder pro Sekunde* gibt es nur in *Experte*.
 
 | Einstellung | Wirkung |
 | --- | --- |

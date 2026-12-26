@@ -81,6 +81,12 @@ Auf den Seiten der Systeme gibt es für jeden angeschlossenen Monitor eine Karte
 | **Starten** | Startet das Umgebungslicht für alle Geräte, die diesem Monitor zugeordnet sind. |
 | **Stoppen** | Stoppt sie wieder. Hue-Lampen gehen dabei aus. |
 
+**Neue Lampen:** Findet AmbiBack eine Lampe, die es noch nicht kennt, oder fügst du eine hinzu, fragt es einmal, welchem Monitor sie folgen soll und wo sie steht:
+
+![Neue Lampe gefunden: Monitor und Platz wählen](../images/new_device_de.png)
+
+Eine einzelne neue Lampe hat schon einen Vorschlag. Bei mehreren wählst du nur die Lampen an deinem Bildschirm aus. Mit **Nicht jetzt** bleiben sie ohne Zuordnung. Die Frage erscheint nur, wenn das Fenster von AmbiBack im Vordergrund ist, also nie über einem Spiel. Für Hue gibt es stattdessen den Assistenten [*Lampen auswählen*](philips-hue.md).
+
 **Geräte zuordnen:** Öffne die Seite des Systems, wähle das Gerät aus und stelle seinen **Monitor** ein. Oder wähle es auf der Seite [„Licht“](#die-seite-licht) aus und klicke den Monitor an. In *Experte* kannst du dort auch den Namen eines Monitors anklicken und in der Liste seine Geräte anhaken. Ein Monitor kann mehrere Geräte bedienen, ein Gerät auch [mehreren Monitoren zusammen](#mehrere-monitore-zusammen) folgen.
 
 **Bildbereiche festlegen:** Wähle ein Gerät auf der Seite seines Systems aus. Die Karte seines Monitors zeigt dann, welche Bildbereiche es auswertet:

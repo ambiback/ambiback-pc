@@ -89,7 +89,7 @@ A light found again under a new address keeps its settings (it is recognized by 
 The LAN API reports only the model, so a new light is called e.g. *Govee H619A*. With a **Govee API key** AmbiBack PC also takes the **name you gave the light in the Govee Home app** and, for strips, the **number of segments**. Optional: without a key nothing is sent to Govee.
 
 1. **Apply for a key:** in the Govee Home app open your profile (bottom right), tap the gear icon at the top (**Settings**) and choose **Apply for API Key**. Enter a **name** and a **reason** (e.g. "AmbiBack PC: names of my lights"), tick the **terms of service** and tap **Submit**. Govee sends the key to the e-mail address of your Govee account. Each account has one valid key; applying again replaces the old one. Govee gives the key for free and only for non-commercial use: using it for your own lights is fine. The pictures of the steps are in the [German guide](../de/govee.md#namen-und-segmente-aus-der-govee-app).
-2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**. In *Expert* the button **Govee API Key…** on the Govee page leads there as well.
+2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**. The button **Govee API Key…** on the Govee page leads straight there.
 3. AmbiBack PC takes the names and segments at once, and again on every **Find Devices** (`F5`).
 
 ![Govee light with the name from the Govee app](../images/govee_cloud_name_en.png)
