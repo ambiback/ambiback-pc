@@ -12,7 +12,7 @@ AmbiBack PC bringt die Farben deiner Monitore in den Raum. Das Programm nimmt de
 
 Unterstützte Leuchten:
 • Philips Hue über Hue Entertainment: flüssig, bis 60 Bilder pro Sekunde. Ein Assistent ordnet die Lampen links, rechts, oben oder unten am Monitor an
-• Govee-Leuchten mit LAN-Steuerung, bei Lichtleisten auch in Segmenten
+• Govee-Leuchten mit LAN-Steuerung, bei Lichtleisten auch in Segmenten, zwei Leisten getrennt für links und rechts
 • LIFX-Lampen und -Lichtstreifen
 • Nanoleaf-Panels, jedes Panel mit der Farbe seiner Bildstelle
 • WLED und andere DDP-LED-Streifen
@@ -37,7 +37,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Die Oberfläche ist neu aufgebaut. Auf der Seite „Licht“ siehst du deine Monitore so angeordnet wie in Windows. Klicke auf eine Seite oder eine einzelne Zone, und die Lampe leuchtet mit diesem Teil des Bildes. Eine Vorschau zeigt das Licht rund um die Monitore. Helligkeit und Wirkung (ruhig, normal, lebhaft) stellst du für alle Lampen zusammen ein. Jedes System (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) hat eine eigene Seite, die auch durch die Einrichtung führt. Neu ist auch: Lampen und LED-Streifen können mehreren Monitoren zusammen folgen. „Einfach“ zeigt das Nötige, „Experte“ alle Einstellungen. Behoben: Monitore und Zonen der Lampen bleiben erhalten, auch wenn ein Monitor gerade fehlt. AmbiBack-Controller mit mehr als 300 % Verstärkung lassen sich wieder einstellen.
+**Neuerungen dieser Version:** Zwei Govee-Leisten, die als ein Gerät angemeldet sind (H6056, H6047), leuchten jetzt getrennt für links und rechts; ein Testlicht zeigt, ob sie richtig stehen. Findet AmbiBack eine neue Lampe, fragt es gleich, welchem Monitor sie folgen soll. „Einfach“ hat jetzt alle Funktionen, mit Stufen wie Leicht, Mittel und Stark statt Reglern. Genaue Werte stellst du in „Experte“ ein. Bei weiteren Govee-Modellen kennt AmbiBack die Zahl der Segmente. Behoben: Die Farbverstärkung von AmbiBack-Controllern wird wieder richtig angezeigt.
 
 ## English
 
@@ -51,7 +51,7 @@ AmbiBack PC brings the colors of your monitors into the room. It captures the sc
 
 Supported lights:
 • Philips Hue through Hue Entertainment: smooth, up to 60 frames per second. A wizard places the lights left, right, above or below the monitor
-• Govee lights with LAN control, light strips also by segment
+• Govee lights with LAN control, light strips also by segment, two bars separately for left and right
 • LIFX bulbs and light strips
 • Nanoleaf panels, each panel with the color of its part of the picture
 • WLED and other DDP LED strips
@@ -76,4 +76,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** The interface has a new structure. The Light page shows your monitors arranged as in Windows. Click a side or a single zone, and the lamp follows that part of the picture. A preview shows the light around the monitors. Set brightness and look (calm, normal, vivid) for all lamps together. Every system (Philips Hue, Govee, WLED, LIFX, Nanoleaf, OpenRGB, AmbiBack) has a page of its own that also guides you through the setup. Also new: lamps and LED strips can follow several monitors together. Easy shows what you need, Expert shows every setting. Fixed: monitors and zones of the lamps are kept, even while a monitor is missing. AmbiBack controllers with more than 300 % value gain can be adjusted again.
+**What's new in this version:** Two Govee bars that are set up as one device (H6056, H6047) now light up separately for left and right; a test light shows whether they stand correctly. When AmbiBack finds a new light, it asks right away which monitor it should follow. Easy now has all features, with levels such as Light, Medium and Strong instead of sliders. Expert has the exact values. AmbiBack knows the number of segments of more Govee models. Fixed: the color boost of AmbiBack controllers is shown correctly again.
