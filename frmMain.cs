@@ -621,6 +621,7 @@ namespace AmbiBack
             };
             cbStripMode.SelectedIndexChanged += cbStripMode_SelectedIndexChanged;
             tabAdvanced.Controls.Add(cbStripMode);
+            InitBarRows();
         }
 
         private void ShowModeRow(CDeviceLedStrip strip)
@@ -648,6 +649,7 @@ namespace AmbiBack
             modeRow = show;
             connectionRow = !networkLight;
             lblConnectionType.Text = L.T(show ? "lbl_mode" : "lbl_conntype");
+            ShowBarRows(strip);
         }
 
         private void FillModeItems()
@@ -660,6 +662,7 @@ namespace AmbiBack
         /// <summary>Texts of the mode row after a language change.</summary>
         private void ApplyModeTexts()
         {
+            ApplyBarTexts();
             if (cbStripMode == null || stripModeKeys == null)
                 return;
             cbStripMode.SelectedIndexChanged -= cbStripMode_SelectedIndexChanged;
@@ -678,6 +681,8 @@ namespace AmbiBack
                 strip.Mode = (byte)cbStripMode.SelectedIndex;
                 // The monitor card shows the strip layout only in strip modes
                 selectedAmbiScreen?.SetSelectedDevice(strip);
+                ShowBarRows(strip);
+                PlaceDeviceCard();
             }
             if (cbStripMode.SelectedItem != null)
                 TTHelper.SetToolTip(cbStripMode, cbStripMode.SelectedItem.ToString());

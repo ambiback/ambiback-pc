@@ -26,6 +26,7 @@ Streifen und Lichtleisten für die Rückseite oder neben dem Bildschirm. H619C u
 | --- | --- | --- | --- |
 | H619C | RGBIC-Pro-LED-Streifen, 10 m | – | Anzeige: [Ansehen](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
 | H619E | RGBIC-Pro-LED-Streifen, 2 × 10 m | – | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6056 | Flow Plus Lichtleisten | 2 Leisten · 12 Segmente\* | – |
 | H6047 | RGBIC-Gaming-Lichtleisten mit Smart Controller | 2 Leisten · 10 Segmente\* | Anzeige: [Ansehen](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
 | H61F5 | Lichtstreifen 2 Pro, 5 m | 340 lm/m · 60 LEDs/m · 10 Segmente/m | Anzeige: [Ansehen](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
 | H61D3 | Neonlichtschlauch 2, 3 m | 15 Segmente\* | Anzeige: [Ansehen](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
@@ -111,7 +112,7 @@ Die LAN-API meldet nur das Modell, deshalb heißt eine neue Leuchte z. B. *Govee
 Was übernommen wird:
 
 - **Name:** solange die Leuchte noch den Namen hat, den AmbiBack PC ihr gegeben hat (das Modell oder den Namen aus der Govee-App). Ein Name, den du der Leuchte in AmbiBack PC gibst, bleibt; ein späteres Umbenennen in der Govee-App ändert dann nichts.
-- **Segmente:** werden als LED-Zahl der Leuchte gespeichert. Die Anordnung auf der Monitor-Karte folgt ihr, solange du sie nicht selbst geändert hast; sonst im Menü der Leuchte **Layout aus LED-Anzahl** wählen.
+- **Segmente:** werden als LED-Zahl der Leuchte gespeichert, außer bei Modellen, deren Zahl AmbiBack PC schon kennt: Die Cloud nennt manchmal mehr Segmente, als es gibt. Die Anordnung auf der Monitor-Karte folgt ihr, solange du sie nicht selbst geändert hast; sonst im Menü der Leuchte **Layout aus LED-Anzahl** wählen.
 
 Der Schlüssel wird für deinen Windows-Benutzer verschlüsselt gespeichert (DPAPI). Die Anfrage geht an `openapi.api.govee.com`; die Farben gehen immer über das lokale Netz. Ohne Internet funktionieren die Leuchten weiter, nur die Namen werden nicht aktualisiert. Zum Abschalten den Schlüssel in den Optionen löschen.
 
@@ -126,6 +127,7 @@ Wähle die Leuchte auf der Seite Govee aus. *Modus* steht auf dem Reiter **Gerä
 | --- | --- |
 | **Segmente (DreamView)** | Standard. Sendet eine Farbe je LED der Anordnung; die Leuchte verteilt sie auf ihre Segmente. Das nutzt das Protokoll hinter Govees DreamView- und Razer-Chroma-Unterstützung, das Govee nicht dokumentiert, und klappt nur bei Modellen mit DreamView. |
 | **Einzelfarbe (jedes Modell)** | Sendet die Durchschnittsfarbe des Bildschirms als eine Farbe, höchstens 10-mal pro Sekunde. Klappt bei jeder Leuchte mit LAN-Steuerung. |
+| **Zwei Leisten (links und rechts)** | Für Modelle aus zwei Lichtleisten, die sich als *ein* Gerät melden. Die eine Leiste folgt dem linken Bildrand, die andere dem rechten. Nutzt dasselbe Protokoll wie *Segmente*. H6056 und H6047 beginnen in diesem Modus. |
 
 Bleibt die Leuchte im Modus *Segmente* bei ihrer eigenen Szene, hat das Modell vermutlich kein DreamView: Wechsle zu *Einzelfarbe*.
 
@@ -137,7 +139,23 @@ Im Modus *Segmente* funktioniert die Anordnung wie bei einem [AmbiBack-Controlle
 2. Stelle auf der Monitor-Karte die Zahl der LEDs **vertikal** (eine Seite) und **horizontal** (oben oder unten) ein, dazu Startecke und Richtung.
 3. Klicke auf **Starten**.
 
-Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Farben). Über das LAN meldet Govee nicht, wie viele Segmente eine Leuchte hat. Mit einem [API-Schlüssel](#namen-und-segmente-aus-der-govee-app) übernimmt AmbiBack PC die Zahl aus der Govee-Cloud; sonst stelle die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt, oder zu der Zahl, die die Govee-App für DreamView zeigt. Gesendet werden höchstens 255 Farben.
+Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Farben). Über das LAN meldet Govee nicht, wie viele Segmente eine Leuchte hat. Bei Modellen, deren Segmentzahl in der [Liste oben](#passende-modelle) steht, füllt AmbiBack PC die Zahlen selbst aus, solange du die Anordnung nicht geändert hast. Für andere Modelle gilt: Mit einem [API-Schlüssel](#namen-und-segmente-aus-der-govee-app) übernimmt AmbiBack PC die Zahl aus der Govee-Cloud; sonst stelle die Zahlen so ein, dass die Summe zu den Segmenten deiner Leuchte passt, oder zu der Zahl, die die Govee-App für DreamView zeigt. Gesendet werden höchstens 255 Farben.
+
+## Zwei Leisten einstellen
+
+Im Modus *Zwei Leisten* gibt es keine LED-Zahlen auf der Monitor-Karte. Stelle die Leisten links und rechts neben den Monitor, klicke auf **Starten** und passe auf dem Reiter **Gerät** an, was nicht stimmt:
+
+![Einstellungen für zwei Govee-Leisten, daneben die Monitor-Karte mit einem Pfeil je Leiste](../images/govee_bars_de.png)
+
+| Einstellung | Wann du sie brauchst |
+| --- | --- |
+| **Segmente je Leiste** | Vorgabe: 6 beim H6056, 5 beim H6047, nach Angaben von Nutzern. Zeigt eine Leiste auch Farben der anderen Seite, stimmt die Zahl nicht. |
+| **Links und rechts vertauscht** | Die linke Leiste zeigt die Farben vom rechten Bildrand. |
+| **Steht auf dem Kopf** (je Leiste) | Die Leiste zeigt oben die Farben von unten. |
+
+Die Pfeile auf der Monitor-Karte zeigen, wo jede Leiste beginnt. Ein H6056 aus einer älteren Version von AmbiBack PC wechselt beim ersten Start von selbst in diesen Modus, außer er steht auf *Einzelfarbe*.
+
+> **Noch nicht mit echten Leisten bestätigt.** Wenn du welche hast, schreib bitte in [Issue #67](https://github.com/ambiback/ambiback-pc/issues/67), ob Segmentzahl und Seiten stimmen.
 
 ## Einstellungen
 
@@ -153,7 +171,7 @@ Beim Start fragt AmbiBack PC die Leuchte, wie sie gerade eingestellt ist (an ode
 
 - **Helligkeit** wie vorher.
 - **War sie aus**, geht sie wieder aus.
-- **Farbe:** Im Modus *Segmente* kehrt die Leuchte zur Szene oder Farbe aus der Govee-App zurück. Im Modus *Einzelfarbe* bekommt sie die Farbe von vorher; eine Szene (z. B. ein Effekt aus der Govee-App) lässt sich über das LAN nicht wiederherstellen.
+- **Farbe:** In den Modi *Segmente* und *Zwei Leisten* kehrt die Leuchte zur Szene oder Farbe aus der Govee-App zurück. Im Modus *Einzelfarbe* bekommt sie die Farbe von vorher; eine Szene (z. B. ein Effekt aus der Govee-App) lässt sich über das LAN nicht wiederherstellen.
 
 Antwortet die Leuchte beim Start nicht auf die Abfrage, ändert AmbiBack PC ihre Helligkeit nicht und lässt sie nach dem Stoppen an.
 
@@ -175,6 +193,6 @@ Mit `single` am Ende im Modus *Einzelfarbe*. Es zeigt, was die Leuchte über sic
 | --- | --- |
 | Die Leuchte wird nicht gefunden | Ist *LAN-Steuerung* in der Govee-Home-App eingeschaltet? Ist die Leuchte im selben Netz? Manche Router sperren Multicast zwischen WLAN und LAN; **Hinzufügen** mit IP-Adresse. Eine Firewall muss UDP-Port 4002 hereinlassen. |
 | Die Leuchte bleibt bei ihrer eigenen Szene | Im Modus *Segmente*: Das Modell unterstützt DreamView eventuell nicht, wechsle zu *Einzelfarbe*. Beende DreamView in der Govee-App. |
-| Farben auf der falschen Seite | Ändere Startecke oder Richtung auf der Monitor-Karte. Prüfe die Zahlen je Seite gegen die Segmente der Leuchte. |
+| Farben auf der falschen Seite | Bei zwei Leisten: [Zwei Leisten einstellen](#zwei-leisten-einstellen). Sonst: Ändere Startecke oder Richtung auf der Monitor-Karte. Prüfe die Zahlen je Seite gegen die Segmente der Leuchte. |
 | Die Leuchte bleibt nach dem Stoppen an oder heller als vorher | Sie hat beim Start nicht auf die Abfrage geantwortet (die Antwort kommt auf UDP-Port 4002, den eine Firewall hereinlassen muss). |
 | Die Farben ändern sich träge | Im Modus *Einzelfarbe* bekommt die Leuchte höchstens 10 Farben pro Sekunde. Nutze *Segmente*, wenn das Modell es unterstützt. |
