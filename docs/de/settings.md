@@ -4,11 +4,25 @@
 
 ## Geräteeinstellungen
 
-Öffne links die Seite eines Systems und wähle ein Gerät aus. Seine Einstellungen stehen unter der Liste und wirken sofort. *Einfach* zeigt den Namen und, falls vorhanden, den Modus; alles andere steht in *Experte*. Helligkeit und Wirkung für alle Lampen findest du auf der [Seite „Licht“](main-window.md#die-seite-licht).
+Öffne links die Seite eines Systems und wähle ein Gerät aus. Seine Einstellungen stehen unter der Liste und wirken sofort. In *Einfach* klickst du für jede Einstellung eine von wenigen Stufen an, in *Experte* gibt es dafür Regler mit genauen Werten. Helligkeit und Wirkung für alle Lampen findest du auf der [Seite „Licht“](main-window.md#die-seite-licht).
 
-### Reiter „Farben“
+### Stufen in „Einfach“
 
-Nur in *Experte*.
+![Reiter Farben in Einfach: Stufen zum Anklicken](../images/device_levels_de.png)
+
+| Reiter | Einstellung | Stufen | Entspricht in *Experte* |
+| --- | --- | --- | --- |
+| Farben | Helligkeit | Dunkel, Mittel, Voll | Maximale Helligkeit 40, 70, 100 % |
+| Farben | Farbanhebung | Normal, Leicht, Mittel, Stark | Farbverstärkung 0, 15, 30, 50 % |
+| Farben | Dunkles aufhellen | Aus, Leicht, Mittel, Stark | Helligkeitsverstärkung 100, 130, 170, 230 % |
+| Farben | Restlicht bei Schwarz | Aus, Leicht, Mittel, Stark | Minimale Helligkeit 0, 5, 10, 20 % |
+| Farben | Farbton | Warm, Neutral, Kühl | Rot, Grün und Blau zusammen |
+| Gerät | Glättung | Aus, Leicht, Mittel, Stark | 0, 100, 250, 500 ms; bei AmbiBack-Controllern 10, 50, 150, 300 ms |
+| Gerät | Bildbereich | Schmal, Normal, Breit | Innerer Bildbereich 8, 15, 25 %; bei Controllern 6, 10, 20 %, bei Hue-Bereichen und Nanoleaf 15, 25, 40 % |
+
+Es erscheinen nur Einstellungen, die das Gerät unterstützt. Ist keine Stufe markiert, gilt ein Wert, den du in *Experte* eingestellt hast. Er bleibt, bis du eine Stufe anklickst.
+
+### Reiter „Farben“ in „Experte“
 
 | Regler | Wirkung |
 | --- | --- |
@@ -20,7 +34,7 @@ Nur in *Experte*.
 
 ### Reiter „Gerät“
 
-Verbindung, Bilder pro Sekunde, Glättung und innerer Bildbereich nur in *Experte*.
+Verbindung und Bilder pro Sekunde nur in *Experte*.
 
 | Einstellung | Wirkung |
 | --- | --- |

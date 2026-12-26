@@ -2077,6 +2077,7 @@ namespace AmbiBack
                 this.Cursor = Cursors.Default;
             }
 
+            ShowLevels();
             tabMain.Enabled = bEnableOptions;
             btnConfig.Enabled = bEnableOptions;
             btnDelete.Enabled = bEnableOptions;

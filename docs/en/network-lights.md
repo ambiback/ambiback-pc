@@ -94,7 +94,7 @@ For WLED, OpenRGB and LIFX strips AmbiBack PC suggests a layout from the LED cou
 
 Click **Start** on the monitor card, or **Start All** in the toolbar. The light now follows the picture.
 
-Brightness and look for all lamps are on the [Light page](main-window.md#light-page). Fine-tune a single light in *Expert* on its [*Colors* and *Device* tabs](settings.md):
+Brightness and look for all lamps are on the [Light page](main-window.md#light-page). Fine-tune a single light on its [*Colors* and *Device* tabs](settings.md):
 
 | Light | Frames per second | Smoothing |
 | --- | --- | --- |

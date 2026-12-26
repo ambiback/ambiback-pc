@@ -4,11 +4,25 @@
 
 ## Device settings
 
-Open the page of a system on the left and select a device. Its settings are below the list and take effect right away. *Easy* shows the name and, where there is one, the mode; everything else is in *Expert*. Brightness and look for all lamps are on the [Light page](main-window.md#light-page).
+Open the page of a system on the left and select a device. Its settings are below the list and take effect right away. In *Easy* you click one of a few levels for each setting; *Expert* has sliders with exact values. Brightness and look for all lamps are on the [Light page](main-window.md#light-page).
 
-### Colors tab
+### Levels in Easy
 
-Only in *Expert*.
+![Colors tab in Easy: levels to click](../images/device_levels_en.png)
+
+| Tab | Setting | Levels | Same as in *Expert* |
+| --- | --- | --- | --- |
+| Colors | Brightness | Dim, Medium, Full | Maximum brightness 40, 70, 100 % |
+| Colors | Color boost | Normal, Light, Medium, Strong | Color boost 0, 15, 30, 50 % |
+| Colors | Brighten dark scenes | Off, Light, Medium, Strong | Value gain 100, 130, 170, 230 % |
+| Colors | Light when dark | Off, Light, Medium, Strong | Minimum brightness 0, 5, 10, 20 % |
+| Colors | Color tone | Warm, Neutral, Cool | Red, green and blue together |
+| Device | Smoothing | Off, Light, Medium, Strong | 0, 100, 250, 500 ms; for AmbiBack controllers 10, 50, 150, 300 ms |
+| Device | Picture area | Narrow, Normal, Wide | Inner picture area 8, 15, 25 %; for controllers 6, 10, 20 %, for Hue areas and Nanoleaf 15, 25, 40 % |
+
+Only settings the device supports are shown. If no level is marked, a value you set in *Expert* applies. It stays until you click a level.
+
+### Colors tab in Expert
 
 | Slider | Effect |
 | --- | --- |
@@ -20,7 +34,7 @@ Only in *Expert*.
 
 ### Device tab
 
-Connection, frames per second, smoothing and inner picture area only in *Expert*.
+Connection and frames per second only in *Expert*.
 
 | Setting | Effect |
 | --- | --- |

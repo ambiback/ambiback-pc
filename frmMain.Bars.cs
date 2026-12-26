@@ -11,7 +11,9 @@ namespace AmbiBack
         private Control[] barControls;
         private ComboBox cbBarSegments;
         private CheckBox chkBarsSwapped, chkLeftFlipped, chkRightFlipped;
-        private bool barRows, barsLoading;
+        private Button btnBarTest;
+        private Label lblBarTest;
+        private bool barRows, barCountRow, barsLoading;
 
         private void InitBarRows()
         {
@@ -20,7 +22,12 @@ namespace AmbiBack
             chkBarsSwapped = new CheckBox { Name = "chkBarsSwapped" };
             chkLeftFlipped = new CheckBox { Name = "chkLeftFlipped" };
             chkRightFlipped = new CheckBox { Name = "chkRightFlipped" };
-            barControls = new Control[] { cbBarSegments, chkBarsSwapped, chkLeftFlipped, chkRightFlipped };
+            btnBarTest = new Button { Name = "btnBarTest" };
+            Theme.StyleSecondary(btnBarTest);
+            btnBarTest.Click += (s, e) => (currentSelectedDevice as CDeviceGovee)?.ShowBarTest();
+            lblBarTest = new Label { AutoSize = false, TextAlign = ContentAlignment.TopLeft };
+            // The test first: it shows which of the rows below is needed
+            barControls = new Control[] { btnBarTest, lblBarTest, chkBarsSwapped, chkLeftFlipped, chkRightFlipped, cbBarSegments };
             barLabels = new Label[barControls.Length];
             for (int i = 0; i < barControls.Length; i++)
             {
@@ -40,8 +47,10 @@ namespace AmbiBack
         private void ApplyBarTexts()
         {
             if (barControls == null) return;
-            string[] labels = { "bars_segments", "bars_sides", "bars_left", "bars_right" };
-            for (int i = 0; i < barLabels.Length; i++) barLabels[i].Text = L.T(labels[i]);
+            string[] labels = { "bars_test", null, "bars_sides", "bars_left", "bars_right", "bars_segments" };
+            for (int i = 0; i < barLabels.Length; i++) barLabels[i].Text = labels[i] == null ? "" : L.T(labels[i]);
+            btnBarTest.Text = L.T("bars_test_button");
+            lblBarTest.Text = L.F("bars_test_hint", CDeviceGovee.BarTestSeconds);
             chkBarsSwapped.Text = L.T("bars_swap");
             chkLeftFlipped.Text = chkRightFlipped.Text = L.T("bars_flip");
             cbBarSegments.AccessibleName = L.T("bars_segments");
@@ -57,6 +66,8 @@ namespace AmbiBack
             var govee = strip as CDeviceGovee;
             barRows = govee != null && govee.TwoBars;
             if (!barRows) return;
+            // Known model with the right count: nothing to set in Easy
+            barCountRow = govee.BarSegments != CDeviceGovee.BarSegmentsOf(govee.Sku);
             for (int i = 0; i < barControls.Length; i++)
             {
                 barLabels[i].Bounds = lblConnectionType.Bounds;
@@ -67,6 +78,9 @@ namespace AmbiBack
                 barControls[i].Font = cbConnectionType.Font;
                 barControls[i].ForeColor = cbConnectionType.ForeColor;
             }
+            lblBarTest.Height = Px(34);
+            lblBarTest.ForeColor = Theme.SecondaryText;
+            btnBarTest.Height = Px(28);
             cbBarSegments.FlatStyle = cbConnectionType.FlatStyle;
             cbBarSegments.BackColor = cbConnectionType.BackColor;
             barsLoading = true;
@@ -80,7 +94,7 @@ namespace AmbiBack
         private void PlaceBarRows(ref int y)
         {
             if (barControls == null) return;
-            for (int i = 0; i < barControls.Length; i++) PlaceRow(barLabels[i], barControls[i], barRows, ref y);
+            for (int i = 0; i < barControls.Length; i++) PlaceRow(barLabels[i], barControls[i], barRows && (barControls[i] != cbBarSegments || advancedMode || barCountRow), ref y);
         }
 
         private void StoreBars()

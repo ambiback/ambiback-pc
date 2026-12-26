@@ -175,6 +175,7 @@ namespace AmbiBack
             lblDevicesEmpty.Text = L.T("devices_empty");
 
             tabMain.Text = L.T("tab_colors");
+            ApplyLevelTexts();
             tabAdvanced.Text = L.T("tab_device");
             tabExpert.Text = L.T("tab_expert");
             tabDebug.Text = L.T("tab_debug");
@@ -225,7 +226,7 @@ namespace AmbiBack
             UpdateDeviceSummary();
         }
 
-        /// <summary>Easy: monitors, lights, name and mode. Expert: also colors, timing, addresses, the Debug tab and list styles.</summary>
+        /// <summary>Easy: monitors, lights, name, mode and levels for colors and timing. Expert: sliders, addresses, the Debug tab and list styles.</summary>
         private void SetMode(bool advanced, bool save = true)
         {
             btnModeEasy.Checked = mnuModeEasy.Checked = !advanced;
@@ -257,14 +258,13 @@ namespace AmbiBack
         private bool advancedMode;
 
         /// <summary>
-        /// Device always; Colors only in Expert mode; Debug only there and for devices with debug support.
+        /// Device and Colors always; Debug only in Expert mode and for devices with debug support.
         /// The Expert tab stays hidden, as before (it was disabled in the original code).
         /// </summary>
         private void UpdateTabs(CDevice device)
         {
             bool debug = advancedMode && device != null && device.DebugSupport;
-            var pages = new System.Collections.Generic.List<TabPage> { tabAdvanced };
-            if (advancedMode) pages.Add(tabMain);
+            var pages = new System.Collections.Generic.List<TabPage> { tabAdvanced, tabMain };
             if (debug) pages.Add(tabDebug);
 
             bool same = tcMain.TabPages.Count == pages.Count;

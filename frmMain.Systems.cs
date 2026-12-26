@@ -139,6 +139,7 @@ namespace AmbiBack
             tsConMain.ContentPanel.SizeChanged += (s, e) => LayoutPage();
 
             InitSliderValues();
+            InitLevels();
             InitLightPage();
         }
 
@@ -773,7 +774,7 @@ namespace AmbiBack
         private bool modeRow, connectionRow = true;   // Visible is false for controls on a hidden tab
         private int deviceRowsBottom;
 
-        /// <summary>Rows of the Device tab. Easy: name and mode, with the rows for two bars. Expert: also picture area, frame rate, smoothing, connection.</summary>
+        /// <summary>Rows of the Device tab. Easy: name, mode with the rows for two bars, levels for smoothing and picture area. Expert: sliders, frame rate, connection.</summary>
         private void LayoutDeviceTab()
         {
             int y = Px(12) + tabAdvanced.AutoScrollPosition.Y;
@@ -786,6 +787,7 @@ namespace AmbiBack
             if (cbStripMode != null) cbStripMode.Visible = modeRow;
             PlaceRow(lblConnectionType, modeRow ? cbStripMode : cbConnectionType, modeRow || connection, ref y);
             PlaceBarRows(ref y);
+            if (lblDeviceLevelHint != null) PlaceLevels(deviceLevels, lblDeviceLevelHint, cbConnectionType.Right, ref y);
             deviceRowsBottom = y;
         }
 
@@ -807,7 +809,7 @@ namespace AmbiBack
         {
             if (pnlSystem == null) return;
             LayoutPage();
-            PlaceDeviceCard();
+            LayoutLevels();
             ShowDeviceCard(currentSelectedDevice);
             RebuildSystemPage();
         }

@@ -26,7 +26,7 @@ Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei 
 | | Einfach | Experte |
 | --- | --- | --- |
 | Seite „Licht“ | Helligkeit, Wirkung, Lampen an und aus mit den Farben, die sie zeigen | zusätzlich Typ, Firmware und Adresse; die Haken ordnen Geräte dem ausgewählten Monitor zu |
-| Seite eines Systems | Monitor, Name, Modus, LED-Anordnung | zusätzlich Adresse, Farben, Bildbereich, Bildrate, Glättung und Verbindung |
+| Seite eines Systems | Monitor, Name, Modus, LED-Anordnung; Farben, Glättung und Bildbereich in [Stufen](settings.md#stufen-in-einfach) | Regler mit genauen Werten, zusätzlich Adresse, Bildrate und Verbindung |
 | Reiter „Debug“ | – | bei Controllern mit Debug-Unterstützung |
 
 ## Die Seite „Licht“
@@ -47,7 +47,7 @@ LED-Streifen, Controller und Nanoleaf-Panels laufen um ganze Monitore. Klicke di
 
 **Stimmt die Anordnung nicht?** AmbiBack übernimmt sie aus Windows. **Nummern auf den Monitoren zeigen** blendet auf jedem Monitor kurz seine Nummer ein. **Anordnung in Windows ändern** öffnet die Anzeigeeinstellungen: Ziehe die Monitore dort so, wie sie wirklich stehen, und klicke auf *Übernehmen*. AmbiBack folgt sofort. Beide Links erscheinen bei mehreren Monitoren.
 
-- **Helligkeit** gilt für alle Lampen zusammen. 100 % ist die Helligkeit, die für jede Lampe eingestellt ist.
+- **Helligkeit** gilt für alle Lampen zusammen: *Dunkel* (25 %), *Mittel* (50 %), *Hell* (75 %) oder *Voll*; in *Experte* ein Regler. *Voll* (100 %) ist die Helligkeit, die für jede Lampe eingestellt ist.
 - **Wirkung:** *Ruhig* wechselt die Farben langsam und weich, *Normal* folgt direkt dem Bildschirm, *Lebhaft* macht die Farben kräftiger als auf dem Bildschirm.
 - **Lampen:** Der Haken schaltet eine Lampe ein oder aus. Schaltest du sie wieder ein, kehrt sie zu ihrem letzten Monitor zurück; eine Lampe ohne Monitor kommt zum ausgewählten. Das kleine Farbfeld zeigt, was die Lampe gerade zeigt.
 - **Monitor und Platz der ausgewählten Lampe:** Dasselbe geht auch über die Felder rechts neben der Liste: welchem Monitor die Lampe folgt und wo sie steht, z. B. *Links*, *Links und rechts*, *Oben*, eine Ecke oder *Rundum*. Bei mehreren Monitoren gilt der Platz für jeden davon. LED-Streifen haben keinen Platz, sondern ihre LED-Anordnung auf der Seite des Systems.

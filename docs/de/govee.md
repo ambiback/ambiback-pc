@@ -143,17 +143,17 @@ Eine neue Govee-Leuchte beginnt mit 5 horizontal und 3 vertikal (zusammen 16 Far
 
 ## Zwei Leisten einstellen
 
-Im Modus *Zwei Leisten* gibt es keine LED-Zahlen auf der Monitor-Karte. Stelle die Leisten links und rechts neben den Monitor, klicke auf **Starten** und passe auf dem Reiter **Gerät** an, was nicht stimmt:
+Im Modus *Zwei Leisten* gibt es keine LED-Zahlen auf der Monitor-Karte. Stelle die Leisten links und rechts neben den Monitor und klicke auf dem Reiter **Gerät** auf **Testlicht zeigen**. 15 Sekunden lang muss die linke Leiste blau leuchten, die rechte orange und beide oben weiß. Ändere, was nicht stimmt; das Testlicht zeigt es sofort. Danach ist die Leuchte wieder wie vorher.
 
 ![Einstellungen für zwei Govee-Leisten, daneben die Monitor-Karte mit einem Pfeil je Leiste](../images/govee_bars_de.png)
 
 | Einstellung | Wann du sie brauchst |
 | --- | --- |
-| **Segmente je Leiste** | Vorgabe: 6 beim H6056, 5 beim H6047, nach Angaben von Nutzern. Zeigt eine Leiste auch Farben der anderen Seite, stimmt die Zahl nicht. |
-| **Links und rechts vertauscht** | Die linke Leiste zeigt die Farben vom rechten Bildrand. |
-| **Steht auf dem Kopf** (je Leiste) | Die Leiste zeigt oben die Farben von unten. |
+| **Links und rechts vertauscht** | Die linke Leiste leuchtet orange, die rechte blau. |
+| **Steht auf dem Kopf** (je Leiste) | Die Leiste ist unten weiß statt oben. |
+| **Segmente je Leiste** | Eine Leiste zeigt beide Farben: Dann stimmt die Zahl nicht. Vorgabe: 6 beim H6056, 5 beim H6047, nach Angaben von Nutzern. *Einfach* zeigt die Einstellung nur, wenn die Zahl von der Vorgabe abweicht oder das Modell unbekannt ist. |
 
-Die Pfeile auf der Monitor-Karte zeigen, wo jede Leiste beginnt. Ein H6056 aus einer älteren Version von AmbiBack PC wechselt beim ersten Start von selbst in diesen Modus, außer er steht auf *Einzelfarbe*.
+Die Pfeile auf der Monitor-Karte zeigen, wo jede Leiste beginnt. Ein H6056 aus einer älteren Version von AmbiBack PC wechselt beim ersten Start von selbst in diesen Modus. Steht er auf *Einzelfarbe* oder hast du seine LED-Anordnung selbst geändert, bleibt alles, wie es ist; wähle dann den Modus selbst.
 
 > **Noch nicht mit echten Leisten bestätigt.** Wenn du welche hast, schreib bitte in [Issue #67](https://github.com/ambiback/ambiback-pc/issues/67), ob Segmentzahl und Seiten stimmen.
 

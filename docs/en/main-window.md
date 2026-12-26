@@ -26,7 +26,7 @@ New installations start in *Easy*. You can switch at any time; no setting is los
 | | Easy | Expert |
 | --- | --- | --- |
 | Light page | Brightness, look, lamps on and off with the colors they show | also type, firmware and address; the checkboxes link devices to the selected monitor |
-| Page of a system | Monitor, name, mode, LED layout | also the address, colors, picture area, frame rate, smoothing and connection |
+| Page of a system | Monitor, name, mode, LED layout; colors, smoothing and picture area in [levels](settings.md#levels-in-easy) | sliders with exact values, also the address, frame rate and connection |
 | Debug tab | – | for controllers with debug support |
 
 ## Light page
@@ -47,7 +47,7 @@ LED strips, controllers and Nanoleaf panels run around whole monitors. Click the
 
 **Is the arrangement wrong?** AmbiBack takes it from Windows. **Show numbers on the monitors** shows its number on each monitor for a moment. **Change arrangement in Windows** opens the display settings: drag the monitors to where they really stand and click *Apply*. AmbiBack follows right away. Both links appear with more than one monitor.
 
-- **Brightness** applies to all lamps together. 100 % is the brightness set for each lamp.
+- **Brightness** applies to all lamps together: *Dim* (25 %), *Medium* (50 %), *Bright* (75 %) or *Full*; a slider in *Expert*. *Full* (100 %) is the brightness set for each lamp.
 - **Look:** *Calm* changes the colors slowly and softly, *Normal* follows the screen directly, *Vivid* makes the colors stronger than on the screen.
 - **Lamps:** the checkbox switches a lamp on or off. A lamp you switch on again returns to its last monitor; a lamp without one goes to the selected monitor. The small color field shows what the lamp shows at the moment.
 - **Monitor and place of the selected lamp:** the boxes to the right of the list do the same: which monitor the lamp follows and where it stands, e.g. *Left*, *Left and right*, *Top*, a corner or *All around*. With several monitors, the place applies to each of them. LED strips have no place but their LED layout on the page of the system.

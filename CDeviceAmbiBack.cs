@@ -1190,7 +1190,7 @@ namespace AmbiBack
                         SetValueGainPercent(jsonResults["colorvaluegain"].AsInt);
                     }
                     if (jsonResults["colorboost"] != null)
-                        this.ColorBoostPercent = (byte)((jsonResults["colorboost"].AsInt * 100) / 256);
+                        this.ColorBoostPercent = (byte)Math.Max(0, Math.Min(100, jsonResults["colorboost"].AsInt));   // percent, unlike the colors above
 
                     // Read Other Properties from device now
                     if (jsonResults["framelength"] != null)

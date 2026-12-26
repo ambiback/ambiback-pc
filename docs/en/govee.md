@@ -128,17 +128,17 @@ A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). 
 
 ## Set up two bars
 
-*Two bars* mode has no LED counts on the monitor card. Put the bars left and right of the monitor, click **Start** and correct on the **Device** tab what does not match:
+*Two bars* mode has no LED counts on the monitor card. Put the bars left and right of the monitor and click **Show Test Light** on the **Device** tab. For 15 seconds the left bar must be blue, the right one orange and both white at the top. Change what does not match; the test light shows it at once. Afterwards the light is as before.
 
 ![Settings for two Govee bars, next to the monitor card with an arrow for each bar](../images/govee_bars_en.png)
 
 | Setting | When you need it |
 | --- | --- |
-| **Segments per bar** | Preset: 6 for the H6056, 5 for the H6047, as reported by users. If a bar also shows colors of the other side, the number is wrong. |
-| **Left and right swapped** | The left bar shows the colors of the right edge. |
-| **Upside down** (each bar) | The bar shows the colors of the bottom at its top. |
+| **Left and right swapped** | The left bar is orange, the right one blue. |
+| **Upside down** (each bar) | The bar is white at the bottom instead of the top. |
+| **Segments per bar** | A bar shows both colors: then the number is wrong. Preset: 6 for the H6056, 5 for the H6047, as reported by users. *Easy* shows this setting only when the number differs from the preset or the model is unknown. |
 
-The arrows on the monitor card show where each bar starts. An H6056 from an older version of AmbiBack PC changes to this mode on the first start by itself, unless it is set to *Single color*.
+The arrows on the monitor card show where each bar starts. An H6056 from an older version of AmbiBack PC changes to this mode on the first start by itself. If it is set to *Single color* or you changed its LED layout yourself, everything stays as it is; then choose the mode yourself.
 
 > **Not confirmed with real bars yet.** If you have some, please write in [issue #67](https://github.com/ambiback/ambiback-pc/issues/67) whether the segments and sides are right.
 

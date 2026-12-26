@@ -157,6 +157,102 @@ namespace AmbiBack
             return regions;
         }
 
+        /// <summary>Colors of the test light, RGB per segment: left bar blue, right bar orange, the top of both white.</summary>
+        public byte[] BarTestColors()
+        {
+            int n = this.BarSegments;
+            var colors = new byte[2 * n * 3];
+            for (int i = 0; i < 2 * n; i++)
+            {
+                bool left = (i < n) != BarsSwapped;
+                bool flipped = left ? LeftBarFlipped : RightBarFlipped;
+                bool top = i % n == (flipped ? n - 1 : 0);
+                Color c = top && n > 1 ? Color.White : left ? Color.FromArgb(0, 40, 255) : Color.FromArgb(255, 70, 0);
+                colors[i * 3] = c.R;
+                colors[i * 3 + 1] = c.G;
+                colors[i * 3 + 2] = c.B;
+            }
+            return colors;
+        }
+
+        public const int BarTestSeconds = 15;
+        private readonly object barTestLock = new object();
+        private DateTime barTestEnd = DateTime.MinValue;
+        private bool barTestRuns;
+
+        private bool BarTestActive { get { lock (barTestLock) return DateTime.UtcNow < barTestEnd; } }
+
+        /// <summary>
+        /// Shows <see cref="BarTestColors"/> on the lamp for some seconds, also while nothing runs. Changes of
+        /// the settings show at once.
+        /// </summary>
+        public void ShowBarTest(int seconds = BarTestSeconds)
+        {
+            IPAddress ip = this.GetIPAddress();
+            lock (barTestLock)
+            {
+                barTestEnd = DateTime.UtcNow.AddSeconds(seconds);
+                if (barTestRuns || StreamActive || ip == null) return;    // a running stream shows the colors itself
+                barTestRuns = true;
+            }
+            System.Threading.Tasks.Task.Run(() => RunBarTest(ip));
+        }
+
+        /// <summary>Before a stream starts: the lamp is put back first, so the stream reads its real status.</summary>
+        private void EndBarTest()
+        {
+            lock (barTestLock)
+            {
+                if (!barTestRuns) return;
+                barTestEnd = DateTime.MinValue;
+            }
+            for (int i = 0; i < 40; i++)
+            {
+                lock (barTestLock) if (!barTestRuns) return;
+                Thread.Sleep(100);
+            }
+        }
+
+        private void RunBarTest(IPAddress ip)
+        {
+            try
+            {
+                GoveeStatus before = QueryStatus(ip);
+                using (var socket = new UdpClient())
+                {
+                    socket.Connect(ip, this.Port);
+                    Action<string> send = json => { byte[] d = Encoding.UTF8.GetBytes(json); socket.Send(d, d.Length); };
+                    send(TurnCommand(true));
+                    Thread.Sleep(CommandGapMs);
+                    if (before != null && before.Brightness != 100)
+                    {
+                        send(BrightnessCommand(100));
+                        Thread.Sleep(CommandGapMs);
+                    }
+                    send(RazerCommand(RazerEnablePacket(true)));
+                    while (BarTestActive)
+                    {
+                        Thread.Sleep(CommandGapMs);
+                        byte[] colors = BarTestColors();
+                        send(RazerCommand(RazerColorPacket(colors, colors.Length / 3)));
+                    }
+                    foreach (string command in RestoreCommands(before, ModeTwoBars))
+                    {
+                        Thread.Sleep(CommandGapMs);
+                        send(command);
+                    }
+                }
+            }
+            catch (SocketException ex)
+            {
+                CGlobals.DebugOutput("Govee test light: " + ex.SocketErrorCode);
+            }
+            finally
+            {
+                lock (barTestLock) barTestRuns = false;
+            }
+        }
+
         protected override int ColorCount { get { return TwoBars ? 2 * this.BarSegments : base.ColorCount; } }
 
         protected override void CalcScanRegions(int width, int height, Rectangle[] regions)
@@ -211,9 +307,11 @@ namespace AmbiBack
             }
             else
             {
-                // Settings of an older version: two bars could only run as a strip around the screen
+                // Settings of an older version: two bars could only run as a strip around the screen. A layout
+                // the user has set for them stays
+                bool untouched = this.HasUntouchedLayout() && this.FlexSetupPort1 == (byte)DsFlexSetups.Left_Clock_bottom_left_up;
                 this.UseModelSegments();
-                if (this.Mode == ModeSegments && BarSegmentsOf(this.Sku) > 0)
+                if (untouched && this.Mode == ModeSegments && BarSegmentsOf(this.Sku) > 0)
                     this.Mode = ModeTwoBars;
             }
         }
@@ -267,6 +365,7 @@ namespace AmbiBack
         {
             // Remember how the light was, to put it back at the stop. Full brightness only when the old one
             // is known: the sliders of AmbiBack set the brightness then, not the one set in the Govee app.
+            EndBarTest();
             IPAddress ip = this.GetIPAddress();
             stateBefore = ip != null ? QueryStatus(ip) : null;
             DoDebugOutput("CDeviceGovee|OnStreamStart|Status before: " + (stateBefore != null ? stateBefore.ToString() : "no answer"));
@@ -344,6 +443,11 @@ namespace AmbiBack
             {
                 Send(RazerCommand(RazerEnablePacket(true)));
                 sinceEnable.Restart();
+            }
+            if (mode == ModeTwoBars && BarTestActive)
+            {
+                colors = BarTestColors();
+                bytes = colors.Length;
             }
             Send(RazerCommand(RazerColorPacket(colors, bytes / 3)));
         }

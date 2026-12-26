@@ -39,7 +39,7 @@ Klicke in der Toolbar auf **Alle starten** oder auf das Startsymbol unter einem 
 
 - Helligkeit und Wirkung (*Ruhig*, *Normal*, *Lebhaft*) stellst du für alle Lampen auf der [Seite „Licht“](main-window.md#die-seite-licht) ein.
 - Bei einem LED-Streifen öffnest du sein System, wählst ihn aus und stellst auf der Monitor-Karte die Anzahl der LEDs und den Anfang des Streifens ein ([Monitore und Bildbereiche](main-window.md#monitore-und-bildbereiche)).
-- Du willst mehr einstellen? Schalte auf **Experte** um: Dort findest du Farben, Bildrate und Glättung für jede Lampe ([Einstellungen](settings.md)).
+- Du willst mehr einstellen? Auf ihrer Seite hat jede Lampe Stufen für Farben und Glättung; **Experte** hat Regler für genaue Werte ([Einstellungen](settings.md)).
 - Unter [Optionen](settings.md#optionen) legst du fest, ob AmbiBack mit Windows startet und sich im Infobereich versteckt.
 
 Klappt etwas nicht? Siehe [Problemlösung](troubleshooting.md).

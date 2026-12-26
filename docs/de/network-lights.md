@@ -94,7 +94,7 @@ Bei WLED, OpenRGB und LIFX-Streifen schlägt AmbiBack PC aus der gemeldeten LED-
 
 Klicke auf der Monitor-Karte auf **Starten** oder in der Toolbar auf **Alle starten**. Die Leuchte folgt jetzt dem Bild.
 
-Helligkeit und Wirkung für alle Lampen stehen auf der [Seite „Licht“](main-window.md#die-seite-licht). Eine einzelne Leuchte justierst du in *Experte* auf ihren Reitern [„Farben“ und „Gerät“](settings.md) nach:
+Helligkeit und Wirkung für alle Lampen stehen auf der [Seite „Licht“](main-window.md#die-seite-licht). Eine einzelne Leuchte justierst du auf ihren Reitern [„Farben“ und „Gerät“](settings.md) nach:
 
 | Leuchte | Bilder pro Sekunde | Glättung |
 | --- | --- | --- |
