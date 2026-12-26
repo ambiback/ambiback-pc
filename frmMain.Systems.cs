@@ -139,6 +139,7 @@ namespace AmbiBack
             tsConMain.ContentPanel.SizeChanged += (s, e) => LayoutPage();
 
             InitSliderValues();
+            InitLevels();
             InitLightPage();
         }
 
@@ -625,10 +626,16 @@ namespace AmbiBack
             // The search does not find a Hue Bridge or an unpaired Nanoleaf
             if (DevicesOf(family).Count == 0 && family.AddType != DeviceType.PhilipsHueColorLight && family.AddType != DeviceType.Nanoleaf)
                 flSystemActions.Controls.Add(CardButton(L.T("tb_find"), Theme.Glyphs.Search, () => btnEnumDevices_Click(this, EventArgs.Empty)));
-            if (family.AddType == DeviceType.GoveeLan && advancedMode)
-                flSystemActions.Controls.Add(CardButton(L.T("sys_govee_key"), Theme.Glyphs.Settings, () => optionsToolStripMenuItem.PerformClick()));
+            if (family.AddType == DeviceType.GoveeLan)
+                flSystemActions.Controls.Add(CardButton(L.T("sys_govee_key"), Theme.Glyphs.Settings, OpenGoveeKey));
             flSystemActions.Controls.Add(CardButton(L.T("sys_guide"), Theme.Glyphs.Globe,
                 () => OpenUrl("https://github.com/ambiback/ambiback-pc/blob/main/docs/" + L.Current + "/" + GuideName(family) + ".md")));
+        }
+
+        /// <summary>The options with the field for the key ready to type.</summary>
+        private void OpenGoveeKey()
+        {
+            using (var options = new frmOptions { StartWithGoveeKey = true }) options.ShowDialog(this);
         }
 
         private int systemRows = -1;
@@ -773,7 +780,7 @@ namespace AmbiBack
         private bool modeRow, connectionRow = true;   // Visible is false for controls on a hidden tab
         private int deviceRowsBottom;
 
-        /// <summary>Rows of the Device tab. Easy: name and mode. Expert: also picture area, frame rate, smoothing, connection.</summary>
+        /// <summary>Rows of the Device tab. Easy: name, mode with the rows for two bars or connection, levels for smoothing and picture area. Expert: sliders and frame rate.</summary>
         private void LayoutDeviceTab()
         {
             int y = Px(12) + tabAdvanced.AutoScrollPosition.Y;
@@ -781,10 +788,12 @@ namespace AmbiBack
             PlaceRow(label3, tbInnerPicture, advancedMode, ref y);
             PlaceRow(lblFrameRate, tbFramesPerSecond, advancedMode, ref y);
             PlaceRow(label1, tbSmoothing, advancedMode, ref y);
-            bool connection = connectionRow && advancedMode;
+            bool connection = connectionRow;
             cbConnectionType.Visible = connection;
             if (cbStripMode != null) cbStripMode.Visible = modeRow;
             PlaceRow(lblConnectionType, modeRow ? cbStripMode : cbConnectionType, modeRow || connection, ref y);
+            PlaceBarRows(ref y);
+            if (lblDeviceLevelHint != null) PlaceLevels(deviceLevels, lblDeviceLevelHint, cbConnectionType.Right, ref y);
             deviceRowsBottom = y;
         }
 
@@ -806,7 +815,7 @@ namespace AmbiBack
         {
             if (pnlSystem == null) return;
             LayoutPage();
-            PlaceDeviceCard();
+            LayoutLevels();
             ShowDeviceCard(currentSelectedDevice);
             RebuildSystemPage();
         }

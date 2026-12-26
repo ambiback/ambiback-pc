@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -15,11 +16,13 @@ namespace AmbiBack
     /// device in the Govee Home app). Discovery: a "scan" request to the multicast group 239.255.255.250
     /// port 4001, the devices answer to port 4002. Commands go to the device on port 4003.
     ///
-    /// Two modes:
+    /// Three modes:
     /// - Segments: the "razer" command (the protocol behind Govee's DreamView / Razer Chroma support) takes
     ///   up to 255 colors per frame, which the device spreads over its segments. Not every model supports it.
     /// - Single color: the documented "colorwc" command with the average screen color; works on every model
     ///   with LAN Control, but is meant for occasional changes, so it is sent at most 10 times per second.
+    /// - Two bars: the "razer" command for models that are two light bars but one device; one half of the
+    ///   segments follows the left edge of the picture, the other half the right edge.
     /// </summary>
     [Serializable]
     public class CDeviceGovee : CDeviceLedStripUdp
@@ -31,8 +34,11 @@ namespace AmbiBack
 
         public const byte ModeSegments = 0;
         public const byte ModeSingleColor = 1;
+        /// <summary>Two light bars that are one device (e.g. H6056): one half of the segments left, the other right.</summary>
+        public const byte ModeTwoBars = 2;
         /// <summary>Colors per razer frame (the count is one byte).</summary>
         public const int MaxSegments = 255;
+        public const int MaxBarSegments = 30;
 
         /// <summary>The device leaves razer mode after about a minute without data; enable it again regularly.</summary>
         private const int RazerEnableIntervalMs = 20000;
@@ -70,10 +76,199 @@ namespace AmbiBack
         }
 
         protected override int DefaultPort { get { return ControlPort; } }
-        /// <summary><see cref="ModeSegments"/> or <see cref="ModeSingleColor"/>.</summary>
-        public override string[] ModeTextKeys { get { return new[] { "govee_mode_segments", "govee_mode_single" }; } }
+        /// <summary><see cref="ModeSegments"/>, <see cref="ModeSingleColor"/> or <see cref="ModeTwoBars"/>.</summary>
+        public override string[] ModeTextKeys { get { return new[] { "govee_mode_segments", "govee_mode_single", "govee_mode_bars" }; } }
         public override bool UsesStripLayout { get { return this.Mode == ModeSegments; } }
-        public override bool OneColor { get { return !UsesStripLayout; } }
+        public override bool OneColor { get { return this.Mode == ModeSingleColor; } }
+        public bool TwoBars { get { return this.Mode == ModeTwoBars; } }
+
+        #region Two bars
+        private byte barSegments = 6;
+        private bool barsSwapped, leftBarFlipped, rightBarFlipped;
+
+        /// <summary>Segments of one bar.</summary>
+        public byte BarSegments
+        {
+            get { return barSegments; }
+            set { barSegments = (byte)Math.Max(1, Math.Min(MaxBarSegments, (int)value)); this.bInitDone = false; }
+        }
+        /// <summary>The first half of the segments is the right bar, not the left one.</summary>
+        public bool BarsSwapped { get { return barsSwapped; } set { barsSwapped = value; this.bInitDone = false; } }
+        /// <summary>The first segment of the bar is at the bottom, not at the top.</summary>
+        public bool LeftBarFlipped { get { return leftBarFlipped; } set { leftBarFlipped = value; this.bInitDone = false; } }
+        public bool RightBarFlipped { get { return rightBarFlipped; } set { rightBarFlipped = value; this.bInitDone = false; } }
+
+        /// <summary>Segments per bar of models that are two bars, as reported by users; 0 for other models.</summary>
+        public static byte BarSegmentsOf(string sku)
+        {
+            switch ((sku ?? "").ToUpperInvariant())
+            {
+                case "H6056": return 6;
+                case "H6047": return 5;
+                default: return 0;
+            }
+        }
+
+        /// <summary>
+        /// Segments of a model where they are known (measured, stated by Govee or reported by users, see the
+        /// list in docs/en/govee.md); 0 for other models. The LAN API does not report them.
+        /// </summary>
+        public static int SegmentsOf(string sku)
+        {
+            switch ((sku ?? "").ToUpperInvariant())
+            {
+                case "H619A": return 20;
+                case "H61F5": return 50;
+                case "H61C3": return 42;
+                case "H61D3":
+                case "H6020":
+                case "H7025":
+                case "H7076": return 15;
+                case "H60A4": return 11;
+                default: return 2 * BarSegmentsOf(sku);
+            }
+        }
+
+        /// <summary>Fills in the segments of a known model; a layout the user has set is kept.</summary>
+        private void UseModelSegments()
+        {
+            this.UseSegments(SegmentsOf(this.Sku));
+        }
+
+        /// <summary>Stores a segment count; the layout follows it while the user has not changed it. True when it is new.</summary>
+        private bool UseSegments(int count)
+        {
+            if (count <= 0 || count > MaxSegments || count == this.ReceiverLedCount)
+                return false;
+            bool followCount = this.HasUntouchedLayout();
+            this.ReceiverLedCount = count;
+            if (followCount)
+                this.SuggestLayout(count);
+            if (!TwoBars && count > 1)
+                this.BarSegments = (byte)Math.Min(MaxBarSegments, count / 2);    // ready when the user chooses two bars
+            return true;
+        }
+
+        /// <summary>Screen regions of a picture of this size (self test).</summary>
+        internal Rectangle[] BarRegions(int width, int height)
+        {
+            var regions = new Rectangle[this.ColorCount];
+            CalcScanRegions(width, height, regions);
+            return regions;
+        }
+
+        /// <summary>Colors of the test light, RGB per segment: left bar blue, right bar orange, the top of both white.</summary>
+        public byte[] BarTestColors()
+        {
+            int n = this.BarSegments;
+            var colors = new byte[2 * n * 3];
+            for (int i = 0; i < 2 * n; i++)
+            {
+                bool left = (i < n) != BarsSwapped;
+                bool flipped = left ? LeftBarFlipped : RightBarFlipped;
+                bool top = i % n == (flipped ? n - 1 : 0);
+                Color c = top && n > 1 ? Color.White : left ? Color.FromArgb(0, 40, 255) : Color.FromArgb(255, 70, 0);
+                colors[i * 3] = c.R;
+                colors[i * 3 + 1] = c.G;
+                colors[i * 3 + 2] = c.B;
+            }
+            return colors;
+        }
+
+        public const int BarTestSeconds = 15;
+        private readonly object barTestLock = new object();
+        private DateTime barTestEnd = DateTime.MinValue;
+        private bool barTestRuns;
+
+        private bool BarTestActive { get { lock (barTestLock) return DateTime.UtcNow < barTestEnd; } }
+
+        /// <summary>
+        /// Shows <see cref="BarTestColors"/> on the lamp for some seconds, also while nothing runs. Changes of
+        /// the settings show at once.
+        /// </summary>
+        public void ShowBarTest(int seconds = BarTestSeconds)
+        {
+            IPAddress ip = this.GetIPAddress();
+            lock (barTestLock)
+            {
+                barTestEnd = DateTime.UtcNow.AddSeconds(seconds);
+                if (barTestRuns || StreamActive || ip == null) return;    // a running stream shows the colors itself
+                barTestRuns = true;
+            }
+            System.Threading.Tasks.Task.Run(() => RunBarTest(ip));
+        }
+
+        /// <summary>Before a stream starts: the lamp is put back first, so the stream reads its real status.</summary>
+        private void EndBarTest()
+        {
+            lock (barTestLock)
+            {
+                if (!barTestRuns) return;
+                barTestEnd = DateTime.MinValue;
+            }
+            for (int i = 0; i < 40; i++)
+            {
+                lock (barTestLock) if (!barTestRuns) return;
+                Thread.Sleep(100);
+            }
+        }
+
+        private void RunBarTest(IPAddress ip)
+        {
+            try
+            {
+                GoveeStatus before = QueryStatus(ip);
+                using (var socket = new UdpClient())
+                {
+                    socket.Connect(ip, this.Port);
+                    Action<string> send = json => { byte[] d = Encoding.UTF8.GetBytes(json); socket.Send(d, d.Length); };
+                    send(TurnCommand(true));
+                    Thread.Sleep(CommandGapMs);
+                    if (before != null && before.Brightness != 100)
+                    {
+                        send(BrightnessCommand(100));
+                        Thread.Sleep(CommandGapMs);
+                    }
+                    send(RazerCommand(RazerEnablePacket(true)));
+                    while (BarTestActive)
+                    {
+                        Thread.Sleep(CommandGapMs);
+                        byte[] colors = BarTestColors();
+                        send(RazerCommand(RazerColorPacket(colors, colors.Length / 3)));
+                    }
+                    foreach (string command in RestoreCommands(before, ModeTwoBars))
+                    {
+                        Thread.Sleep(CommandGapMs);
+                        send(command);
+                    }
+                }
+            }
+            catch (SocketException ex)
+            {
+                CGlobals.DebugOutput("Govee test light: " + ex.SocketErrorCode);
+            }
+            finally
+            {
+                lock (barTestLock) barTestRuns = false;
+            }
+        }
+
+        protected override int ColorCount { get { return TwoBars ? 2 * this.BarSegments : base.ColorCount; } }
+
+        protected override void CalcScanRegions(int width, int height, Rectangle[] regions)
+        {
+            // The regions were allocated for the count of that moment; a change since then starts over
+            byte n = (byte)(regions.Length / 2);
+            if (!TwoBars || n == 0)
+            {
+                base.CalcScanRegions(width, height, regions);
+                return;
+            }
+            this.CalcLeftRectangles(n, 1, 0, 0, width, height, 0, LeftBarFlipped ? System.Windows.Forms.FlowDirection.BottomUp : System.Windows.Forms.FlowDirection.TopDown, regions, BarsSwapped ? n : 0);
+            this.CalcRightRectangles(n, 1, 0, 0, width, height, 0, RightBarFlipped ? System.Windows.Forms.FlowDirection.BottomUp : System.Windows.Forms.FlowDirection.TopDown, regions, BarsSwapped ? 0 : n);
+        }
+        #endregion
+
         protected override byte DefaultFramesPerSecond { get { return 30; } }
         // 16 segments around the screen; set it to the segments of the device
         protected override byte DefaultPixelHori { get { return 5; } }
@@ -89,16 +284,36 @@ namespace AmbiBack
         {
             this.WriteXmlElement(writer, "Mode", this.Mode);
             writer.WriteElementString("CloudName", this.CloudName ?? "");
+            this.WriteXmlElement(writer, "BarSegments", this.BarSegments);
+            this.WriteXmlElement(writer, "BarsSwapped", (byte)(this.BarsSwapped ? 1 : 0));
+            this.WriteXmlElement(writer, "LeftBarFlipped", (byte)(this.LeftBarFlipped ? 1 : 0));
+            this.WriteXmlElement(writer, "RightBarFlipped", (byte)(this.RightBarFlipped ? 1 : 0));
         }
 
         protected override void ReadStripXml(XmlReader reader)
         {
             this.Mode = this.ReadXmlElementAsByte(reader, "Mode", ModeSegments);
-            if (this.Mode > ModeSingleColor)
+            if (this.Mode > ModeTwoBars)
                 this.Mode = ModeSegments;
             // Missing in settings of older versions
             if (reader.IsStartElement("CloudName"))
                 this.CloudName = reader.ReadElementContentAsString("CloudName", "");
+            if (reader.IsStartElement("BarSegments"))
+            {
+                this.BarSegments = this.ReadXmlElementAsByte(reader, "BarSegments", 6);
+                this.BarsSwapped = this.ReadXmlElementAsByte(reader, "BarsSwapped", 0) != 0;
+                this.LeftBarFlipped = this.ReadXmlElementAsByte(reader, "LeftBarFlipped", 0) != 0;
+                this.RightBarFlipped = this.ReadXmlElementAsByte(reader, "RightBarFlipped", 0) != 0;
+            }
+            else
+            {
+                // Settings of an older version: two bars could only run as a strip around the screen. A layout
+                // the user has set for them stays
+                bool untouched = this.HasUntouchedLayout() && this.FlexSetupPort1 == (byte)DsFlexSetups.Left_Clock_bottom_left_up;
+                this.UseModelSegments();
+                if (untouched && this.Mode == ModeSegments && BarSegmentsOf(this.Sku) > 0)
+                    this.Mode = ModeTwoBars;
+            }
         }
 
         /// <summary>Model from <see cref="CDeviceLedStrip.ReceiverInfo"/> ("H619A, Wi-Fi 1.02.03").</summary>
@@ -139,14 +354,9 @@ namespace AmbiBack
                 this.CloudName = cloudName;
                 changed = true;
             }
-            if (cloud.Segments > 0 && cloud.Segments <= MaxSegments && cloud.Segments != this.ReceiverLedCount)
-            {
-                bool followCount = this.HasUntouchedLayout();
-                this.ReceiverLedCount = cloud.Segments;
-                if (followCount)
-                    this.SuggestLayout(cloud.Segments);
+            // The cloud also counts segments that do not exist (H6056: 15 instead of 12), so known models win
+            if (this.UseSegments(SegmentsOf(sku) > 0 ? SegmentsOf(sku) : cloud.Segments))
                 changed = true;
-            }
             return changed;
         }
 
@@ -155,6 +365,7 @@ namespace AmbiBack
         {
             // Remember how the light was, to put it back at the stop. Full brightness only when the old one
             // is known: the sliders of AmbiBack set the brightness then, not the one set in the Govee app.
+            EndBarTest();
             IPAddress ip = this.GetIPAddress();
             stateBefore = ip != null ? QueryStatus(ip) : null;
             DoDebugOutput("CDeviceGovee|OnStreamStart|Status before: " + (stateBefore != null ? stateBefore.ToString() : "no answer"));
@@ -186,7 +397,7 @@ namespace AmbiBack
         public static List<string> RestoreCommands(GoveeStatus before, byte mode)
         {
             var commands = new List<string>();
-            if (mode == ModeSegments)
+            if (mode != ModeSingleColor)
                 commands.Add(RazerCommand(RazerEnablePacket(false)));
             if (before == null)
                 return commands;
@@ -204,7 +415,7 @@ namespace AmbiBack
         private void StartMode(byte mode)
         {
             activeMode = mode;
-            if (mode == ModeSegments)
+            if (mode != ModeSingleColor)
             {
                 Send(RazerCommand(RazerEnablePacket(true)));
                 sinceEnable.Restart();
@@ -219,7 +430,7 @@ namespace AmbiBack
             if (mode != activeMode)
             {
                 // Changed in the settings while streaming
-                if (activeMode == ModeSegments)
+                if (activeMode != ModeSingleColor)
                     Send(RazerCommand(RazerEnablePacket(false)));
                 StartMode(mode);
             }
@@ -232,6 +443,11 @@ namespace AmbiBack
             {
                 Send(RazerCommand(RazerEnablePacket(true)));
                 sinceEnable.Restart();
+            }
+            if (mode == ModeTwoBars && BarTestActive)
+            {
+                colors = BarTestColors();
+                bytes = colors.Length;
             }
             Send(RazerCommand(RazerColorPacket(colors, bytes / 3)));
         }
@@ -658,6 +874,9 @@ namespace AmbiBack
                 ReceiverInfo = (info.Sku + (string.IsNullOrEmpty(info.WifiVersion) ? "" : ", Wi-Fi " + info.WifiVersion)).Trim(),
                 InternalNetworkMAC = id.Length > 0 ? id : null,
             };
+            device.UseModelSegments();
+            if (BarSegmentsOf(info.Sku) > 0)
+                device.Mode = ModeTwoBars;
             device.SetDeviceID();
             device.SetIsOnline(true);
             return device;
@@ -685,8 +904,9 @@ namespace AmbiBack
                 device = new CDeviceGovee(host, ip);
                 output("No scan answer from " + ip + " (is LAN Control on in the Govee Home app?), sending anyway");
             }
-            device.Mode = singleColor ? ModeSingleColor : ModeSegments;
-            output(singleColor ? "Mode: single color" : "Mode: segments, " + device.PixelTotal + " colors (layout " + device.PixelHori + " x " + device.PixelVert + ")");
+            if (singleColor)
+                device.Mode = ModeSingleColor;
+            output(singleColor ? "Mode: single color" : device.TwoBars ? "Mode: two bars, " + device.BarSegments + " colors each" : "Mode: segments, " + device.PixelTotal + " colors (layout " + device.PixelHori + " x " + device.PixelVert + ")");
 
             GoveeStatus before = QueryStatus(ip);
             output("Status before: " + (before != null ? before.ToString() : "no answer to devStatus"));

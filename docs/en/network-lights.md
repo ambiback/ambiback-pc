@@ -69,7 +69,7 @@ Open the **Device** tab. For Govee, OpenRGB, Nanoleaf and LIFX strips there is a
 | Light | Modes |
 | --- | --- |
 | WLED | none: always a strip around the screen |
-| Govee | **Segments (DreamView)**: one color per segment, only on models with DreamView · **Single color**: works on every model |
+| Govee | **Segments (DreamView)**: one color per segment, only on models with DreamView · **Single color**: works on every model · **Two bars**: for models made of two light bars (H6056, H6047) |
 | OpenRGB | **LED strip around the screen** (default for LED strips) · **One color on all LEDs** (default for everything else) |
 | Nanoleaf | **Panels by their place** · **One color on all panels** |
 | LIFX | strips: **Zones around the screen** · **One color on all zones**; bulbs: none, always one color |
@@ -94,7 +94,7 @@ For WLED, OpenRGB and LIFX strips AmbiBack PC suggests a layout from the LED cou
 
 Click **Start** on the monitor card, or **Start All** in the toolbar. The light now follows the picture.
 
-Brightness and look for all lamps are on the [Light page](main-window.md#light-page). Fine-tune a single light in *Expert* on its [*Colors* and *Device* tabs](settings.md):
+Brightness and look for all lamps are on the [Light page](main-window.md#light-page). Fine-tune a single light on its [*Colors* and *Device* tabs](settings.md):
 
 | Light | Frames per second | Smoothing |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Click **Stop** (or **Stop All**). What the light does then:
 | Light | After stopping |
 | --- | --- |
 | WLED | returns to its own effect after about 2.5 seconds |
-| Govee | brightness and on/off as before the start · *Segments*: back to the scene from the Govee app · *Single color*: previous color |
+| Govee | brightness and on/off as before the start · *Segments* and *Two bars*: back to the scene from the Govee app · *Single color*: previous color |
 | OpenRGB | keeps the last colors; load your profile in OpenRGB to get your lighting back |
 | Nanoleaf | the effect that ran before is selected again |
 | LIFX | gets the color and on/off state from before |

@@ -4,11 +4,25 @@
 
 ## Geräteeinstellungen
 
-Öffne links die Seite eines Systems und wähle ein Gerät aus. Seine Einstellungen stehen unter der Liste und wirken sofort. *Einfach* zeigt den Namen und, falls vorhanden, den Modus; alles andere steht in *Experte*. Helligkeit und Wirkung für alle Lampen findest du auf der [Seite „Licht“](main-window.md#die-seite-licht).
+Öffne links die Seite eines Systems und wähle ein Gerät aus. Seine Einstellungen stehen unter der Liste und wirken sofort. In *Einfach* klickst du für jede Einstellung eine von wenigen Stufen an, in *Experte* gibt es dafür Regler mit genauen Werten. Helligkeit und Wirkung für alle Lampen findest du auf der [Seite „Licht“](main-window.md#die-seite-licht).
 
-### Reiter „Farben“
+### Stufen in „Einfach“
 
-Nur in *Experte*.
+![Reiter Farben in Einfach: Stufen zum Anklicken](../images/device_levels_de.png)
+
+| Reiter | Einstellung | Stufen | Entspricht in *Experte* |
+| --- | --- | --- | --- |
+| Farben | Helligkeit | Dunkel, Mittel, Voll | Maximale Helligkeit 40, 70, 100 % |
+| Farben | Farbanhebung | Normal, Leicht, Mittel, Stark, Max | Farbverstärkung 0, 15, 30, 50, 75 % |
+| Farben | Dunkles aufhellen | Aus, Leicht, Mittel, Stark, Max | Helligkeitsverstärkung 100, 130, 170, 230, 300 % |
+| Farben | Restlicht bei Schwarz | Aus, Leicht, Mittel, Stark, Max | Minimale Helligkeit 0, 5, 10, 20, 30 % |
+| Farben | Farbton | Warm, Neutral, Kühl | Rot, Grün und Blau zusammen |
+| Gerät | Glättung | Aus, Leicht, Mittel, Stark, Max | 0, 100, 250, 500, 800 ms; bei AmbiBack-Controllern 10, 50, 150, 300, 500 ms |
+| Gerät | Bildbereich | Schmal, Normal, Breit | Innerer Bildbereich 8, 15, 25 %; bei Controllern 6, 10, 20 %, bei Hue-Bereichen und Nanoleaf 15, 25, 40 % |
+
+Es erscheinen nur Einstellungen, die das Gerät unterstützt. Ist keine Stufe markiert, gilt ein Wert, den du in *Experte* eingestellt hast. Er bleibt, bis du eine Stufe anklickst.
+
+### Reiter „Farben“ in „Experte“
 
 | Regler | Wirkung |
 | --- | --- |
@@ -20,12 +34,12 @@ Nur in *Experte*.
 
 ### Reiter „Gerät“
 
-Verbindung, Bilder pro Sekunde, Glättung und innerer Bildbereich nur in *Experte*.
+In *Einfach* hat er Stufen statt Regler; *Bilder pro Sekunde* gibt es nur in *Experte*.
 
 | Einstellung | Wirkung |
 | --- | --- |
 | Gerätename | Name des Geräts, sofern das Gerät eine Umbenennung unterstützt. |
-| Verbindung | *UDP* funktioniert in jedem WLAN und ist Standard; *TCP* braucht ein stabiles WLAN; *USB* für direkt angeschlossene Controller. Bei einer Govee-Leuchte steht hier *Modus*: [Segmente oder Einzelfarbe](govee.md#modus-wählen), bei einem OpenRGB-Gerät [Streifen oder eine Farbe](openrgb.md#modus-wählen), bei einem Nanoleaf [Panels nach ihrer Lage oder eine Farbe](nanoleaf.md#modus-wählen), bei einem LIFX-Streifen [Zonen oder eine Farbe](lifx.md#lampen-und-streifen). Andere Netzwerk-Leuchten haben keine Verbindungs-Einstellung. |
+| Verbindung | *UDP* funktioniert in jedem WLAN und ist Standard; *TCP* braucht ein stabiles WLAN; *USB* für direkt angeschlossene Controller. Bei einer Govee-Leuchte steht hier *Modus*: [Segmente, Einzelfarbe oder zwei Leisten](govee.md#modus-wählen), bei einem OpenRGB-Gerät [Streifen oder eine Farbe](openrgb.md#modus-wählen), bei einem Nanoleaf [Panels nach ihrer Lage oder eine Farbe](nanoleaf.md#modus-wählen), bei einem LIFX-Streifen [Zonen oder eine Farbe](lifx.md#lampen-und-streifen). Andere Netzwerk-Leuchten haben keine Verbindungs-Einstellung. |
 | Bilder pro Sekunde | Wie oft Farben gesendet werden. Hue-Streaming: 25 bis 50. WLED/DDP: bis 60. Govee und OpenRGB: standardmäßig 30. Nanoleaf: 20, bis 30. LIFX: 20. |
 | Glättung | Übergangszeit zwischen Farben (nicht bei Hue; die Bridge glättet selbst). Bei WLED/DDP, Govee, OpenRGB, Nanoleaf und LIFX glättet AmbiBack PC vor dem Senden (Nanoleaf und LIFX: standardmäßig 100 ms). |
 | Innerer Bildbereich (%) | Wie weit die Bildbereiche ins Bild hineinreichen. Bei Hue-Bereichen und Nanoleaf: Größe des Bereichs um jede Lampe bzw. jedes Panel. |

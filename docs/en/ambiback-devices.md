@@ -45,7 +45,7 @@ Tip: give the controller a fixed IP address in your router, so the entry stays v
 
 ## Connection type
 
-In *Expert*, on the *Device* tab of the [settings](settings.md#device-tab) you choose how colors are sent:
+On the *Device* tab of the [settings](settings.md#device-tab) you choose how colors are sent:
 
 - **UDP** (default) works on any Wi-Fi.
 - **TCP** needs a stable Wi-Fi.

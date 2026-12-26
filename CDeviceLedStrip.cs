@@ -292,7 +292,7 @@ namespace AmbiBack
                             }
 
                             // No frame from the capture yet (monitor waking, capture restarting): try again
-                            if (this.bInitDone && (this.Frame != initFrame || this.OneColor != initOneColor || this.Areas != initAreas))
+                            if (this.bInitDone && (this.Frame != initFrame || this.Mode != initMode || this.OneColor != initOneColor || this.Areas != initAreas))
                                 this.bInitDone = false;
                             if (!this.bInitDone && !InitHelpers())
                                 continue;
@@ -548,6 +548,7 @@ namespace AmbiBack
 
         // What the regions were calculated for
         private FrameBuffer initFrame;
+        private byte initMode;
         private bool initOneColor;
         private ScreenAreas initAreas;
         // One color from chosen areas or from several monitors: only the regions with a picture count
@@ -570,6 +571,7 @@ namespace AmbiBack
 
             FrameBuffer frame = this.Frame;
             initFrame = frame;
+            initMode = this.Mode;
             initOneColor = this.OneColor;
             initAreas = this.Areas;
             int width, height;

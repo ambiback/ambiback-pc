@@ -26,7 +26,7 @@ Neue Installationen starten in *Einfach*. Du kannst jederzeit umschalten; dabei 
 | | Einfach | Experte |
 | --- | --- | --- |
 | Seite „Licht“ | Helligkeit, Wirkung, Lampen an und aus mit den Farben, die sie zeigen | zusätzlich Typ, Firmware und Adresse; die Haken ordnen Geräte dem ausgewählten Monitor zu |
-| Seite eines Systems | Monitor, Name, Modus, LED-Anordnung | zusätzlich Adresse, Farben, Bildbereich, Bildrate, Glättung und Verbindung |
+| Seite eines Systems | Monitor, Name, Modus, LED-Anordnung; Farben, Glättung und Bildbereich in [Stufen](settings.md#stufen-in-einfach) | Regler mit genauen Werten, zusätzlich Adresse, Bildrate und Verbindung |
 | Reiter „Debug“ | – | bei Controllern mit Debug-Unterstützung |
 
 ## Die Seite „Licht“
@@ -47,7 +47,7 @@ LED-Streifen, Controller und Nanoleaf-Panels laufen um ganze Monitore. Klicke di
 
 **Stimmt die Anordnung nicht?** AmbiBack übernimmt sie aus Windows. **Nummern auf den Monitoren zeigen** blendet auf jedem Monitor kurz seine Nummer ein. **Anordnung in Windows ändern** öffnet die Anzeigeeinstellungen: Ziehe die Monitore dort so, wie sie wirklich stehen, und klicke auf *Übernehmen*. AmbiBack folgt sofort. Beide Links erscheinen bei mehreren Monitoren.
 
-- **Helligkeit** gilt für alle Lampen zusammen. 100 % ist die Helligkeit, die für jede Lampe eingestellt ist.
+- **Helligkeit** gilt für alle Lampen zusammen: *Dunkel* (25 %), *Mittel* (50 %), *Hell* (75 %) oder *Voll*; in *Experte* ein Regler. *Voll* (100 %) ist die Helligkeit, die für jede Lampe eingestellt ist.
 - **Wirkung:** *Ruhig* wechselt die Farben langsam und weich, *Normal* folgt direkt dem Bildschirm, *Lebhaft* macht die Farben kräftiger als auf dem Bildschirm.
 - **Lampen:** Der Haken schaltet eine Lampe ein oder aus. Schaltest du sie wieder ein, kehrt sie zu ihrem letzten Monitor zurück; eine Lampe ohne Monitor kommt zum ausgewählten. Das kleine Farbfeld zeigt, was die Lampe gerade zeigt.
 - **Monitor und Platz der ausgewählten Lampe:** Dasselbe geht auch über die Felder rechts neben der Liste: welchem Monitor die Lampe folgt und wo sie steht, z. B. *Links*, *Links und rechts*, *Oben*, eine Ecke oder *Rundum*. Bei mehreren Monitoren gilt der Platz für jeden davon. LED-Streifen haben keinen Platz, sondern ihre LED-Anordnung auf der Seite des Systems.
@@ -80,6 +80,12 @@ Auf den Seiten der Systeme gibt es für jeden angeschlossenen Monitor eine Karte
 | **Verwenden** | Schaltet die Bildschirmerfassung für diesen Monitor ein. Erst dann lassen sich Geräte starten. |
 | **Starten** | Startet das Umgebungslicht für alle Geräte, die diesem Monitor zugeordnet sind. |
 | **Stoppen** | Stoppt sie wieder. Hue-Lampen gehen dabei aus. |
+
+**Neue Lampen:** Findet AmbiBack eine Lampe, die es noch nicht kennt, oder fügst du eine hinzu, fragt es einmal, welchem Monitor sie folgen soll und wo sie steht:
+
+![Neue Lampe gefunden: Monitor und Platz wählen](../images/new_device_de.png)
+
+Eine einzelne neue Lampe hat schon einen Vorschlag. Bei mehreren wählst du nur die Lampen an deinem Bildschirm aus. Mit **Nicht jetzt** bleiben sie ohne Zuordnung. Die Frage erscheint nur, wenn das Fenster von AmbiBack im Vordergrund ist, also nie über einem Spiel. Für Hue gibt es stattdessen den Assistenten [*Lampen auswählen*](philips-hue.md).
 
 **Geräte zuordnen:** Öffne die Seite des Systems, wähle das Gerät aus und stelle seinen **Monitor** ein. Oder wähle es auf der Seite [„Licht“](#die-seite-licht) aus und klicke den Monitor an. In *Experte* kannst du dort auch den Namen eines Monitors anklicken und in der Liste seine Geräte anhaken. Ein Monitor kann mehrere Geräte bedienen, ein Gerät auch [mehreren Monitoren zusammen](#mehrere-monitore-zusammen) folgen.
 

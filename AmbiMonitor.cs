@@ -538,6 +538,21 @@ namespace AmbiBack
             using (Graphics g = this.CreateGraphics())
                 DrawDirectionsOn(g);
         }
+        /// <summary>Two light bars: an arrow left and right of the picture, from the first segment of the bar to the last.</summary>
+        private void DrawBarsOn(Graphics g)
+        {
+            if (lampView || bSectorControls || !(selectedDevice is CDeviceGovee govee) || !govee.TwoBars)
+                return;
+            DrawBar(g, chkTopLeft, chkBottomLeft, govee.LeftBarFlipped);
+            DrawBar(g, chkTopRight, chkBottomRight, govee.RightBarFlipped);
+        }
+        private void DrawBar(Graphics g, CheckBox chkTop, CheckBox chkBottom, bool flipped)
+        {
+            if (flipped)
+                DrawDirection(g, chkBottom, chkTop, ArrowDirection.Up, true);
+            else
+                DrawDirection(g, chkTop, chkBottom, ArrowDirection.Down, true);
+        }
         private void DrawDirectionsOn(Graphics g)
         {
             if (selectedDevice != null && !this._SettingsLoading)
@@ -824,6 +839,7 @@ namespace AmbiBack
             e.Graphics.Clear(this.BackColor); 
 
             DrawDirections();
+            DrawBarsOn(e.Graphics);
             if (CGlobals.mainForm.selectedAmbiScreen != null && 
                 CGlobals.mainForm.selectedAmbiScreen.Name != this.Name
                 ) {

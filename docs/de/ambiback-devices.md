@@ -45,7 +45,7 @@ Tipp: Gib dem Controller im Router eine feste IP-Adresse, dann bleibt der Eintra
 
 ## Verbindungsart
 
-In *Experte* wählst du im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät), wie die Farben gesendet werden:
+Im Reiter *Gerät* der [Einstellungen](settings.md#reiter-gerät) wählst du, wie die Farben gesendet werden:
 
 - **UDP** (Standard) funktioniert in jedem WLAN.
 - **TCP** braucht ein stabiles WLAN.

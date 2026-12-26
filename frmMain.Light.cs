@@ -14,7 +14,7 @@ namespace AmbiBack
     public partial class frmMain
     {
         private Panel pnlLight;
-        private Label lblAllLamps, lblLightTitle, lblBrightness, lblLook, lblLookHint, lblOwnValues, lblLamps;
+        private Label lblAllLamps, lblLightTitle, lblBrightness, lblLook, lblLookHint, lblOwnValues, lblLamps, lblLightLevelHint;
         private TrackBar tbLight;
         private readonly RadioButton[] rbLook = new RadioButton[3];   // index = LightLookMode
         private Panel pnlLook;
@@ -64,6 +64,10 @@ namespace AmbiBack
                 LightLook.Brightness = tbLight.Value;
                 SaveLightSoon();
             };
+
+            lblLightLevelHint = new Label { AutoSize = true, ForeColor = Theme.SecondaryText, Visible = false };
+            pnlLight.Controls.Add(lblLightLevelHint);
+            InitLightLevels();
 
             lblLook = new Label { AutoSize = false, TextAlign = ContentAlignment.MiddleLeft };
             pnlLook = new Panel { BackColor = Theme.Card };
@@ -393,13 +397,23 @@ namespace AmbiBack
             lblBrightness.SetBounds(0, y, label, row);
             tbLight.SetBounds(label - Px(8), y, w - valueWidth + Px(8), row);
             value.SetBounds(width - valueWidth, y, valueWidth, row);
-            y += row + Px(4);
+            lightLevels.Label.SetBounds(0, y, label, row);
+            lightLevels.Panel.SetBounds(label, y, w, row);
+            lblBrightness.Visible = tbLight.Visible = value.Visible = advancedMode;
+            lightLevels.Label.Visible = lightLevels.Panel.Visible = !advancedMode;
+            y += row + Px(advancedMode ? 4 : 8);
+            bool ownLevel = !advancedMode && lightLevels.Selected < 0;
+            lblLightLevelHint.Visible = ownLevel;
+            if (ownLevel)
+            {
+                lblLightLevelHint.MaximumSize = new Size(w, 0);
+                lblLightLevelHint.Location = new Point(label - Px(3), y - Px(4));
+                y = lblLightLevelHint.Bottom + Px(6);
+            }
 
             lblLook.SetBounds(0, y, label, row);
-            int segment = w / rbLook.Length;
-            pnlLook.SetBounds(label, y, segment * rbLook.Length, row);
-            for (int i = 0; i < rbLook.Length; i++)
-                rbLook[i].SetBounds(i * (segment - 1), 0, segment, row);
+            pnlLook.SetBounds(label, y, w, row);
+            LayoutSegments(pnlLook, rbLook);
             y += row + Px(4);
             lblLookHint.MaximumSize = lblOwnValues.MaximumSize = new Size(w, 0);
             lblLookHint.Location = new Point(label - Px(3), y);

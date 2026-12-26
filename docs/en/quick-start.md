@@ -26,6 +26,8 @@ Click **Add System** on the left and choose your lights. AmbiBack shows the step
 
 ## 4. Link lights and monitor
 
+For a new light AmbiBack asks which monitor it should follow. Choose it and click **Apply**. Or do it later on the Light page:
+
 1. Click **Light** on the left. Your monitors are at the top, arranged as in Windows.
 2. Click a lamp in the list, then the side of the monitor where it stands. For an LED strip click the whole monitor. For Hue the *Choose Lights* assistant has already done this.
 
@@ -39,7 +41,7 @@ Click **Start All** in the toolbar, or the start symbol below a monitor. The lig
 
 - Set the brightness and the look (*Calm*, *Normal*, *Vivid*) for all lamps on the [Light page](main-window.md#light-page).
 - For an LED strip, open its system, select it and set the number of LEDs and where the strip starts on the monitor card ([Monitors and screen areas](main-window.md#monitors-and-screen-areas)).
-- Need more control? Switch to **Expert** for colors, frame rate and smoothing of each lamp ([Settings](settings.md)).
+- Need more control? Each lamp has levels for its colors and smoothing on its page; **Expert** has sliders for exact values ([Settings](settings.md)).
 - In [Options](settings.md#options), set whether AmbiBack starts with Windows and hides in the notification area.
 
 Something not working? See [Troubleshooting](troubleshooting.md).

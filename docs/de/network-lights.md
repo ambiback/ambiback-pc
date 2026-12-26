@@ -69,7 +69,7 @@ Jede Leuchte wird später an ihrer MAC-Adresse, Seriennummer oder Geräte-ID wie
 | Leuchte | Modi |
 | --- | --- |
 | WLED | keine: immer ein Streifen um den Bildschirm |
-| Govee | **Segmente (DreamView)**: eine Farbe je Segment, nur bei Modellen mit DreamView · **Einzelfarbe**: klappt bei jedem Modell |
+| Govee | **Segmente (DreamView)**: eine Farbe je Segment, nur bei Modellen mit DreamView · **Einzelfarbe**: klappt bei jedem Modell · **Zwei Leisten**: für Modelle aus zwei Lichtleisten (H6056, H6047) |
 | OpenRGB | **LED-Streifen um den Bildschirm** (Standard bei LED-Streifen) · **Eine Farbe auf allen LEDs** (Standard bei allem anderen) |
 | Nanoleaf | **Panels nach ihrer Lage** · **Eine Farbe auf allen Panels** |
 | LIFX | Streifen: **Zonen um den Bildschirm** · **Eine Farbe auf allen Zonen**; Glühbirnen: keiner, immer eine Farbe |
@@ -94,7 +94,7 @@ Bei WLED, OpenRGB und LIFX-Streifen schlägt AmbiBack PC aus der gemeldeten LED-
 
 Klicke auf der Monitor-Karte auf **Starten** oder in der Toolbar auf **Alle starten**. Die Leuchte folgt jetzt dem Bild.
 
-Helligkeit und Wirkung für alle Lampen stehen auf der [Seite „Licht“](main-window.md#die-seite-licht). Eine einzelne Leuchte justierst du in *Experte* auf ihren Reitern [„Farben“ und „Gerät“](settings.md) nach:
+Helligkeit und Wirkung für alle Lampen stehen auf der [Seite „Licht“](main-window.md#die-seite-licht). Eine einzelne Leuchte justierst du auf ihren Reitern [„Farben“ und „Gerät“](settings.md) nach:
 
 | Leuchte | Bilder pro Sekunde | Glättung |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Klicke auf **Stoppen** (oder **Alle stoppen**). Was die Leuchte dann macht:
 | Leuchte | Nach dem Stoppen |
 | --- | --- |
 | WLED | kehrt nach etwa 2,5 Sekunden zu ihrem eigenen Effekt zurück |
-| Govee | Helligkeit und an/aus wie vor dem Start · *Segmente*: zurück zur Szene aus der Govee-App · *Einzelfarbe*: Farbe von vorher |
+| Govee | Helligkeit und an/aus wie vor dem Start · *Segmente* und *Zwei Leisten*: zurück zur Szene aus der Govee-App · *Einzelfarbe*: Farbe von vorher |
 | OpenRGB | behält die letzten Farben; lade dein Profil in OpenRGB, um deine Beleuchtung zurückzubekommen |
 | Nanoleaf | der Effekt von vorher wird wieder gewählt |
 | LIFX | bekommt Farbe und Ein-/Aus-Zustand von vorher |

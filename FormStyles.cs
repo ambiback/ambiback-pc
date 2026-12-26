@@ -441,6 +441,15 @@ namespace AmbiBack
         }
 
         private TextBox txtGoveeKey;
+        /// <summary>Opened from the Govee page: the key field has the focus.</summary>
+        internal bool StartWithGoveeKey;
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            if (StartWithGoveeKey && txtGoveeKey != null) { txtGoveeKey.Focus(); txtGoveeKey.SelectAll(); }
+        }
+
         /// <summary>The Govee API key when the dialog opened; it is stored only when changed.</summary>
         private string goveeKeyAtOpen = "";
 

@@ -26,6 +26,7 @@ Strips and light bars for the back of the screen or beside it. H619C and H619E a
 | --- | --- | --- | --- |
 | H619C | RGBIC Pro LED strip, 10 m | – | Ad: [View](https://www.amazon.de/dp/B09BN52W57?tag=ambiback-21) |
 | H619E | RGBIC Pro LED strip, 2 × 10 m | – | Ad: [View](https://www.amazon.de/dp/B0BV6Q5X4G?tag=ambiback-21) |
+| H6056 | Flow Plus light bars | 2 bars · 12 segments\* | – |
 | H6047 | RGBIC gaming light bars with smart controller | 2 bars · 10 segments\* | Ad: [View](https://www.amazon.de/dp/B0BD7MBKG4?tag=ambiback-21) |
 | H61F5 | Strip Light 2 Pro, 5 m | 340 lm/m · 60 LEDs/m · 10 segments/m | Ad: [View](https://www.amazon.de/dp/B0DB1BJHJ9?tag=ambiback-21) |
 | H61D3 | Neon Rope Light 2, 3 m | 15 segments\* | Ad: [View](https://www.amazon.de/dp/B0GS5M65TY?tag=ambiback-21) |
@@ -88,7 +89,7 @@ A light found again under a new address keeps its settings (it is recognized by 
 The LAN API reports only the model, so a new light is called e.g. *Govee H619A*. With a **Govee API key** AmbiBack PC also takes the **name you gave the light in the Govee Home app** and, for strips, the **number of segments**. Optional: without a key nothing is sent to Govee.
 
 1. **Apply for a key:** in the Govee Home app open your profile (bottom right), tap the gear icon at the top (**Settings**) and choose **Apply for API Key**. Enter a **name** and a **reason** (e.g. "AmbiBack PC: names of my lights"), tick the **terms of service** and tap **Submit**. Govee sends the key to the e-mail address of your Govee account. Each account has one valid key; applying again replaces the old one. Govee gives the key for free and only for non-commercial use: using it for your own lights is fine. The pictures of the steps are in the [German guide](../de/govee.md#namen-und-segmente-aus-der-govee-app).
-2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**. In *Expert* the button **Govee API Key…** on the Govee page leads there as well.
+2. **Enter it:** in AmbiBack PC click **Options** in the toolbar, paste the key into **API key** on the **Govee** card and click **Check**. It shows how many devices your Govee account has. Click **OK**. The button **Govee API Key…** on the Govee page leads straight there.
 3. AmbiBack PC takes the names and segments at once, and again on every **Find Devices** (`F5`).
 
 ![Govee light with the name from the Govee app](../images/govee_cloud_name_en.png)
@@ -96,7 +97,7 @@ The LAN API reports only the model, so a new light is called e.g. *Govee H619A*.
 What is taken:
 
 - **Name:** as long as the light still has the name AmbiBack PC gave it (the model, or the name from the Govee app). A name you give the light in AmbiBack PC is kept; renaming it in the Govee app later changes nothing then.
-- **Segments:** stored as the light's LED count. The layout on the monitor card follows it while you have not changed the layout yourself; otherwise use **Layout from LED Count** in the menu of the light.
+- **Segments:** stored as the light's LED count, except for models whose count AmbiBack PC already knows: the cloud sometimes reports more segments than there are. The layout on the monitor card follows it while you have not changed the layout yourself; otherwise use **Layout from LED Count** in the menu of the light.
 
 The key is stored encrypted for your Windows user (DPAPI). The request goes to `openapi.api.govee.com`; the colors always go over the local network. Without internet access the lights keep working, only the names are not updated. To stop it, clear the key in the options.
 
@@ -111,6 +112,7 @@ Select the light on the Govee page. *Mode* is on the **Device** tab (the picture
 | --- | --- |
 | **Segments (DreamView)** | Default. Sends one color per LED of the layout; the light spreads them over its segments. This uses the protocol behind Govee's DreamView and Razer Chroma support, which is not documented by Govee and works only on models with DreamView. |
 | **Single color (any model)** | Sends the average color of the screen as one color, at most 10 times per second. Works on every light with LAN Control. |
+| **Two bars (left and right)** | For models made of two light bars that report as *one* device. One bar follows the left edge of the picture, the other the right edge. Uses the same protocol as *Segments*. H6056 and H6047 start in this mode. |
 
 If the light stays on its own scene in *Segments* mode, the model probably has no DreamView: switch to *Single color*.
 
@@ -122,7 +124,23 @@ In *Segments* mode the layout works like for an [AmbiBack controller](ambiback-d
 2. On the monitor card set the number of LEDs **vertical** (one side) and **horizontal** (top or bottom), and the start corner and direction.
 3. Click **Start**.
 
-A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). Over the LAN Govee does not report how many segments a light has. With an [API key](#names-and-segments-from-the-govee-app) AmbiBack PC takes the number from the Govee cloud; otherwise set the counts so that the total matches the segments of your light, or the number the Govee app shows for DreamView. At most 255 colors are sent.
+A new Govee light starts with 5 horizontal and 3 vertical (16 colors in total). Over the LAN Govee does not report how many segments a light has. For models whose segment count is in the [list above](#suitable-models) AmbiBack PC fills in the numbers itself, as long as you have not changed the layout. For other models: with an [API key](#names-and-segments-from-the-govee-app) AmbiBack PC takes the number from the Govee cloud; otherwise set the counts so that the total matches the segments of your light, or the number the Govee app shows for DreamView. At most 255 colors are sent.
+
+## Set up two bars
+
+*Two bars* mode has no LED counts on the monitor card. Put the bars left and right of the monitor and click **Show Test Light** on the **Device** tab. For 15 seconds the left bar must be blue, the right one orange and both white at the top. Change what does not match; the test light shows it at once. Afterwards the light is as before.
+
+![Settings for two Govee bars, next to the monitor card with an arrow for each bar](../images/govee_bars_en.png)
+
+| Setting | When you need it |
+| --- | --- |
+| **Left and right swapped** | The left bar is orange, the right one blue. |
+| **Upside down** (each bar) | The bar is white at the bottom instead of the top. |
+| **Segments per bar** | A bar shows both colors: then the number is wrong. Preset: 6 for the H6056, 5 for the H6047, as reported by users. *Easy* shows this setting only when the number differs from the preset or the model is unknown. |
+
+The arrows on the monitor card show where each bar starts. An H6056 from an older version of AmbiBack PC changes to this mode on the first start by itself. If it is set to *Single color* or you changed its LED layout yourself, everything stays as it is; then choose the mode yourself.
+
+> **Not confirmed with real bars yet.** If you have some, please write in [issue #67](https://github.com/ambiback/ambiback-pc/issues/67) whether the segments and sides are right.
 
 ## Settings
 
@@ -138,7 +156,7 @@ On start AmbiBack PC asks the light how it is set (on or off, brightness, color)
 
 - **Brightness** as before.
 - **If it was off**, it is switched off again.
-- **Color:** in *Segments* mode the light returns to the scene or color set in the Govee app. In *Single color* mode it gets its previous color; a scene (e.g. an effect from the Govee app) cannot be restored over the LAN.
+- **Color:** in *Segments* and *Two bars* mode the light returns to the scene or color set in the Govee app. In *Single color* mode it gets its previous color; a scene (e.g. an effect from the Govee app) cannot be restored over the LAN.
 
 If the light does not answer the query at the start, AmbiBack PC leaves its brightness alone and leaves it on after the stop.
 
@@ -160,6 +178,6 @@ Add `single` at the end for *Single color* mode. It reports what the light answe
 | --- | --- |
 | The light is not found | Is *LAN Control* switched on in the Govee Home app? Is the light on the same network? Some routers block multicast between Wi-Fi and LAN; **Add** it by IP address. A firewall must let UDP port 4002 in. |
 | The light stays on its own scene | In *Segments* mode: the model may not support DreamView, switch to *Single color*. Close DreamView in the Govee app. |
-| Colors on the wrong side | Change the start corner or direction on the monitor card. Check the counts per side against the segments of the light. |
+| Colors on the wrong side | With two bars: [Set up two bars](#set-up-two-bars). Otherwise: Change the start corner or direction on the monitor card. Check the counts per side against the segments of the light. |
 | The light stays on or brighter than before after the stop | It did not answer the query at the start (the answer comes in on UDP port 4002, which a firewall must let in). |
 | The colors change slowly | In *Single color* mode the light gets at most 10 colors per second. Use *Segments* if the model supports it. |

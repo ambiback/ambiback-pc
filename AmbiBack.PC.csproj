@@ -108,6 +108,9 @@
     <Compile Include="frmHueLamps.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmNewDevices.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmHueCreateArea.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -158,6 +161,9 @@
     <Compile Include="MonitorMap.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="frmMain.Bars.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmMain.Map.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -169,6 +175,12 @@
     <Compile Include="Theme.cs" />
     <Compile Include="frmMain.Devices.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Levels.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.NewDevices.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmMain.Light.cs">

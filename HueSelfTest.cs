@@ -68,6 +68,9 @@ namespace AmbiBack.PhilipsHue
                 Test("AmbiBack: device API answers", TestAmbiBackApiJson),
                 Test("Govee: razer on/off packets", TestGoveeRazerEnable),
                 Test("Govee: razer segment colors", TestGoveeRazerColors),
+                Test("Govee: segments of known models", TestGoveeModelSegments),
+                Test("Govee: two bars", TestGoveeTwoBars),
+                Test("Easy: levels", TestLevels),
                 Test("Govee: LAN commands as JSON", TestGoveeCommands),
                 Test("Govee: scan answer parsing", TestGoveeScan),
                 Test("Govee: status answer and brightness command", TestGoveeStatus),
@@ -1019,6 +1022,137 @@ namespace AmbiBack.PhilipsHue
             True(CDeviceGovee.ParseScanResponse("{\"msg\":{\"cmd\":\"devStatus\",\"data\":{}}}") == null, "only scan answers count");
         }
 
+        private static void TestGoveeModelSegments()
+        {
+            CDeviceGovee New(string sku) => CDeviceGovee.FromInfo(new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.5"), DeviceId = "1F:80", Sku = sku });
+            // Known model: count and layout are filled in, 20 colors for 20 segments
+            CDeviceGovee device = New("H619A");
+            Equal(20, device.ReceiverLedCount);
+            Equal(20, device.PixelTotal);
+            Equal(CDeviceGovee.ModeSegments, device.Mode);
+            // The cloud does not change it; for other models it does
+            device.ApplyCloud(new GoveeCloud.CloudDevice { Sku = "H619A", Name = "", Segments = 15 });
+            Equal(20, device.ReceiverLedCount);
+            CDeviceGovee bars = New("H6056");
+            bars.ApplyCloud(new GoveeCloud.CloudDevice { Sku = "H6056", Name = "", Segments = 15 });
+            Equal(12, bars.ReceiverLedCount);
+            Equal((byte)6, bars.BarSegments);
+            Equal((byte)5, New("H6047").BarSegments);
+            CDeviceGovee other = New("H6199");
+            Equal(0, other.ReceiverLedCount);
+            Equal(16, other.PixelTotal);
+            other.ApplyCloud(new GoveeCloud.CloudDevice { Sku = "H6199", Name = "", Segments = 10 });
+            Equal(10, other.ReceiverLedCount);
+            Equal((byte)5, other.BarSegments);
+
+            // Settings of an older version: filled in too, but a layout set by the user stays
+            var serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDeviceGovee));
+            CDeviceGovee Older(byte hori, byte vert)
+            {
+                CDeviceGovee stored = New("H619A");
+                stored.ReceiverLedCount = 0;
+                stored.PixelHori = hori;
+                stored.PixelVert = vert;
+                var writer = new System.IO.StringWriter();
+                serializer.Serialize(writer, stored);
+                string old = System.Text.RegularExpressions.Regex.Replace(writer.ToString(), "<(BarSegments|BarsSwapped|LeftBarFlipped|RightBarFlipped)>.*?</\\1>", "");
+                return (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(old));
+            }
+            Equal(20, Older(5, 3).PixelTotal);
+            CDeviceGovee own = Older(9, 2);
+            True(own.PixelHori == 9 && own.PixelVert == 2 && own.ReceiverLedCount == 20, "a layout set by the user stays");
+        }
+
+        private static void TestLevels()
+        {
+            int[][] Single(int[] v) => Array.ConvertAll(v, x => new[] { x });
+            int[][] boost = Single(frmMain.Levels.Boost);
+            Equal(2, frmMain.Levels.Find(boost, new[] { 30 }, 1));
+            Equal(2, frmMain.Levels.Find(boost, new[] { 29 }, 1));
+            Equal(-1, frmMain.Levels.Find(boost, new[] { 40 }, 1));
+            Equal(1, frmMain.Levels.Find(frmMain.Levels.Tone, new[] { 100, 100, 100 }, 1));
+            Equal(-1, frmMain.Levels.Find(frmMain.Levels.Tone, new[] { 100, 88, 100 }, 1));
+
+            // A controller keeps 255 steps: the level must be found again after reading it back
+            foreach (int[] levels in new[] { frmMain.Levels.Brightness, frmMain.Levels.Minimum, new[] { 70, 85, 88, 93, 100 } })
+                foreach (int percent in levels)
+                    True(Math.Abs((percent * 255 / 100 + 1) * 100 / 256 - percent) <= 1, "read back " + percent);
+
+            // A new device starts on a level, never between two
+            foreach (CDevice d in new CDevice[] { new CDeviceAmbiBack(), new CDeviceGovee(), new CDeviceWled(), new CDeviceNanoleaf(), new CDeviceLifx(), new CDeviceOpenRgb() })
+            {
+                True(frmMain.Levels.Find(Single(frmMain.Levels.Smoothing(d)), new[] { d.FrameDelay }, 10) >= 0, d.GetType().Name + " smoothing " + d.FrameDelay);
+                Equal(1, frmMain.Levels.Find(Single(frmMain.Levels.Area(d)), new[] { (int)d.InnerSizePercent }, 1));
+            }
+        }
+
+        private static void TestGoveeTwoBars()
+        {
+            // The model starts with two bars, others as before
+            CDeviceGovee device = CDeviceGovee.FromInfo(new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.5"), DeviceId = "1F:80", Sku = "H6056", WifiVersion = "1.00.27" });
+            Equal(CDeviceGovee.ModeTwoBars, device.Mode);
+            Equal((byte)6, device.BarSegments);
+            True(!device.UsesStripLayout && !device.OneColor, "two bars are neither a strip nor one color");
+            Equal(CDeviceGovee.ModeSegments, CDeviceGovee.FromInfo(new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.6"), DeviceId = "1F:81", Sku = "H619A" }).Mode);
+
+            // First bar left, second right, each from the top
+            System.Drawing.Rectangle[] r = device.BarRegions(1920, 1080);
+            Equal(12, r.Length);
+            True(r[0].Left == 0 && r[0].Top == 0 && r[5].Left == 0 && r[5].Bottom == 1080, "left bar from the top");
+            True(r[6].Right == 1920 && r[6].Top == 0 && r[11].Right == 1920 && r[11].Bottom == 1080, "right bar from the top");
+            device.LeftBarFlipped = true;
+            r = device.BarRegions(1920, 1080);
+            True(r[0].Left == 0 && r[0].Bottom == 1080 && r[5].Top == 0 && r[6].Top == 0, "only the left bar is upside down");
+            device.BarsSwapped = true;
+            device.BarSegments = 4;
+            r = device.BarRegions(1920, 1080);
+            Equal(8, r.Length);
+            True(r[0].Right == 1920 && r[0].Top == 0 && r[4].Left == 0 && r[4].Bottom == 1080, "swapped: the first half is the right bar");
+
+            // Test light: blue where the picture is left, orange right, white at the top; like the screen regions
+            foreach (bool swapped in new[] { false, true })
+                foreach (bool flipped in new[] { false, true })
+                {
+                    device.BarsSwapped = swapped;
+                    device.RightBarFlipped = flipped;
+                    byte[] test = device.BarTestColors();
+                    r = device.BarRegions(1920, 1080);
+                    Equal(r.Length * 3, test.Length);
+                    for (int i = 0; i < r.Length; i++)
+                    {
+                        bool white = test[i * 3] == 255 && test[i * 3 + 1] == 255;
+                        True(white == (r[i].Top == 0), "white at the top " + i);
+                        if (!white) True((test[i * 3 + 2] == 255) == (r[i].Left == 0), "blue is left " + i);
+                    }
+                }
+            device.BarsSwapped = true;
+            device.RightBarFlipped = false;
+
+            // Stored and read again
+            var serializer = new System.Xml.Serialization.XmlSerializer(typeof(CDeviceGovee));
+            var writer = new System.IO.StringWriter();
+            serializer.Serialize(writer, device);
+            string xml = writer.ToString();
+            var copy = (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(xml));
+            True(copy.TwoBars && copy.BarSegments == 4 && copy.BarsSwapped && copy.LeftBarFlipped && !copy.RightBarFlipped, "the settings of the bars are kept");
+
+            // Settings of older versions: the model gets its bars, unless a single color was chosen
+            string old = System.Text.RegularExpressions.Regex.Replace(xml, "<(BarSegments|BarsSwapped|LeftBarFlipped|RightBarFlipped)>.*?</\\1>", "");
+            True(!old.Contains("Bar") && old.Contains("<Mode>02</Mode>"), old);
+            copy = (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(old.Replace("<Mode>02</Mode>", "<Mode>00</Mode>")));
+            True(copy.TwoBars && copy.BarSegments == 6 && !copy.BarsSwapped, "an older H6056 as strip gets two bars");
+            copy = (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(old.Replace("<Mode>02</Mode>", "<Mode>01</Mode>")));
+            Equal(CDeviceGovee.ModeSingleColor, copy.Mode);
+            // A layout set by hand for the two bars stays as it is
+            string byHand = System.Text.RegularExpressions.Regex.Replace(old.Replace("<Mode>02</Mode>", "<Mode>00</Mode>"), "<PixelHori>.*?</PixelHori>", "<PixelHori>01</PixelHori>");
+            True(byHand.Contains("<PixelHori>01<"), byHand);
+            copy = (CDeviceGovee)serializer.Deserialize(new System.IO.StringReader(byHand));
+            True(copy.Mode == CDeviceGovee.ModeSegments && copy.PixelHori == 1, "a layout set by hand stays");
+
+            // The end of the stream leaves razer mode, like for segments
+            Equal(CDeviceGovee.RazerCommand(CDeviceGovee.RazerEnablePacket(false)), CDeviceGovee.RestoreCommands(null, CDeviceGovee.ModeTwoBars)[0]);
+        }
+
         private static void TestGoveeXml()
         {
             var device = new CDeviceGovee("TV light bars", IPAddress.Parse("10.0.0.9"))
@@ -1084,12 +1218,12 @@ namespace AmbiBack.PhilipsHue
 
         private static void TestGoveeCloudApply()
         {
-            var info = new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.5"), DeviceId = "1F:80:C5:32:32:36:72:4E", Sku = "H619A", WifiVersion = "1.02.03" };
-            var cloud = new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H619A", Name = "Schreibtisch", Segments = 15 };
+            var info = new CDeviceGovee.GoveeInfo { Address = IPAddress.Parse("10.0.0.5"), DeviceId = "1F:80:C5:32:32:36:72:4E", Sku = "H6199", WifiVersion = "1.02.03" };
+            var cloud = new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H6199", Name = "Schreibtisch", Segments = 15 };
 
             // New device: name and layout from the cloud
             CDeviceGovee device = CDeviceGovee.FromInfo(info);
-            Equal("H619A", device.Sku);
+            Equal("H6199", device.Sku);
             True(device.ApplyCloud(cloud), "a new device must take the cloud data");
             Equal("Schreibtisch", device.GetDeviceName());
             Equal(15, device.ReceiverLedCount);
@@ -1116,10 +1250,10 @@ namespace AmbiBack.PhilipsHue
             Equal((byte)9, device.PixelHori);
             Equal((byte)2, device.PixelVert);
 
-            // The Govee app names a new device after its model: keep "Govee H619A"
+            // The Govee app names a new device after its model: keep "Govee H6199"
             CDeviceGovee plain = CDeviceGovee.FromInfo(info);
-            plain.ApplyCloud(new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H619A", Name = "H619A" });
-            Equal("Govee H619A", plain.GetDeviceName());
+            plain.ApplyCloud(new GoveeCloud.CloudDevice { DeviceId = info.DeviceId, Sku = "H6199", Name = "H6199" });
+            Equal("Govee H6199", plain.GetDeviceName());
             True(!plain.ApplyCloud(null), "no cloud entry changes nothing");
         }
 
