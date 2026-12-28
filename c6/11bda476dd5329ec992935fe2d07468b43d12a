@@ -1,0 +1,21 @@
+Properties/AssemblyInfo.cs
+  s_44fa3ee64388b6::t_5eb8f13ad4b57c 36-37
+docs/store/listing.md
+  s_44fa3ee64388b6::t_5eb8f13ad4b57c 40,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c611bda476dd5329ec992935fe2d07468b43d12a",
+  "prompts": {},
+  "sessions": {
+    "s_44fa3ee64388b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6d7eda0-26bb-48ad-b045-d0c1ab916ce0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
