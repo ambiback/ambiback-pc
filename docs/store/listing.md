@@ -37,7 +37,7 @@ Außerdem:
 
 **Suchbegriffe:** Ambilight, Hue, Govee, LIFX, WLED, Bias Lighting, Hintergrundbeleuchtung
 
-**Neuerungen dieser Version:** Zwei Govee-Leisten, die als ein Gerät angemeldet sind (H6056, H6047), leuchten jetzt getrennt für links und rechts; ein Testlicht zeigt, ob sie richtig stehen. Findet AmbiBack eine neue Lampe, fragt es gleich, welchem Monitor sie folgen soll. „Einfach“ hat jetzt alle Funktionen, mit Stufen wie Leicht, Mittel und Stark statt Reglern. Genaue Werte stellst du in „Experte“ ein. Bei weiteren Govee-Modellen kennt AmbiBack die Zahl der Segmente. Behoben: Die Farbverstärkung von AmbiBack-Controllern wird wieder richtig angezeigt.
+**Neuerungen dieser Version:** In der Steuerung eines Android-Handys mit AmbiBack Cam lassen sich jetzt zwei Govee-Leisten (H6056, H6047) für links und rechts einstellen, mit Testlicht. Setzt man die Kameraeinstellungen des Handys zurück, ist „Belichtung nur nach dem TV-Bild“ wieder an.
 
 ## English
 
@@ -76,4 +76,4 @@ Also:
 
 **Keywords:** ambilight, Hue, Govee, LIFX, WLED, bias lighting, backlight
 
-**What's new in this version:** Two Govee bars that are set up as one device (H6056, H6047) now light up separately for left and right; a test light shows whether they stand correctly. When AmbiBack finds a new light, it asks right away which monitor it should follow. Easy now has all features, with levels such as Light, Medium and Strong instead of sliders. Expert has the exact values. AmbiBack knows the number of segments of more Govee models. Fixed: the color boost of AmbiBack controllers is shown correctly again.
+**What's new in this version:** When controlling an Android phone with AmbiBack Cam, two Govee bars (H6056, H6047) can now be set up for left and right, with a test light. Resetting the phone's camera settings turns "exposure from the TV picture only" back on.
